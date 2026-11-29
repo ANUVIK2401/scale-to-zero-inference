@@ -1,0 +1,16 @@
+{
+  "activated_within_poll": true,
+  "activation_ms": 2115,
+  "activation_timestamp_uncertainty_ms": 349,
+  "dead": 0,
+  "done": 50,
+  "failed": 0,
+  "initially_idle": true,
+  "jobs": 50,
+  "lost": 0,
+  "passed": true,
+  "peak_desired": 3,
+  "peak_ready": 3,
+  "returned_to_zero": true,
+  "unresolved": 0
+}

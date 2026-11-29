@@ -1,0 +1,963 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "811",
+        "uid": "de878fe5-6b14-4026-8451-0246b1db9de7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "waiting for first consumer to be created before binding",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "data-redis-0.18ec70f458712719",
+        "namespace": "s2z",
+        "resourceVersion": "816",
+        "uid": "48434976-59af-418f-a8a8-dc70370ae29f"
+      },
+      "reason": "WaitForFirstConsumer",
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "818",
+        "uid": "de878fe5-6b14-4026-8451-0246b1db9de7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "data-redis-0.18ec70f459ced52a",
+        "namespace": "s2z",
+        "resourceVersion": "821",
+        "uid": "fd92a5a3-4949-4fc4-a4a6-eed8ccb2a5f3"
+      },
+      "reason": "ExternalProvisioning",
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "818",
+        "uid": "de878fe5-6b14-4026-8451-0246b1db9de7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "External provisioner is provisioning volume for claim \"s2z/data-redis-0\"",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "data-redis-0.18ec70f45a43efae",
+        "namespace": "s2z",
+        "resourceVersion": "822",
+        "uid": "0d7972c2-51be-4032-bdf8-064734ab4dbc"
+      },
+      "reason": "Provisioning",
+      "reportingComponent": "rancher.io/local-path_local-path-provisioner-776d57c4f4-npv2h_3ee4e6bb-e7b1-4d87-8737-0d7af3879032",
+      "reportingInstance": "",
+      "source": {
+        "component": "rancher.io/local-path_local-path-provisioner-776d57c4f4-npv2h_3ee4e6bb-e7b1-4d87-8737-0d7af3879032"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "818",
+        "uid": "de878fe5-6b14-4026-8451-0246b1db9de7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:29Z",
+      "message": "Successfully provisioned volume pvc-de878fe5-6b14-4026-8451-0246b1db9de7",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:29Z",
+        "name": "data-redis-0.18ec70f529fa080c",
+        "namespace": "s2z",
+        "resourceVersion": "882",
+        "uid": "429850b8-5cb0-465f-b2c1-fd755ffb600f"
+      },
+      "reason": "ProvisioningSucceeded",
+      "reportingComponent": "rancher.io/local-path_local-path-provisioner-776d57c4f4-npv2h_3ee4e6bb-e7b1-4d87-8737-0d7af3879032",
+      "reportingInstance": "",
+      "source": {
+        "component": "rancher.io/local-path_local-path-provisioner-776d57c4f4-npv2h_3ee4e6bb-e7b1-4d87-8737-0d7af3879032"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gateway-58b448865c-5ggsz",
+        "namespace": "s2z",
+        "resourceVersion": "836",
+        "uid": "c86af030-7e02-4753-bc36-8941f42518d1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Successfully assigned s2z/gateway-58b448865c-5ggsz to s2z-local-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-58b448865c-5ggsz.18ec70f46b737848",
+        "namespace": "s2z",
+        "resourceVersion": "844",
+        "uid": "fa15bfb0-f3e2-4171-b065-bb7e0e672fe5"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-58b448865c-5ggsz",
+        "namespace": "s2z",
+        "resourceVersion": "842",
+        "uid": "c86af030-7e02-4753-bc36-8941f42518d1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:27Z",
+      "message": "Container image \"s2z-gateway:kind\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:27Z",
+        "name": "gateway-58b448865c-5ggsz.18ec70f48baf3bc7",
+        "namespace": "s2z",
+        "resourceVersion": "859",
+        "uid": "4c746c10-6975-47ca-bb92-108e8c7eeca8"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-58b448865c-5ggsz",
+        "namespace": "s2z",
+        "resourceVersion": "842",
+        "uid": "c86af030-7e02-4753-bc36-8941f42518d1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:27Z",
+      "message": "Created container: gateway",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:27Z",
+        "name": "gateway-58b448865c-5ggsz.18ec70f491674660",
+        "namespace": "s2z",
+        "resourceVersion": "861",
+        "uid": "7cea455a-5af1-4ad8-b4a3-c1b03f200897"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-58b448865c-5ggsz",
+        "namespace": "s2z",
+        "resourceVersion": "842",
+        "uid": "c86af030-7e02-4753-bc36-8941f42518d1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:27Z",
+      "message": "Started container gateway",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:27Z",
+        "name": "gateway-58b448865c-5ggsz.18ec70f49444ee22",
+        "namespace": "s2z",
+        "resourceVersion": "864",
+        "uid": "5601aae7-ebd5-44da-a149-87749bbc61f0"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:27Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-58b448865c-5ggsz",
+        "namespace": "s2z",
+        "resourceVersion": "842",
+        "uid": "c86af030-7e02-4753-bc36-8941f42518d1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:30Z",
+      "message": "Readiness probe failed: Get \"http://10.244.0.10:8080/healthz\": dial tcp 10.244.0.10:8080: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:27Z",
+        "name": "gateway-58b448865c-5ggsz.18ec70f4babb81ee",
+        "namespace": "s2z",
+        "resourceVersion": "894",
+        "uid": "84235645-40b5-417b-bd7b-40e778ede0d4"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "gateway-58b448865c",
+        "namespace": "s2z",
+        "resourceVersion": "834",
+        "uid": "a6c22dc8-a421-4ddd-96c7-ca95339580f0"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Created pod: gateway-58b448865c-5ggsz",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-58b448865c.18ec70f46ac3d4e7",
+        "namespace": "s2z",
+        "resourceVersion": "841",
+        "uid": "27be4d87-4624-483d-b343-8af12757f4a6"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "798",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Successfully assigned s2z/gateway-c58fb88f-k5szg to s2z-local-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f456e83218",
+        "namespace": "s2z",
+        "resourceVersion": "807",
+        "uid": "8c1749aa-3ceb-4ad9-a68f-28ace6c59048"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "804",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Container image \"s2z-gateway:kind\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f473f386eb",
+        "namespace": "s2z",
+        "resourceVersion": "850",
+        "uid": "3bdb6d25-f190-436a-be9d-c7bd5a614c60"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "804",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Created container: gateway",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f47516ee87",
+        "namespace": "s2z",
+        "resourceVersion": "852",
+        "uid": "855c2474-0402-4b65-9469-0d68439b29e4"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "804",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Started container gateway",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f479300184",
+        "namespace": "s2z",
+        "resourceVersion": "854",
+        "uid": "910ab6f6-18b3-4ea2-8356-1f0c6d0e4d28"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "804",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:29Z",
+      "message": "Readiness probe failed: Get \"http://10.244.0.8:8080/healthz\": dial tcp 10.244.0.8:8080: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f47efde0a8",
+        "namespace": "s2z",
+        "resourceVersion": "886",
+        "uid": "f2a6067c-07ba-4a2f-a35a-43263db2d938"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:32Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}",
+        "kind": "Pod",
+        "name": "gateway-c58fb88f-k5szg",
+        "namespace": "s2z",
+        "resourceVersion": "804",
+        "uid": "b7ad6c86-5a1e-4e88-b83a-f75960d2d122"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:32Z",
+      "message": "Stopping container gateway",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:32Z",
+        "name": "gateway-c58fb88f-k5szg.18ec70f5e7ba8dbc",
+        "namespace": "s2z",
+        "resourceVersion": "932",
+        "uid": "0b4360e4-dd11-42d1-96df-c8b6b9bd3f69"
+      },
+      "reason": "Killing",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "gateway-c58fb88f",
+        "namespace": "s2z",
+        "resourceVersion": "793",
+        "uid": "d60f4e80-6c5d-43b4-a302-e6fc9b0f4707"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Created pod: gateway-c58fb88f-k5szg",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway-c58fb88f.18ec70f455f13b70",
+        "namespace": "s2z",
+        "resourceVersion": "802",
+        "uid": "2e1076e4-3546-4d73-86bf-ff506e40e01c"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:32Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "gateway-c58fb88f",
+        "namespace": "s2z",
+        "resourceVersion": "925",
+        "uid": "d60f4e80-6c5d-43b4-a302-e6fc9b0f4707"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:32Z",
+      "message": "Deleted pod: gateway-c58fb88f-k5szg",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:32Z",
+        "name": "gateway-c58fb88f.18ec70f5e7a961bd",
+        "namespace": "s2z",
+        "resourceVersion": "929",
+        "uid": "523acf48-3cc5-4e80-ba62-7663d46f0b09"
+      },
+      "reason": "SuccessfulDelete",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "gateway",
+        "namespace": "s2z",
+        "resourceVersion": "791",
+        "uid": "9ce86b18-c106-4e6e-9ead-833d746f9f5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Scaled up replica set gateway-c58fb88f from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway.18ec70f455244398",
+        "namespace": "s2z",
+        "resourceVersion": "796",
+        "uid": "261b4a74-da47-4dd1-a799-26e5df5e824d"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "gateway",
+        "namespace": "s2z",
+        "resourceVersion": "832",
+        "uid": "9ce86b18-c106-4e6e-9ead-833d746f9f5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "Scaled up replica set gateway-58b448865c from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "gateway.18ec70f46a613b34",
+        "namespace": "s2z",
+        "resourceVersion": "837",
+        "uid": "621cd168-218e-431f-b07a-34f776b32b6a"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:32Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "gateway",
+        "namespace": "s2z",
+        "resourceVersion": "908",
+        "uid": "9ce86b18-c106-4e6e-9ead-833d746f9f5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:32Z",
+      "message": "Scaled down replica set gateway-c58fb88f from 1 to 0",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:32Z",
+        "name": "gateway.18ec70f5e752f9f2",
+        "namespace": "s2z",
+        "resourceVersion": "926",
+        "uid": "68c29e56-7925-4ad6-987b-0672a6ef35a4"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "812",
+        "uid": "b5130ffa-ffdb-4795-85c5-83848618718f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:30Z",
+      "message": "Successfully assigned s2z/redis-0 to s2z-local-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:30Z",
+        "name": "redis-0.18ec70f548d082dd",
+        "namespace": "s2z",
+        "resourceVersion": "888",
+        "uid": "7399f689-2cc0-4c1b-bce2-6ce963b3b291"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{redis}",
+        "kind": "Pod",
+        "name": "redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "887",
+        "uid": "b5130ffa-ffdb-4795-85c5-83848618718f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:30Z",
+      "message": "Container image \"redis:7\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:30Z",
+        "name": "redis-0.18ec70f561b1a68a",
+        "namespace": "s2z",
+        "resourceVersion": "890",
+        "uid": "5479e445-f45c-4523-9f6f-c3adc8df3eba"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{redis}",
+        "kind": "Pod",
+        "name": "redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "887",
+        "uid": "b5130ffa-ffdb-4795-85c5-83848618718f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:30Z",
+      "message": "Created container: redis",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:30Z",
+        "name": "redis-0.18ec70f562dd18e8",
+        "namespace": "s2z",
+        "resourceVersion": "891",
+        "uid": "13b04515-33b0-4c87-b710-04f596763160"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{redis}",
+        "kind": "Pod",
+        "name": "redis-0",
+        "namespace": "s2z",
+        "resourceVersion": "887",
+        "uid": "b5130ffa-ffdb-4795-85c5-83848618718f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:30Z",
+      "message": "Started container redis",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:30Z",
+        "name": "redis-0.18ec70f5649a7ba0",
+        "namespace": "s2z",
+        "resourceVersion": "892",
+        "uid": "835afd2d-b4ce-4ba9-b696-70bc943ba7f4"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "s2z-local-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "s2z-local-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "name": "redis",
+        "namespace": "s2z",
+        "resourceVersion": "797",
+        "uid": "2117ca81-92b3-4fc3-b689-9999996abc3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "create Claim data-redis-0 Pod redis-0 in StatefulSet redis success",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "redis.18ec70f4584ad410",
+        "namespace": "s2z",
+        "resourceVersion": "813",
+        "uid": "bdbde7b6-a261-4932-9435-21686b65853f"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "statefulset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "statefulset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:26Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "name": "redis",
+        "namespace": "s2z",
+        "resourceVersion": "797",
+        "uid": "2117ca81-92b3-4fc3-b689-9999996abc3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:26Z",
+      "message": "create Pod redis-0 in StatefulSet redis successful",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:26Z",
+        "name": "redis.18ec70f4589438f7",
+        "namespace": "s2z",
+        "resourceVersion": "815",
+        "uid": "525dac6a-7b3b-43ef-bb56-a292cab14380"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "statefulset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "statefulset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:31Z",
+      "involvedObject": {
+        "apiVersion": "keda.sh/v1alpha1",
+        "kind": "ScaledObject",
+        "name": "worker",
+        "namespace": "s2z",
+        "resourceVersion": "831",
+        "uid": "4198bc46-42b0-4ff8-b900-e381542caa90"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:31Z",
+      "message": "Scaler redis-streams is built",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:31Z",
+        "name": "worker.18ec70f5ab8ddb31",
+        "namespace": "s2z",
+        "resourceVersion": "911",
+        "uid": "b4299698-e97c-4a7a-8fb5-262f87672eef"
+      },
+      "reason": "KEDAScalersStarted",
+      "reportingComponent": "keda-operator",
+      "reportingInstance": "",
+      "source": {
+        "component": "keda-operator"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:31Z",
+      "involvedObject": {
+        "apiVersion": "keda.sh/v1alpha1",
+        "kind": "ScaledObject",
+        "name": "worker",
+        "namespace": "s2z",
+        "resourceVersion": "913",
+        "uid": "4198bc46-42b0-4ff8-b900-e381542caa90"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:31Z",
+      "message": "Started scalers watch",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:31Z",
+        "name": "worker.18ec70f5ac77e806",
+        "namespace": "s2z",
+        "resourceVersion": "914",
+        "uid": "7b7d30e3-d00e-4a9a-8ec4-93804a0df8d7"
+      },
+      "reason": "KEDAScalersStarted",
+      "reportingComponent": "keda-operator",
+      "reportingInstance": "",
+      "source": {
+        "component": "keda-operator"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-29T06:42:31Z",
+      "involvedObject": {
+        "apiVersion": "keda.sh/v1alpha1",
+        "kind": "ScaledObject",
+        "name": "worker",
+        "namespace": "s2z",
+        "resourceVersion": "913",
+        "uid": "4198bc46-42b0-4ff8-b900-e381542caa90"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-29T06:42:31Z",
+      "message": "ScaledObject is ready for scaling",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T06:42:31Z",
+        "name": "worker.18ec70f5ac798f33",
+        "namespace": "s2z",
+        "resourceVersion": "916",
+        "uid": "b45e6a68-bae3-492b-b3b8-21929416a5c4"
+      },
+      "reason": "ScaledObjectReady",
+      "reportingComponent": "keda-operator",
+      "reportingInstance": "",
+      "source": {
+        "component": "keda-operator"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

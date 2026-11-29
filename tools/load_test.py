@@ -21,6 +21,12 @@ TERMINAL = {"done", "failed", "dead", "lost"}
 Row = dict[str, str | int | None]
 
 
+def local_session() -> requests.Session:
+    session = requests.Session()
+    session.trust_env = False
+    return session
+
+
 def submit_jobs(
     session: requests.Session, gateway: str, count: int, seed: int, run: str,
     max_tokens: int, on_accept: Callable[[str], None] = lambda job_id: None,
