@@ -1,0 +1,148 @@
+# PROGRESS: task queue
+
+Source of truth: `docs/ARCHITECTURE.md` (sections 7 and 8). Prompts: `docs/PROMPTS.md`.
+Status: `[ ]` todo, `[x]` done, `[BLOCKED]` failed 3 attempts (see notes), `[GATE]` needs the owner (see RUN_ME.md).
+Rule: work top to bottom. Never pass a `[GATE]` that a later task depends on.
+
+## Phase 0: Bootstrap (Nov 28)
+Exit: repo on GitHub, CI green, CARC GPU types noted.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T0.0 | Scaffolding for autonomous execution (CLAUDE.md, PROGRESS.md, PROMPTS.md, commands, settings) | setup | `git log --oneline -1` shows T0.0 | [x] | settings.json deny syntax to verify with /permissions |
+| T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`, `.sfk/`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [ ] | |
+| T0.2 | Cargo workspace with common, gateway, worker; binaries print version; P0.2 deps | P0.2 | `cargo run -q -p gateway -- --version` and same for worker print a version | [ ] | |
+| T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [ ] | |
+| T0.4 | Makefile: build, test, fmt, lint, up-compose, down-compose | P0.4 | `make test` exits 0 | [ ] | |
+| T0.5 | docker-compose.yml: redis:7 with AOF, placeholder services | P0.5 | `docker compose config -q` exits 0 | [ ] | |
+| T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [ ] | |
+| T0.7 | Container runtime available (Docker Desktop or Colima) | P0.8 | `docker info` succeeds | [ ] | |
+| T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [ ] | |
+| T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | |
+| T0.10 | CARC login check: `noderes -c -g`, `noderes -f -g`; note GPU types | P0 / phase 0 | GPU types recorded in Decisions | [GATE] | G2 |
+| T0.11 | Confirm GCP still on Free Trial; note remaining credit and expiry | P0 / phase 0 | Row in Trial credit log | [GATE] | G1 |
+
+## Phase 1: Rust common, gateway, worker on docker compose (Nov 29 to Dec 1)
+Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T1.1 | common: Job, JobStatus, JobPayload, Timings types (serde) and state transitions | P1.1 | `cargo test -p common` covers transitions | [ ] | |
+| T1.2 | common: Redis key helpers and Config from env (REDIS_URL, MAX_QUEUE, SYNC_TIMEOUT, ...) | P1.1 | unit tests for defaults and parse errors pass | [ ] | |
+| T1.3 | common: completion Lua script (won/lost) and `ensure_group()` (ignore BUSYGROUP) | P1.2, P1.3 | Redis integration test: second completion returns lost | [ ] | |
+| T1.4 | gateway: POST /v1/jobs (validate, UUIDv7, HSET, XADD, 202) | P1.4 | integration test: job hash status=queued, stream entry exists | [ ] | |
+| T1.5 | gateway: Idempotency-Key via SET NX EX 86400 | P1.5 | integration test: same key returns same job_id | [ ] | |
+| T1.6 | gateway: admission control 429 + Retry-After when lag+pending > MAX_QUEUE | P1.6 | integration test with MAX_QUEUE=1 gets 429 | [ ] | |
+| T1.7 | gateway: GET /v1/jobs/{id} with ?wait=N long-poll (200 ms, cap 30 s) | P1.7 | integration test: wait returns once status flips | [ ] | |
+| T1.8 | gateway: POST /v1/chat/completions (sync up to SYNC_TIMEOUT, else 202 + Location) | P1.8 | integration test for both branches | [ ] | |
+| T1.9 | gateway: /metrics (section 2.7 names), /healthz, XINFO GROUPS poller every 2 s | P1.9 | test: /metrics contains `gateway_jobs_submitted_total` and `queue_lag` | [ ] | |
+| T1.10 | gateway: graceful shutdown on SIGTERM; README dev section with curl examples | P1.10 | `make test` green; README has curl block | [ ] | |
+| T1.11 | worker: config (BACKEND_URL, BACKEND_HEALTH_PATH, MODEL, concurrency, prefetch, visibility, attempts, drain, env) | P2.1 | unit tests for config parse | [ ] | |
+| T1.12 | worker: register worker:{id}, wait for backend health, Ollama model-presence check, backend_ready_at | P2.2 | integration test against fake server | [ ] | |
+| T1.13 | worker: consumer loop (XREADGROUP COUNT PREFETCH BLOCK 5000) with semaphore | P2.3 | integration test: N jobs consumed | [ ] | |
+| T1.14 | worker: per-job streaming call, first_token_at, completion Lua, XACK; 4xx failed; 5xx left unacked | P2.4 | fake-server tests: success, 4xx, 5xx | [ ] | |
+| T1.15 | worker: reclaimer XAUTOCLAIM, attempts+1, DLQ after MAX_ATTEMPTS | P2.5 | tests: 5xx job reclaimed; DLQ after max attempts | [ ] | |
+| T1.16 | worker: heartbeat 5 s, SIGTERM and /drain bounded by DRAIN_TIMEOUT | P2.6 | test: drain finishes in-flight then exits | [ ] | |
+| T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [ ] | |
+| T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [ ] | |
+| T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/compose/<run_id>/` shows 100 done, 0 lost | [ ] | |
+
+## Phase 2: kind + KEDA + Redis; scale 0 to N; E3 locally (Dec 2 to 4)
+Exit: scales 0 to N to 0; E3 local: 0 lost.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T2.1 | deploy/kind.yaml and kind cluster up | P3.1 | `kubectl get nodes` Ready | [ ] | |
+| T2.2 | KEDA via Helm, pinned chart, namespace keda; version recorded | P3.2 | `kubectl get crd scaledobjects.keda.sh` | [ ] | |
+| T2.3 | deploy/base: redis StatefulSet, gateway Deployment+Service, worker Deployment (replicas 0), ScaledObject | P3.3 | `kubectl kustomize deploy/base` renders | [ ] | |
+| T2.4 | deploy/overlays/local: sim backend (Ollama option), NodePort/port-forward | P3.4 | `kubectl kustomize deploy/overlays/local` renders | [ ] | |
+| T2.5 | linux/arm64 images built and loaded into kind | P3.5 | `docker exec <node> crictl images` lists them | [ ] | |
+| T2.6 | `make up` / `make down` | P3.6 | `make up` then pods Ready; `make down` deletes cluster | [ ] | |
+| T2.7 | Smoke: idle 0, 50 jobs scale to >=1, all done, back to 0; save events/timeline | P3 accept | `results/local/smoke/<run_id>/` exists with timeline | [ ] | |
+| T2.8 | load_test.py --burst N --seed S records ids | P4.1 | pytest for id recording; run on kind | [ ] | |
+| T2.9 | chaos.py (a): kill random worker pod every 20 s during 200-job burst | P4.2a | results/local/e3/kill/<run_id>/, 0 lost | [ ] | |
+| T2.10 | chaos.py (b): force scale-down mid-burst (maxReplicaCount 0 for 30 s) | P4.2b | results/local/e3/scaledown/<run_id>/, 0 lost | [ ] | |
+| T2.11 | chaos.py (c): restart Redis pod once (AOF) | P4.2c | results/local/e3/redis/<run_id>/, 0 lost | [ ] | |
+| T2.12 | Known risk: long jobs + short cooldown; record mid-job scale-to-0 and reclaim | P4.5 | results/local/e3/longjob/<run_id>/ + mitigation noted | [ ] | |
+| T2.13 | E3 scenario x outcome table in PROGRESS.md (from results files) | P4 accept | table below filled | [ ] | |
+
+## Phase 3: Observability, profiler, load test (Dec 5 to 6)
+Exit: dashboards live; profiler prints phases on kind.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T3.1 | kube-prometheus-stack locally with small requests | P5.1 | Prometheus pod Ready | [ ] | |
+| T3.2 | ServiceMonitors for gateway, worker, backend | P5.1 | targets up in Prometheus | [ ] | |
+| T3.3 | Grafana dashboard JSON in observability/ | P5.2 | JSON loads; panels listed in P5.2 present | [ ] | |
+| T3.4 | tools/measure_cold_start.py per section 2.8 (kind and GKE) | P5.3 | pytest on phase math; prints table on kind | [ ] | |
+| T3.5 | load_test.py burst-idle-burst with seed, per-job CSV | P5.4 | pytest; CSV written | [ ] | |
+| T3.6 | analyze.py: p50/p95 warm vs cold, replica-seconds, node-seconds | P5.4 | pytest on fixture CSV | [ ] | |
+| T3.7 | 3 local profiler runs | P5 accept | 3 dirs under results/local/e1/ | [ ] | |
+
+## Phase 4: CARC GPU (Dec 7 to 10)
+Exit: results/carc/ filled.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T4.1 | carc/run_on_carc.md (VPN, noderes, GPU choice, apptainer module, account) | P8.1 | file exists, commands checked against CARC docs | [ ] | |
+| T4.2 | carc/setup_login_node.sh (vLLM .sif, weights to /project and /scratch1) | P8.2 | `shellcheck` passes; `--dry-run` prints flow | [ ] | |
+| T4.3 | Static x86_64 musl gateway and worker (cargo-zigbuild); redis option | P8.3 | `file` shows static x86-64 ELF | [ ] | |
+| T4.4 | carc/vllm_e2e.sbatch | P8.4 | shellcheck; `--dry-run` prints flow | [ ] | |
+| T4.5 | carc/model_load.sbatch (storage tiers, 3 cold starts each) | P8.5 | shellcheck; `--dry-run` prints flow | [ ] | |
+| T4.6 | Fail-fast checks and full dry run of all CARC scripts | P8.6 | dry run output saved in task notes | [ ] | |
+| T4.7 | Owner runs setup + sbatch on CARC, copies results back | P8 accept | results/carc/e1c, e2c, e5 exist | [GATE] | G2 |
+| T4.8 | Owner confirms CARC allows Redis/gateway in a CPU job reachable by GPU jobs | P8b pre | answer in Decisions | [GATE] | G2, optional |
+| T4.9 | crates/slurm-scaler + carc/gpu_worker.sbatch | P8b.1-2 | `make test` green | [ ] | after T4.8 |
+| T4.10 | Owner runs E7, 3 runs | P8b.3-4 | results/carc/e7/ | [GATE] | G2, optional |
+
+## Phase 5: GKE trial, CPU only (Dec 8 to 14)
+Exit: all GKE results captured; dashboards recorded.
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T5.1 | Owner confirms Free Trial, credit, expiry, us-central1 CPU quotas | P6.1 | Trial credit log row; quotas in Decisions | [GATE] | G1 |
+| T5.2 | infra/gke Terraform (zonal cluster, system pool, worker pool 0..2 with label+taint, Artifact Registry; no GPU, no LB) | P6.2 | `terraform fmt -check` and `terraform validate` pass | [ ] | |
+| T5.3 | deploy/overlays/gke (nodeSelector, toleration, Ollama, preStop, grace 360) | P2.6 / P6.5 | `kubectl kustomize deploy/overlays/gke` renders | [ ] | |
+| T5.4 | Dockerfile for Ollama with qwen2.5:0.5b baked in; amd64 buildx targets in Makefile (no push) | P6.4 | `make images-amd64` builds locally | [ ] | |
+| T5.5 | `terraform plan` (only if credentials already work) and RUN_ME.md apply steps | P6.3 | plan output saved or gate noted | [GATE] | G1 |
+| T5.6 | Owner: apply, push images, install KEDA + prom, deploy, smoke from 0 nodes | P6.4-6 | results/gke/smoke/<run_id>/ | [GATE] | G1 |
+| T5.7 | E1 baseline, 5 cold starts | P7.1 | results/gke/e1/ | [GATE] | G1 |
+| T5.8 | E2 variants (baked model, smaller image/streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | [GATE] | G1 |
+| T5.9 | E3 on GKE incl. node deletion | P7.3 | results/gke/e3/ | [GATE] | G1 |
+| T5.10 | E5 burst-idle-burst warm vs cold | P7.4 | results/gke/e5/ | [GATE] | G1 |
+
+## Phase 6: Teardown (Dec 15)
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T6.1 | terraform destroy; delete leftover disks, images, firewall rules; console empty | P7.7 | owner confirms no resources | [GATE] | G1 |
+
+## Phase 7: Write-up (Dec 16 to 20)
+
+| ID | Goal | Prompt | Acceptance check | Status | Notes |
+|---|---|---|---|---|---|
+| T7.1 | E4 computed GPU cost (cited L4 price, URL and date) | P9.1 | results/calc/e4/ | [ ] | needs T4.7, T5.10 |
+| T7.2 | README (diagram, 5-command local run, results tables, tradeoffs, limits) | P9.2 | every number traced in docs/numbers.md | [ ] | |
+| T7.3 | docs/results.md methodology | P9.3 | file exists | [ ] | |
+| T7.4 | docs/blog.md 600 words | P9.4 | `wc -w` about 600 | [ ] | |
+| T7.5 | Two resume bullets from measured values; print number list | P9.5-6 | numbers list printed with sources | [ ] | |
+
+## E3 outcomes (filled only from results/ files)
+
+| Env | Scenario | Jobs | Done | Failed | Dead | Lost | Duplicates | Source |
+|---|---|---|---|---|---|---|---|---|
+
+## Trial credit log
+
+| Date | Remaining credit | Expiry | Checked by | Notes |
+|---|---|---|---|---|
+
+## Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-11-28 | Task queue derived from ARCHITECTURE sections 7 and 8 | single source of truth |
+
+## Open issues
+
+- None yet.
