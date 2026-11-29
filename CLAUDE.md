@@ -69,7 +69,12 @@ Commits and docs
 - Never print, log or commit secrets. Never read `.env` files.
 - If a fact about a tool (KEDA, Ollama, vLLM, GKE, Terraform, Apptainer, Slurm) is uncertain, check official docs or `--help` and note what was checked in the task notes.
 
-## Autonomy rules
+## Session scope
+
+- One phase per session. Run it with `/next <phase>`, or one task at a time with `/next`.
+- Stop at the end of the phase. Never continue into the next phase without the owner saying so.
+
+## Autonomy rules (within the current phase)
 
 1. Execute tasks in PROGRESS.md order. Never skip past a `[GATE]`.
 2. Free local tools may be installed with Homebrew if missing (colima, kind, kubectl, helm, docker CLI, cargo-zigbuild, shellcheck, terraform). No sudo. Check before installing.
@@ -83,7 +88,7 @@ Commits and docs
 - **G1 Google Cloud:** anything that touches GCP (Phase 5). Prepare Terraform; run `terraform plan` only if credentials already work; never apply. Exact commands go in RUN_ME.md.
 - **G2 CARC:** anything needing ssh, VPN or Duo (Phase 4). Prepare scripts and a dry run; the owner runs them.
 - **G3 Money, sudo, deleting files outside this repo, or any billing change:** always stop.
-- **G4 End of each phase:** print a 5-line summary, then continue to the next phase unless the next task is a GATE.
+- **G4 End of each phase:** print a 5-line summary and stop. The owner starts the next phase.
 
 ## Do not touch
 
@@ -92,4 +97,4 @@ Commits and docs
 
 ## How to resume
 
-Read `PROGRESS.md`, then run `/next`. Run `/status` for a summary of done, next, blocked and gates.
+Read `PROGRESS.md`, run `/status`, then `/next <phase>` for the current phase (or `/next` for one task).

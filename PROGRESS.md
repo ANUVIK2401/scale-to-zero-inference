@@ -21,6 +21,7 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | after T0.8 push |
 | T0.10 | CARC login check: `noderes -c -g`, `noderes -f -g`; note GPU types | P0 / phase 0 | GPU types recorded in Decisions | [GATE] | G2 |
 | T0.11 | Confirm GCP still on Free Trial; note remaining credit and expiry | P0 / phase 0 | Row in Trial credit log | [GATE] | G1 |
+| T0.12 | Switch to phase-by-phase execution (/next <phase>, one phase per session) | owner request | `/next` doc and CLAUDE.md session scope updated | [x] | next.md: no arg = 1 task, /next <phase> = that phase only; CLAUDE.md: one phase per session |
 
 ## Phase 1: Rust common, gateway, worker on docker compose (Nov 29 to Dec 1)
 Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
