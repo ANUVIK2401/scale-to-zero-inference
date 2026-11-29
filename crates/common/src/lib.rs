@@ -3,6 +3,7 @@
 pub mod config;
 pub mod job;
 pub mod keys;
+pub mod redis_ops;
 
 pub use config::{ConfigError, GatewayConfig};
 pub use job::{now_ms, Job, JobPayload, JobStatus, Message, Timings, ValidationError};

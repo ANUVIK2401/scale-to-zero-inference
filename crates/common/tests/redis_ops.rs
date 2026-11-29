@@ -1,0 +1,69 @@
+//! Integration tests against REDIS_URL (skipped when unset).
+
+use common::keys;
+use common::redis_ops::{
+    complete_job, ensure_group, test_connection, Completion, CompletionOutcome,
+};
+use redis::AsyncCommands;
+
+fn completion(output: &str) -> Completion {
+    Completion {
+        output: output.into(),
+        prompt_tokens: 3,
+        completion_tokens: 5,
+        first_token_at: 10,
+        finished_at: 20,
+        worker: "w1".into(),
+    }
+}
+
+#[tokio::test]
+async fn ensure_group_is_idempotent() {
+    let Some(mut con) = test_connection(1).await else {
+        return;
+    };
+    ensure_group(&mut con).await.unwrap();
+    ensure_group(&mut con).await.unwrap();
+    let groups: redis::streams::StreamInfoGroupsReply =
+        con.xinfo_groups(keys::STREAM).await.unwrap();
+    assert_eq!(groups.groups.len(), 1);
+    assert_eq!(groups.groups[0].name, keys::GROUP);
+}
+
+#[tokio::test]
+async fn second_completion_loses() {
+    let Some(mut con) = test_connection(2).await else {
+        return;
+    };
+    let k = keys::job("j1");
+    let _: () = con.hset(&k, "status", "running").await.unwrap();
+    assert_eq!(
+        complete_job(&mut con, "j1", &completion("first"))
+            .await
+            .unwrap(),
+        CompletionOutcome::Won
+    );
+    assert_eq!(
+        complete_job(&mut con, "j1", &completion("second"))
+            .await
+            .unwrap(),
+        CompletionOutcome::Lost
+    );
+    let out: String = con.hget(&k, "output").await.unwrap();
+    assert_eq!(out, "first", "loser must not overwrite the winner");
+}
+
+#[tokio::test]
+async fn completion_of_missing_job_does_not_create_it() {
+    let Some(mut con) = test_connection(3).await else {
+        return;
+    };
+    assert_eq!(
+        complete_job(&mut con, "gone", &completion("x"))
+            .await
+            .unwrap(),
+        CompletionOutcome::Missing
+    );
+    let exists: bool = con.exists(keys::job("gone")).await.unwrap();
+    assert!(!exists);
+}
