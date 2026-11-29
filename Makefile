@@ -4,9 +4,11 @@ KIND_CLUSTER := s2z-local
 KIND_KUBECONFIG := $(abspath $(shell git rev-parse --git-dir)/kind-local.kubeconfig)
 LOCAL_KUBECTL := kubectl --kubeconfig "$(KIND_KUBECONFIG)" --context kind-$(KIND_CLUSTER)
 KEDA_VERSION = $(shell cat deploy/keda.version)
+MONITORING_VERSION = $(shell cat observability/chart.version)
 
 .PHONY: build test fmt fmt-check lint cargo-test pytest up-compose down-compose
 .PHONY: kind-cluster keda-install images-kind up down
+.PHONY: monitoring-core
 
 build:
 	cargo build --workspace
@@ -67,3 +69,11 @@ up: keda-install images-kind
 
 down:
 	kind delete cluster --name "$(KIND_CLUSTER)" --kubeconfig "$(KIND_KUBECONFIG)"
+
+monitoring-core: kind-cluster
+	helm upgrade --install s2z-monitoring kube-prometheus-stack \
+		--repo https://prometheus-community.github.io/helm-charts --version "$(MONITORING_VERSION)" \
+		--namespace monitoring --create-namespace --values observability/prometheus-values.yaml \
+		--kubeconfig "$(KIND_KUBECONFIG)" --kube-context kind-$(KIND_CLUSTER) --wait --timeout 300s
+	$(LOCAL_KUBECTL) -n monitoring wait --for=create pod -l app.kubernetes.io/name=prometheus --timeout=120s
+	$(LOCAL_KUBECTL) -n monitoring wait --for=condition=Ready pod -l app.kubernetes.io/name=prometheus --timeout=120s

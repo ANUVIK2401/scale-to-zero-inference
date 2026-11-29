@@ -1,0 +1,5 @@
+NAME                                                READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+prometheus-s2z-monitoring-prometheus-0              2/2     Running   0          101s   10.244.0.42   s2z-local-control-plane   <none>           <none>
+s2z-monitoring-grafana-7d446c9967-t5w2k             3/3     Running   0          110s   10.244.0.41   s2z-local-control-plane   <none>           <none>
+s2z-monitoring-kube-state-metrics-59fc7869b-bpbxt   1/1     Running   0          110s   10.244.0.39   s2z-local-control-plane   <none>           <none>
+s2z-monitoring-operator-78664885cb-mcvgv            1/1     Running   0          110s   10.244.0.40   s2z-local-control-plane   <none>           <none>
