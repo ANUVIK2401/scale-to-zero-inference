@@ -1,0 +1,53 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: s2z-gateway
+  namespace: s2z
+spec:
+  selector:
+    matchLabels:
+      app: gateway
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s
+      scrapeTimeout: 3s
+      relabelings:
+        - targetLabel: job
+          replacement: s2z-gateway
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: s2z-worker
+  namespace: s2z
+spec:
+  selector:
+    matchLabels:
+      app: worker
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 5s
+      scrapeTimeout: 3s
+      relabelings:
+        - targetLabel: job
+          replacement: s2z-worker
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: s2z-backend
+  namespace: s2z
+spec:
+  selector:
+    matchLabels:
+      app: worker
+  endpoints:
+    - port: backend
+      path: /metrics
+      interval: 5s
+      scrapeTimeout: 3s
+      relabelings:
+        - targetLabel: job
+          replacement: s2z-backend
