@@ -47,7 +47,10 @@ pub async fn start_attempt<C: ConnectionLike + Send>(
 /// Returns 1 = won, 0 = lost (already done), -1 = job hash missing.
 const COMPLETE_LUA: &str = r#"
 if redis.call('EXISTS', KEYS[1]) == 0 then return -1 end
-if redis.call('HGET', KEYS[1], 'status') == 'done' then return 0 end
+if redis.call('HGET', KEYS[1], 'status') == 'done' then
+  redis.call('HINCRBY', KEYS[1], 'duplicate_completions', 1)
+  return 0
+end
 redis.call('HSET', KEYS[1], 'status', 'done', 'output', ARGV[1],
   'prompt_tokens', ARGV[2], 'completion_tokens', ARGV[3],
   'first_token_at', ARGV[4], 'finished_at', ARGV[5], 'worker', ARGV[6])

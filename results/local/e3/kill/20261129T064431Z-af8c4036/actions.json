@@ -1,0 +1,16 @@
+[
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795934714247,
+    "open_jobs": 140,
+    "pod": "worker-68d8f4c4b5-wwpl4",
+    "uid": "9558e2d2-2cdb-4642-a31c-72878e8181b2"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795934734562,
+    "open_jobs": 41,
+    "pod": "worker-68d8f4c4b5-klvvd",
+    "uid": "535136a2-279e-45f3-933d-6a7e63b539e5"
+  }
+]

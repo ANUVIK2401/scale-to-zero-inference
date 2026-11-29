@@ -51,6 +51,8 @@ async fn second_completion_loses() {
     );
     let out: String = con.hget(&k, "output").await.unwrap();
     assert_eq!(out, "first", "loser must not overwrite the winner");
+    let duplicates: u64 = con.hget(&k, "duplicate_completions").await.unwrap();
+    assert_eq!(duplicates, 1);
 }
 
 #[tokio::test]
