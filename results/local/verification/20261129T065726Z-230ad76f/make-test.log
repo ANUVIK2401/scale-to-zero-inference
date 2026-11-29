@@ -1,0 +1,111 @@
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+cargo test --workspace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (target/debug/deps/common-2da6321cf1dc4eeb)
+
+running 14 tests
+test job::tests::state_machine_edges_match_spec ... ok
+test config::tests::defaults_when_unset ... ok
+test keys::tests::key_formats_match_spec ... ok
+test job::tests::status_round_trips_through_str ... ok
+test job::tests::payload_defaults_apply ... ok
+test config::tests::bad_number_is_an_error ... ok
+test config::tests::overrides_and_empty_values ... ok
+test test_redis::tests::invalid_url_skips ... ok
+test job::tests::validation_accepts_good_and_rejects_bad ... ok
+test test_redis::tests::default_is_db_15 ... ok
+test test_redis::tests::same_server_different_db_runs ... ok
+test test_redis::tests::db_zero_skips_even_without_path ... ok
+test test_redis::tests::explicit_scratch_db_runs ... ok
+test test_redis::tests::same_as_main_url_skips ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/redis_ops.rs (target/debug/deps/redis_ops-98112fc9bc4427a9)
+
+running 5 tests
+test completion_of_missing_job_does_not_create_it ... ok
+test second_completion_loses ... ok
+test ensure_group_is_idempotent ... ok
+test set_terminal_never_overwrites_done ... ok
+test start_attempt_cannot_reopen_or_recreate_job ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running unittests src/lib.rs (target/debug/deps/gateway-9689897225cd776d)
+
+running 1 test
+test store::tests::job_view_parses_hash ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/gateway-b49168846111f9b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/deps/api-fa365119cc2c22d3)
+
+running 7 tests
+test metrics_and_healthz ... ok
+test invalid_payload_is_400_and_not_queued ... ok
+test idempotency_key_returns_same_job ... ok
+test submit_writes_hash_and_stream_entry ... ok
+test long_poll_returns_when_job_finishes ... ok
+test backlog_over_max_queue_is_429 ... ok
+test chat_completions_sync_and_timeout ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
+
+     Running unittests src/lib.rs (target/debug/deps/worker-4bc7d9ef82540844)
+
+running 5 tests
+test config::tests::defaults ... ok
+test config::tests::vllm_and_validation ... ok
+test backend::tests::empty_delta_does_not_set_first_token ... ok
+test backend::tests::parser_handles_split_chunks_and_done ... ok
+test tests::blocking_connection_recovers_after_disconnect ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/main.rs (target/debug/deps/worker-e9e0edf92ba65394)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/worker.rs (target/debug/deps/worker-14fb77093eef65ce)
+
+running 4 tests
+test slow_job_reclaimed_mid_flight_counts_one_duplicate ... ok
+test server_error_is_reclaimed_and_retried ... ok
+test success_then_4xx_then_drain_finishes_in_flight ... ok
+test persistent_errors_go_to_dlq_after_max_attempts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.41s
+
+   Doc-tests common
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+uv run --project tools pytest -q tools/tests
+........................................................................ [ 83%]
+..............                                                           [100%]
+86 passed in 0.20s

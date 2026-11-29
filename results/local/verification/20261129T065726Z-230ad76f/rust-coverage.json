@@ -1,0 +1,87 @@
+{
+  "covered": 1276,
+  "files": {
+    "crates/common/src/config.rs": {
+      "count": 56,
+      "covered": 49,
+      "percent": 87.5
+    },
+    "crates/common/src/job.rs": {
+      "count": 126,
+      "covered": 123,
+      "percent": 97.61904761904762
+    },
+    "crates/common/src/keys.rs": {
+      "count": 14,
+      "covered": 14,
+      "percent": 100
+    },
+    "crates/common/src/redis_ops.rs": {
+      "count": 67,
+      "covered": 67,
+      "percent": 100
+    },
+    "crates/common/src/test_redis.rs": {
+      "count": 121,
+      "covered": 102,
+      "percent": 84.29752066115702
+    },
+    "crates/gateway/src/api.rs": {
+      "count": 169,
+      "covered": 156,
+      "percent": 92.3076923076923
+    },
+    "crates/gateway/src/error.rs": {
+      "count": 20,
+      "covered": 12,
+      "percent": 60
+    },
+    "crates/gateway/src/lib.rs": {
+      "count": 64,
+      "covered": 45,
+      "percent": 70.3125
+    },
+    "crates/gateway/src/main.rs": {
+      "count": 63,
+      "covered": 0,
+      "percent": 0
+    },
+    "crates/gateway/src/store.rs": {
+      "count": 123,
+      "covered": 114,
+      "percent": 92.6829268292683
+    },
+    "crates/worker/src/backend.rs": {
+      "count": 152,
+      "covered": 142,
+      "percent": 93.42105263157895
+    },
+    "crates/worker/src/config.rs": {
+      "count": 86,
+      "covered": 67,
+      "percent": 77.90697674418605
+    },
+    "crates/worker/src/jobs.rs": {
+      "count": 107,
+      "covered": 89,
+      "percent": 83.17757009345794
+    },
+    "crates/worker/src/lib.rs": {
+      "count": 232,
+      "covered": 220,
+      "percent": 94.82758620689656
+    },
+    "crates/worker/src/main.rs": {
+      "count": 74,
+      "covered": 0,
+      "percent": 0
+    },
+    "crates/worker/src/reclaim.rs": {
+      "count": 82,
+      "covered": 76,
+      "percent": 92.6829268292683
+    }
+  },
+  "lines": 1556,
+  "percent": 82.0051413881748
+}

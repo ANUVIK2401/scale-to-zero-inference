@@ -1,0 +1,10 @@
+{
+  "coverage": {
+    "python": "Python standard-library executable-line tracing with pytest",
+    "rust": "LLVM source coverage with workspace tests"
+  },
+  "env": "local-verification",
+  "git_sha": "5112c10201cc61769979bcf1e26dc77137e1f2bf",
+  "redis_test_database": 15,
+  "redis_test_service": "s2z-w1-test-redis"
+}

@@ -1,0 +1,35 @@
+{
+  "covered": 1108,
+  "files": {
+    "tools/analyze.py": {
+      "covered": 108,
+      "lines": 124
+    },
+    "tools/chaos.py": {
+      "covered": 180,
+      "lines": 185
+    },
+    "tools/kube_local.py": {
+      "covered": 62,
+      "lines": 62
+    },
+    "tools/load_test.py": {
+      "covered": 186,
+      "lines": 300
+    },
+    "tools/long_job.py": {
+      "covered": 144,
+      "lines": 166
+    },
+    "tools/measure_cold_start.py": {
+      "covered": 315,
+      "lines": 324
+    },
+    "tools/smoke.py": {
+      "covered": 113,
+      "lines": 115
+    }
+  },
+  "lines": 1276,
+  "percent": 86.83385579937304
+}

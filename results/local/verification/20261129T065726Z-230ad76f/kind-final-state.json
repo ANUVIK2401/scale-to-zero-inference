@@ -1,0 +1,16 @@
+{
+  "context": "kind-s2z-local",
+  "gateway_health": "ok",
+  "monitoring_pods": [
+    "prometheus-s2z-monitoring-prometheus-0",
+    "s2z-monitoring-grafana-7d446c9967-t5w2k"
+  ],
+  "monitoring_ready": true,
+  "node_names": [
+    "s2z-local-control-plane"
+  ],
+  "node_ready": true,
+  "worker_desired": 0,
+  "worker_pods": 0,
+  "worker_ready": 0
+}
