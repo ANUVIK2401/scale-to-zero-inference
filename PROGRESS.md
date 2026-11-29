@@ -30,12 +30,12 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.1 | common: Job, JobStatus, JobPayload, Timings types (serde) and state transitions | P1.1 | `cargo test -p common` covers transitions | [x] | 4 unit tests: transitions, round trip, validation boundaries, defaults |
 | T1.2 | common: Redis key helpers and Config from env (REDIS_URL, MAX_QUEUE, SYNC_TIMEOUT, ...) | P1.1 | unit tests for defaults and parse errors pass | [x] | tests: key formats, defaults, empty override, parse error |
 | T1.3 | common: completion Lua script (won/lost) and `ensure_group()` (ignore BUSYGROUP) | P1.2, P1.3 | Redis integration test: second completion returns lost | [x] | 3 Redis integration tests (idempotent group, won/lost, missing hash); helper panics if REDIS_URL set but down |
-| T1.4 | gateway: POST /v1/jobs (validate, UUIDv7, HSET, XADD, 202) | P1.4 | integration test: job hash status=queued, stream entry exists | [ ] | |
-| T1.5 | gateway: Idempotency-Key via SET NX EX 86400 | P1.5 | integration test: same key returns same job_id | [ ] | |
-| T1.6 | gateway: admission control 429 + Retry-After when lag+pending > MAX_QUEUE | P1.6 | integration test with MAX_QUEUE=1 gets 429 | [ ] | |
-| T1.7 | gateway: GET /v1/jobs/{id} with ?wait=N long-poll (200 ms, cap 30 s) | P1.7 | integration test: wait returns once status flips | [ ] | |
-| T1.8 | gateway: POST /v1/chat/completions (sync up to SYNC_TIMEOUT, else 202 + Location) | P1.8 | integration test for both branches | [ ] | |
-| T1.9 | gateway: /metrics (section 2.7 names), /healthz, XINFO GROUPS poller every 2 s | P1.9 | test: /metrics contains `gateway_jobs_submitted_total` and `queue_lag` | [ ] | |
+| T1.4 | gateway: POST /v1/jobs (validate, UUIDv7, HSET, XADD, 202) | P1.4 | integration test: job hash status=queued, stream entry exists | [x] | test submit_writes_hash_and_stream_entry (status queued, TTL, Location); invalid payload 400 |
+| T1.5 | gateway: Idempotency-Key via SET NX EX 86400 | P1.5 | integration test: same key returns same job_id | [x] | test idempotency_key_returns_same_job (xlen 2 for 3 posts; 200-char key 400) |
+| T1.6 | gateway: admission control 429 + Retry-After when lag+pending > MAX_QUEUE | P1.6 | integration test with MAX_QUEUE=1 gets 429 | [x] | test backlog_over_max_queue_is_429 (3rd submit with lag 2 > 1); admission reads XINFO per request, nil lag falls back to XLEN |
+| T1.7 | gateway: GET /v1/jobs/{id} with ?wait=N long-poll (200 ms, cap 30 s) | P1.7 | integration test: wait returns once status flips | [x] | test long_poll_returns_when_job_finishes (returns on done, under 5 s with wait=10); 404 for unknown id |
+| T1.8 | gateway: POST /v1/chat/completions (sync up to SYNC_TIMEOUT, else 202 + Location) | P1.8 | integration test for both branches | [x] | test chat_completions_sync_and_timeout (200 OpenAI body; 202 + Location with no worker); stream=true rejected 400 |
+| T1.9 | gateway: /metrics (section 2.7 names), /healthz, XINFO GROUPS poller every 2 s | P1.9 | test: /metrics contains `gateway_jobs_submitted_total` and `queue_lag` | [x] | test metrics_and_healthz; histogram labels path/method/status |
 | T1.10 | gateway: graceful shutdown on SIGTERM; README dev section with curl examples | P1.10 | `make test` green; README has curl block | [ ] | |
 | T1.11 | worker: config (BACKEND_URL, BACKEND_HEALTH_PATH, MODEL, concurrency, prefetch, visibility, attempts, drain, env) | P2.1 | unit tests for config parse | [ ] | |
 | T1.12 | worker: register worker:{id}, wait for backend health, Ollama model-presence check, backend_ready_at | P2.2 | integration test against fake server | [ ] | |
@@ -143,6 +143,8 @@ Exit: all GKE results captured; dashboards recorded.
 |---|---|---|
 | 2026-11-28 | Task queue derived from ARCHITECTURE sections 7 and 8 | single source of truth |
 | 2026-11-28 | Pin SDKROOT to Xcode MacOSX15.5.sdk in .cargo/config.toml [env] (force=false) | CLT default SDK 27.2 .tbd files break clang 17 ld ("unknown architecture arm64e.x1-macos"); Xcode SDK 15.5 links |
+| 2026-11-28 | T1.4 to T1.9 landed in one commit | handlers share api.rs/store.rs; splitting would create commits that do not build alone |
+| 2026-11-28 | Gateway uses redis ConnectionManager | auto-reconnect needed for the Redis restart chaos scenario (E3c) |
 
 ## Open issues
 
