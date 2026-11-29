@@ -2,8 +2,36 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: s2z
 resources:
+  - ../../base
   - namespace.yaml
-  - redis.yaml
-  - gateway.yaml
-  - worker.yaml
-  - scaledobject.yaml
+patches:
+  - path: worker-deployment.yaml
+  - path: redis-statefulset.yaml
+  # The simulator sidecar is replaced, not merged: the Ollama sidecar has a different name.
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: worker
+    path: ollama-sidecar.yaml
+  # Same two triggers as overlays/local (lag plus pending entries). Only the replica cap
+  # changes: the workers pool tops out at 2 nodes and one worker fills an e2-standard-4.
+  - target:
+      group: keda.sh
+      version: v1alpha1
+      kind: ScaledObject
+      name: worker
+    patch: |-
+      - op: replace
+        path: /spec/maxReplicaCount
+        value: 2
+      - op: add
+        path: /spec/triggers/-
+        value:
+          type: redis-streams
+          metadata:
+            addressFromEnv: REDIS_ADDR
+            stream: jobs
+            consumerGroup: workers
+            pendingEntriesCount: "8"
+            activationLagCount: "0"
