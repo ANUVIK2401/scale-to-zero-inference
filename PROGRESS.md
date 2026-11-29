@@ -46,7 +46,7 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.16 | worker: heartbeat 5 s, SIGTERM and /drain bounded by DRAIN_TIMEOUT | P2.6 | test: drain finishes in-flight then exits | [x] | test: cancel while job running, run() returns only after it is done, 0 pending. Drain can wait up to BLOCK (5 s) for the current read |
 | T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [x] | test: slow job reclaimed mid-flight -> done=1, duplicates == reclaimed; counters mirrored in Stats for tests |
 | T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [x] | make up-compose: redis/gateway/worker running; real Ollama job done in ~1.1 s; SIGTERM drained; sim v1.2.0 verified (/health, SSE, durations need units). Integration tests use a separate Redis on DB 15 |
-| T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/phase1/<run_id>/` shows 100 done, 0 lost | [x] | Source: `results/local/phase1/20261129T063604Z-ce4f350d/outcome.json`. Per-job timings and duplicate counter scrapes are in the same run. Compose Redis stays on the private network. |
+| T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/phase1/<run_id>/` shows 100 done, 0 lost | [x] | See `results/local/phase1/20261129T063604Z-ce4f350d/outcome.json`. Per-job timings and duplicate counter scrapes are in the same run. Compose Redis stays on the private network. |
 | T1.20 | Use the SDK from the selected Xcode installation | overnight | Fresh host linker invocation succeeds | [x] | The pinned SDK directory disappeared after the local Xcode update. Cargo now uses the selected toolchain. |
 | T1.21 | Guard a reclaimed job against reopening after completion | overnight | A stale attempt cannot overwrite or recreate the job hash | [x] | Atomic Redis claim, tested with a dedicated Redis container on DB 15. |
 
@@ -74,13 +74,16 @@ Exit: dashboards live; profiler prints phases on kind.
 
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
-| T3.1 | kube-prometheus-stack locally with small requests | P5.1 | Prometheus pod Ready | [ ] | |
-| T3.2 | ServiceMonitors for gateway, worker, backend | P5.1 | targets up in Prometheus | [ ] | |
-| T3.3 | Grafana dashboard JSON in observability/ | P5.2 | JSON loads; panels listed in P5.2 present | [ ] | |
-| T3.4 | tools/measure_cold_start.py per section 2.8 (kind and GKE) | P5.3 | pytest on phase math; prints table on kind | [ ] | |
-| T3.5 | load_test.py burst-idle-burst with seed, per-job CSV | P5.4 | pytest; CSV written | [ ] | |
-| T3.6 | analyze.py: p50/p95 warm vs cold, replica-seconds, node-seconds | P5.4 | pytest on fixture CSV | [ ] | |
-| T3.7 | 3 local profiler runs | P5 accept | 3 dirs under results/local/e1/ | [ ] | |
+| T3.1 | kube-prometheus-stack locally with small requests | P5.1 | Prometheus pod Ready | [x] | Prometheus is Ready. `results/local/observability/20261129T065042Z-5e7cc3db/pods-ready.txt`. |
+| T3.2 | ServiceMonitors for gateway, worker, backend | P5.1 | targets up in Prometheus | [x] | Gateway, worker, and backend scrapes were up. `results/local/observability/20261129T065042Z-5e7cc3db/prometheus-targets.json`. |
+| T3.3 | Grafana dashboard JSON in observability/ | P5.2 | JSON loads; panels listed in P5.2 present | [x] | Grafana loaded the matching panel queries. `results/local/observability/20261129T065042Z-5e7cc3db/grafana-dashboard.json`. |
+| T3.4 | tools/measure_cold_start.py per section 2.8 (kind and GKE) | P5.3 | pytest on phase math; prints table on kind | [x] | Phase math and timing correlation are tested, and the profiler printed the phase table on kind. |
+| T3.5 | load_test.py burst-idle-burst with seed, per-job CSV | P5.4 | pytest; CSV written | [x] | Warm and cold bursts passed and preserved their job IDs. `results/local/e5/20261129T065419Z-93958811/outcome.json`. |
+| T3.6 | analyze.py: p50/p95 warm vs cold, replica-seconds, node-seconds | P5.4 | pytest on fixture CSV | [x] | Latency percentiles and sampled capacity. `results/local/e5/20261129T065419Z-93958811/summary.json`. |
+| T3.7 | 3 local profiler runs | P5 accept | 3 dirs under results/local/e1/ | [x] | Accepted profiles are linked in the overnight report. The stale activation profile is preserved separately. |
+| T3.8 | Build gateway and worker with buildx for linux/amd64 | W1 | Both local image platforms inspected | [x] | `results/local/images/20261129T065633Z-ec7812d2/images.txt`. |
+| T3.9 | Verify local tests and line coverage | W1 | make test, sfk-test, and coverage evidence | [x] | `results/local/verification/20261129T065726Z-230ad76f`. |
+| T3.10 | Write the overnight report and leave kind running | W1 | Local handoff is committed | [x] | `docs/overnight_report.md`. |
 
 ## Phase 4: CARC GPU (Dec 7 to 10)
 Exit: results/carc/ filled.
