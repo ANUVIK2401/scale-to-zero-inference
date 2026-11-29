@@ -9,8 +9,10 @@ import subprocess
 import time
 from collections import Counter
 from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from threading import Event
 from uuid import uuid4
 
 import requests
@@ -19,6 +21,8 @@ TIMINGS = ("created_at", "enqueued_at", "claimed_at", "first_token_at", "finishe
 FIELDS = ("job_id", "status", "attempts", *TIMINGS)
 TERMINAL = {"done", "failed", "dead", "lost"}
 Row = dict[str, str | int | None]
+METRICS_FIELDS = ("observed_at_ms", "desired", "ready", "pods", "worker_nodes")
+SCALE_SAMPLE_INTERVAL = 0.5
 
 
 def local_session() -> requests.Session:
@@ -63,8 +67,10 @@ def read_job(session: requests.Session, gateway: str, job_id: str, timeout: floa
     response.raise_for_status()
     job = response.json()
     timings = job.get("timings", {})
-    return {"job_id": job_id, "status": job["status"], "attempts": job.get("attempts"),
-            **{field: timings.get(field) for field in TIMINGS}}
+    observed = {field: timings.get(field) for field in TIMINGS}
+    if job["status"] == "done" and not job.get("output"):
+        observed["first_token_at"] = None
+    return {"job_id": job_id, "status": job["status"], "attempts": job.get("attempts"), **observed}
 
 
 def collect_jobs(
@@ -142,6 +148,7 @@ def git_sha() -> str:
 def run_burst(
     session: requests.Session, gateway: str, run: Path, count: int, seed: int,
     max_tokens: int, timeout: float, observe: Callable[[list[Row]], None] = lambda rows: None,
+    *, run_id: str | None = None,
 ) -> list[Row]:
     ids: list[str] = []
     with (run / "accepted.csv").open("w", newline="") as output:
@@ -154,11 +161,86 @@ def run_burst(
             output.flush()
 
         try:
-            submit_jobs(session, gateway, count, seed, run.name, max_tokens, record)
+            submit_jobs(session, gateway, count, seed, run_id or run.name, max_tokens, record)
         except (requests.RequestException, ValueError, KeyError) as error:
             write_json(run / "submission_error.json", {"accepted": len(ids), "error": str(error)})
     rows = collect_jobs(session, gateway, ids, timeout, observe=observe)
     write_rows(run / "jobs.csv", rows)
+    return rows
+
+
+def wait_for_sample(
+    sample: Callable[[], dict[str, int]], predicate: Callable[[dict[str, int]], bool],
+    timeout: float, stage: str, clock: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict[str, int]:
+    deadline = clock() + timeout
+    while (remaining := deadline - clock()) > 0:
+        measurement = sample()
+        if predicate(measurement):
+            return measurement
+        sleep(min(SCALE_SAMPLE_INTERVAL, remaining))
+    raise TimeoutError(f"Worker deployment did not reach the required replica state {stage}")
+
+
+def run_burst_sequence(
+    session: requests.Session, gateway: str, run: Path, args: argparse.Namespace,
+    sample: Callable[[], dict[str, int]], clock: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict[str, object]:
+    from smoke import is_idle
+
+    accepted: list[Row] = []
+    measured: list[Row] = []
+    checkpoints: dict[str, dict[str, int]] = {}
+    outcome: dict[str, object] = {"passed": False}
+
+    def phase(name: str, count: int) -> bool:
+        directory = run / name
+        directory.mkdir()
+        accepted_file = directory / "accepted.csv"
+        try:
+            rows = run_burst(session, gateway, directory, count, args.seed, args.max_tokens,
+                             args.timeout, run_id=f"{run.name}-{name}")
+        finally:
+            if accepted_file.is_file():
+                with accepted_file.open() as evidence:
+                    accepted.extend({"phase": name, "job_id": row["job_id"]}
+                                    for row in csv.DictReader(evidence))
+        if name != "warmup":
+            measured.extend({**row, "phase": name} for row in rows)
+        counts = summarize(rows)
+        outcome[name] = counts
+        return counts["done"] == count
+
+    def checkpoint(name: str, predicate: Callable[[dict[str, int]], bool], stage: str) -> None:
+        checkpoints[name] = wait_for_sample(sample, predicate, args.timeout, stage, clock, sleep)
+
+    try:
+        if not phase("warmup", 1):
+            return outcome
+        checkpoint("warm_before_submit", lambda row: row["ready"] > 0 and row["desired"] > 0,
+                   "before the warm burst")
+        if not phase("warm", args.burst):
+            return outcome
+        checkpoint("cold_before_submit", is_idle, "before the cold burst")
+        if not phase("cold", args.burst):
+            return outcome
+        checkpoint("final_idle", is_idle, "after the cold burst")
+        return {**outcome, "passed": True}
+    finally:
+        write_rows(run / "accepted.csv", accepted, ("phase", "job_id"))
+        write_rows(run / "jobs.csv", measured, ("phase", *FIELDS))
+        write_json(run / "checkpoints.json", checkpoints)
+
+
+def watch_scale(
+    sample: Callable[[], dict[str, int]], initial: dict[str, int], stop: Event,
+) -> list[Row]:
+    rows: list[Row] = [dict(initial)]
+    while not stop.wait(SCALE_SAMPLE_INTERVAL):
+        rows.append(dict(sample()))
+    rows.append(dict(sample()))
     return rows
 
 
@@ -178,6 +260,38 @@ def compose_settings(session: requests.Session, args: argparse.Namespace) -> dic
             "model_digest": model["digest"], "image_digest": dict(zip(
                 ("gateway", "worker", "redis"), images, strict=True)),
             "keda": None, "seed": args.seed, "burst": args.burst, "max_tokens": args.max_tokens}
+
+
+def run_kind_sequence(args: argparse.Namespace) -> int:
+    from kube_local import Cluster, GATEWAY
+    from smoke import read_sample
+
+    cluster = Cluster()
+    run = new_run(args.results or Path("results/local/e5"))
+    print(run, flush=True)
+    write_json(run / "settings.json", {**cluster.settings(), "seed": args.seed, "burst": args.burst,
+               "max_tokens": args.max_tokens, "scenario": "burst-idle-burst",
+               "scale_sample_seconds": SCALE_SAMPLE_INTERVAL, "worker_node_selector": "pool=workers"})
+
+    def sample() -> dict[str, int]:
+        counts = read_sample(cluster)
+        nodes = cluster.data("get", "nodes", "-l", "pool=workers")["items"]
+        return {**counts, "worker_nodes": len(nodes)}
+
+    stop = Event()
+    initial = sample()
+    with local_session() as session, ThreadPoolExecutor(max_workers=1) as executor:
+        watch = executor.submit(watch_scale, sample, initial, stop)
+        try:
+            outcome = run_burst_sequence(session, args.gateway or GATEWAY, run, args, sample)
+        except TimeoutError as error:
+            outcome = {"passed": False, "error": str(error)}
+        finally:
+            stop.set()
+            write_rows(run / "metrics.csv", watch.result(), METRICS_FIELDS)
+    write_json(run / "outcome.json", outcome)
+    print(json.dumps(outcome))
+    return int(outcome["passed"] is not True)
 
 
 def run_kind(args: argparse.Namespace) -> int:
@@ -200,6 +314,8 @@ def run_kind(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kind", action="store_true", help="run against the local kind deployment")
+    parser.add_argument("--burst-idle-burst", action="store_true",
+                        help="measure warm and cold kind bursts with an idle interval")
     parser.add_argument("--gateway")
     parser.add_argument("--worker-metrics", default="http://127.0.0.1:9090/metrics")
     parser.add_argument("--results", type=Path)
@@ -211,6 +327,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.burst <= 0 or args.max_tokens <= 0 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("burst, max-tokens and timeout must be positive")
+    if args.burst_idle_burst:
+        if not args.kind:
+            parser.error("--burst-idle-burst requires --kind")
+        return run_kind_sequence(args)
     if args.kind:
         return run_kind(args)
     with local_session() as session:

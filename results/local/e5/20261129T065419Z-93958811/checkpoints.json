@@ -1,0 +1,23 @@
+{
+  "cold_before_submit": {
+    "desired": 0,
+    "observed_at_ms": 1795935279196,
+    "pods": 0,
+    "ready": 0,
+    "worker_nodes": 0
+  },
+  "final_idle": {
+    "desired": 0,
+    "observed_at_ms": 1795935301861,
+    "pods": 0,
+    "ready": 0,
+    "worker_nodes": 0
+  },
+  "warm_before_submit": {
+    "desired": 1,
+    "observed_at_ms": 1795935260873,
+    "pods": 1,
+    "ready": 1,
+    "worker_nodes": 0
+  }
+}

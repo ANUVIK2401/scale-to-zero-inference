@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import requests
 
-from load_test import collect_jobs, counter, run_burst, submit_jobs, summarize
+from load_test import collect_jobs, counter, read_job, run_burst, submit_jobs, summarize
 
 
 def response(status: int, body: str = "") -> requests.Response:
@@ -55,6 +55,13 @@ def test_collect_distinguishes_loss_and_timeout(monkeypatch: pytest.MonkeyPatch)
 def test_counter_matches_name_exactly() -> None:
     assert counter("duplicates 3\nduplicates_other 99\n", "duplicates") == 3
     assert counter("duplicates_other 99\n", "duplicates") == 0
+
+
+def test_finished_without_output_has_no_ttft(monkeypatch: pytest.MonkeyPatch) -> None:
+    session = requests.Session()
+    finished = response(200, '{"status":"done","output":"","timings":{"first_token_at":42,"finished_at":42}}')
+    monkeypatch.setattr(session, "get", lambda *a, **k: finished)
+    assert read_job(session, "http://gateway", "one")["first_token_at"] is None
 
 
 def test_invalid_burst_fails_before_request() -> None:
