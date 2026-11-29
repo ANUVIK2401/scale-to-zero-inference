@@ -1,0 +1,64 @@
+{
+  "backend": "llm-d-inference-sim",
+  "backend_args": [
+    "--port",
+    "8000",
+    "--model",
+    "qwen2.5:0.5b",
+    "--mode",
+    "random",
+    "--time-to-first-token",
+    "400ms",
+    "--inter-token-latency",
+    "20ms"
+  ],
+  "backend_image": "ghcr.io/llm-d/llm-d-inference-sim:v1.2.0",
+  "burst": 200,
+  "context": "kind-s2z-local",
+  "env": "local-kind",
+  "git_sha": "0d9654708dd924537cb3e5b2f1d472cc09759bfc",
+  "image_digest": {
+    "backend": "sha256:9b669cd7d66a860172395b05de843bacb91043b1ee38c9ea6099a948b8611bd7",
+    "gateway": "docker.io/library/import-2026-11-29@sha256:bd761c4f8da707d97f9741b11422cf6853e25be03ffd06706c7cea573bd5bf33",
+    "redis": "docker.io/library/redis@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+    "worker": "sha256:020f9f39917d59111f8df4500284c00f6a1b69647ee869cc7d04dd583bd5dfa6"
+  },
+  "keda": {
+    "chart": "keda-2.18.3",
+    "cooldownPeriod": 15,
+    "image": "ghcr.io/kedacore/keda:2.18.3",
+    "maxReplicaCount": 3,
+    "minReplicaCount": 0,
+    "pollingInterval": 5,
+    "scaleTargetRef": {
+      "name": "worker"
+    },
+    "triggers": [
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "lagCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      },
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "pendingEntriesCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      }
+    ]
+  },
+  "max_tokens": 8,
+  "model": "qwen2.5:0.5b",
+  "namespace": "s2z",
+  "scenario": "scaledown",
+  "seed": 42
+}

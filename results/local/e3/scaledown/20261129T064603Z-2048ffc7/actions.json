@@ -1,0 +1,15 @@
+[
+  {
+    "action": "zero_requested",
+    "at_ms": 1795934769184,
+    "open_jobs": 196
+  },
+  {
+    "action": "zero_reached",
+    "at_ms": 1795934772336
+  },
+  {
+    "action": "scaling_restored",
+    "at_ms": 1795934802584
+  }
+]

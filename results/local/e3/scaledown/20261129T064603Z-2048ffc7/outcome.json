@@ -1,0 +1,11 @@
+{
+  "dead": 0,
+  "done": 200,
+  "duplicates": 0,
+  "failed": 0,
+  "jobs": 200,
+  "lost": 0,
+  "passed": true,
+  "retried_jobs": 0,
+  "unresolved": 0
+}
