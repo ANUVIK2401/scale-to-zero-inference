@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from threading import Event
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import requests
@@ -23,6 +24,7 @@ TERMINAL = {"done", "failed", "dead", "lost"}
 Row = dict[str, str | int | None]
 METRICS_FIELDS = ("observed_at_ms", "desired", "ready", "pods", "worker_nodes")
 SCALE_SAMPLE_INTERVAL = 0.5
+GKE_GATEWAY = "http://127.0.0.1:28080"
 
 
 def local_session() -> requests.Session:
@@ -149,6 +151,7 @@ def run_burst(
     session: requests.Session, gateway: str, run: Path, count: int, seed: int,
     max_tokens: int, timeout: float, observe: Callable[[list[Row]], None] = lambda rows: None,
     *, run_id: str | None = None,
+    collect: Callable[[Sequence[str], float, Callable[[list[Row]], None]], list[Row]] | None = None,
 ) -> list[Row]:
     ids: list[str] = []
     with (run / "accepted.csv").open("w", newline="") as output:
@@ -164,7 +167,8 @@ def run_burst(
             submit_jobs(session, gateway, count, seed, run_id or run.name, max_tokens, record)
         except (requests.RequestException, ValueError, KeyError) as error:
             write_json(run / "submission_error.json", {"accepted": len(ids), "error": str(error)})
-    rows = collect_jobs(session, gateway, ids, timeout, observe=observe)
+    rows = (collect(ids, timeout, observe) if collect is not None else
+            collect_jobs(session, gateway, ids, timeout, observe=observe))
     write_rows(run / "jobs.csv", rows)
     return rows
 
@@ -311,14 +315,67 @@ def run_kind(args: argparse.Namespace) -> int:
     return int(outcome["done"] != args.burst)
 
 
+def run_gke_sequence(
+    session: requests.Session, gateway: str, run: Path, args: argparse.Namespace,
+    sleep: Callable[[float], None],
+) -> dict[str, object]:
+    measured: list[Row] = []
+    outcome: dict[str, object] = {"passed": False}
+    run_id = uuid4().hex
+    for phase in ("warm", "cold"):
+        if phase == "cold":
+            sleep(args.idle_seconds)
+        directory = run / phase
+        directory.mkdir()
+        rows = run_burst(session, gateway, directory, args.burst, args.seed, args.max_tokens,
+                         args.timeout, run_id=f"{run_id}-{phase}")
+        measured.extend({**row, "phase": phase} for row in rows)
+        write_rows(run / "jobs.csv", measured, ("phase", *FIELDS))
+        outcome[phase] = counts = summarize(rows)
+        if counts["done"] != args.burst:
+            return outcome
+    return {**outcome, "passed": True}
+
+
+def run_gke(args: argparse.Namespace) -> int:
+    run = args.out
+    run.mkdir(parents=True)
+    gateway = args.gateway or GKE_GATEWAY
+    print(run, flush=True)
+    write_json(run / "settings.json", {
+        "git_sha": git_sha(), "env": "gke", "backend": "ollama", "model": args.model,
+        # The gateway API does not expose deployed image digests or KEDA settings.
+        "image_digest": None, "keda": None, "gateway": gateway, "seed": args.seed,
+        "burst": args.burst, "max_tokens": args.max_tokens, "timeout_seconds": args.timeout,
+        "scenario": "burst-idle-burst" if args.burst_idle_burst else "burst",
+        "idle_seconds": args.idle_seconds if args.burst_idle_burst else None,
+    })
+    with local_session() as session:
+        if args.burst_idle_burst:
+            outcome = run_gke_sequence(session, gateway, run, args, time.sleep)
+        else:
+            rows = run_burst(session, gateway, run, args.burst, args.seed, args.max_tokens,
+                             args.timeout, run_id=uuid4().hex)
+            counts = summarize(rows)
+            outcome = {**counts, "passed": counts["done"] == args.burst}
+    write_json(run / "outcome.json", outcome)
+    print(json.dumps(outcome))
+    return int(not outcome["passed"])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", action="store_true", help="run against the local kind deployment")
+    environments = parser.add_mutually_exclusive_group()
+    environments.add_argument("--kind", action="store_true", help="run against the local kind deployment")
+    environments.add_argument("--environment", choices=("compose", "kind", "gke"), default="compose")
     parser.add_argument("--burst-idle-burst", action="store_true",
-                        help="measure warm and cold kind bursts with an idle interval")
+                        help="measure two bursts with an idle interval on kind or GKE")
+    parser.add_argument("--idle-seconds", type=float, help="GKE idle duration between bursts (default: 600)")
     parser.add_argument("--gateway")
     parser.add_argument("--worker-metrics", default="http://127.0.0.1:9090/metrics")
-    parser.add_argument("--results", type=Path)
+    destinations = parser.add_mutually_exclusive_group()
+    destinations.add_argument("--results", type=Path)
+    destinations.add_argument("--out", type=Path, help="new GKE run directory")
     parser.add_argument("--burst", type=int, required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-tokens", type=int, default=8)
@@ -327,11 +384,34 @@ def main() -> int:
     args = parser.parse_args()
     if args.burst <= 0 or args.max_tokens <= 0 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("burst, max-tokens and timeout must be positive")
+    if args.environment == "gke":
+        if args.out is None:
+            parser.error("--environment gke requires --out")
+        try:
+            gateway = urlsplit(args.gateway or GKE_GATEWAY)
+        except ValueError:
+            parser.error("--gateway must be a valid HTTP or HTTPS URL")
+        if (gateway.scheme not in {"http", "https"} or not gateway.hostname or
+                gateway.username is not None or gateway.query or gateway.fragment):
+            parser.error("--gateway must be an HTTP or HTTPS URL without credentials, query, or fragment")
+        if args.idle_seconds is not None and (
+            not args.burst_idle_burst or not math.isfinite(args.idle_seconds) or args.idle_seconds < 0
+        ):
+            parser.error("--idle-seconds must be finite and nonnegative and requires --burst-idle-burst")
+        if args.idle_seconds is None:
+            args.idle_seconds = 600
+        try:
+            return run_gke(args)
+        except FileExistsError as error:
+            parser.error(str(error))
+    if args.out is not None or args.idle_seconds is not None:
+        parser.error("--out and --idle-seconds require --environment gke")
+    kind = args.kind or args.environment == "kind"
     if args.burst_idle_burst:
-        if not args.kind:
-            parser.error("--burst-idle-burst requires --kind")
+        if not kind:
+            parser.error("--burst-idle-burst requires kind or GKE")
         return run_kind_sequence(args)
-    if args.kind:
+    if kind:
         return run_kind(args)
     with local_session() as session:
         run = new_run(args.results or Path("results/local/phase1"))
