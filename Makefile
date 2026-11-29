@@ -8,7 +8,7 @@ MONITORING_VERSION = $(shell cat observability/chart.version)
 
 .PHONY: build test fmt fmt-check lint cargo-test pytest up-compose down-compose
 .PHONY: kind-cluster keda-install images-kind up down
-.PHONY: monitoring-core
+.PHONY: monitoring-core monitoring
 
 build:
 	cargo build --workspace
@@ -77,3 +77,11 @@ monitoring-core: kind-cluster
 		--kubeconfig "$(KIND_KUBECONFIG)" --kube-context kind-$(KIND_CLUSTER) --wait --timeout 300s
 	$(LOCAL_KUBECTL) -n monitoring wait --for=create pod -l app.kubernetes.io/name=prometheus --timeout=120s
 	$(LOCAL_KUBECTL) -n monitoring wait --for=condition=Ready pod -l app.kubernetes.io/name=prometheus --timeout=120s
+
+monitoring: monitoring-core
+	$(LOCAL_KUBECTL) apply -f observability/service-monitors.yaml
+	@set -o pipefail; \
+	$(LOCAL_KUBECTL) -n monitoring create configmap s2z-inference-dashboard \
+		--from-file=s2z-inference.json=observability/grafana-dashboard.json --dry-run=client -o yaml | \
+	$(LOCAL_KUBECTL) label --local -f - grafana_dashboard=1 -o yaml | \
+	$(LOCAL_KUBECTL) -n monitoring apply -f -
