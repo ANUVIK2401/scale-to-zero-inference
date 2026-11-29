@@ -4,7 +4,7 @@
     # A native sidecar stays up until the worker finishes draining.
     - name: ollama
       restartPolicy: Always
-      image: ollama/ollama:0.17.7
+      image: ollama/ollama:0.30.10
       command: ["/bin/sh", "-c"]
       args:
         - |
