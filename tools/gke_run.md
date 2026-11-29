@@ -45,7 +45,7 @@ done
 docker info --format '{{.ServerVersion}}'
 export PROJECT=project-906be6f7-8479-464b-a26
 export ZONE=us-central1-a REGION=us-central1 CLUSTER=s2z-gke NS=s2z
-export SESSION="$(mktemp -d)" BASE_URL=http://127.0.0.1:18080
+export SESSION="$(mktemp -d)" BASE_URL=http://127.0.0.1:28080
 export KUBECONFIG="$SESSION/kubeconfig"
 export REGISTRY="$REGION-docker.pkg.dev/$PROJECT/$CLUSTER"
 export REV="$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%d%H%M%S)"
@@ -160,7 +160,7 @@ kubectl -n "$NS" get scaledobject worker -o jsonpath='{.spec.triggers[*].metadat
 
 kubectl apply -f observability/service-monitors.yaml
 
-kubectl -n "$NS" port-forward svc/gateway 18080:8080 > "$SESSION/gateway.log" 2>&1 &
+kubectl -n "$NS" port-forward --address 127.0.0.1 svc/gateway 28080:8080 > "$SESSION/gateway.log" 2>&1 &
 GW_FORWARD=$!
 kubectl -n monitoring port-forward svc/s2z-monitoring-prometheus 19090:9090 \
   > "$SESSION/prometheus.log" 2>&1 &
