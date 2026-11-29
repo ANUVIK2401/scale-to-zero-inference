@@ -127,34 +127,26 @@ done
 ```bash
 helm repo add kedacore https://kedacore.github.io/charts
 helm repo update kedacore
-helm upgrade --install keda kedacore/keda --version 2.18.3 \
+helm upgrade --install keda kedacore/keda --version "$(cat deploy/keda.version)" \
   --namespace keda --create-namespace --atomic --timeout 8m
 kubectl wait --for=condition=Established crd/scaledobjects.keda.sh --timeout=120s
 ```
 
 ## 5. Install Prometheus, then deploy the overlay
 
-The chart runs a small Prometheus with short retention. The worker PodMonitor follows worker Pods during autoscaling. Access both gateway and Prometheus via loopback port-forward.
+Use main's pinned chart (`observability/chart.version`, currently 94.2.1) and its values file, with Grafana switched off to save system-node memory. The values keep a small Prometheus and label nodes with `pool` through kube-state-metrics. The gateway and worker ServiceMonitors come from main as well. The `s2z-backend` target stays down on GKE because Ollama exposes no `/metrics`. Access both gateway and Prometheus via loopback port-forward.
 
 ```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update prometheus-community
-helm upgrade --install prom prometheus-community/kube-prometheus-stack \
-  --version 80.13.3 --namespace monitoring --create-namespace --atomic --timeout 8m \
-  --set grafana.enabled=false --set alertmanager.enabled=false \
-  --set kubeControllerManager.enabled=false --set kubeScheduler.enabled=false \
-  --set kubeEtcd.enabled=false --set kubeProxy.enabled=false \
-  --set defaultRules.create=false --set nodeExporter.enabled=false \
-  --set prometheus.serviceAccount.createTokenSecret=false \
-  --set prometheus.prometheusSpec.retention=12h \
-  --set prometheus.prometheusSpec.retentionSize=1GB \
-  --set prometheus.prometheusSpec.resources.requests.cpu=100m \
-  --set prometheus.prometheusSpec.resources.requests.memory=256Mi \
-  --set prometheus.prometheusSpec.podMonitorSelectorNilUsesHelmValues=false
+helm upgrade --install s2z-monitoring prometheus-community/kube-prometheus-stack \
+  --version "$(cat observability/chart.version)" --namespace monitoring --create-namespace \
+  --values observability/prometheus-values.yaml --set grafana.enabled=false \
+  --atomic --timeout 8m
 
 kubectl kustomize deploy/overlays/gke | sed \
-  -e "s|s2z/gateway:local|$REGISTRY/gateway:$REV|g" \
-  -e "s|s2z/worker:local|$REGISTRY/worker:$REV|g" \
+  -e "s|s2z-gateway:kind|$REGISTRY/gateway:$REV|g" \
+  -e "s|s2z-worker:kind|$REGISTRY/worker:$REV|g" \
   -e "s|ollama/ollama:0.17.7|$REGISTRY/ollama:$REV|g" > "$SESSION/apps.yaml"
 kubectl apply --server-side -f "$SESSION/apps.yaml"
 kubectl -n "$NS" rollout status statefulset/redis --timeout=8m
@@ -162,42 +154,21 @@ kubectl -n "$NS" rollout status deployment/gateway --timeout=8m
 kubectl -n "$NS" wait --for=condition=Ready scaledobject/worker --timeout=120s
 kubectl -n "$NS" get svc
 kubectl -n "$NS" exec redis-0 -- redis-cli XINFO GROUPS jobs
+kubectl -n "$NS" get scaledobject worker -o jsonpath='{.spec.triggers[*].metadata}'; echo
 
-kubectl -n "$NS" apply -f - <<'YAML'
-apiVersion: monitoring.coreos.com/v1
-kind: PodMonitor
-metadata:
-  name: gateway
-spec:
-  selector:
-    matchLabels:
-      app: gateway
-  podMetricsEndpoints:
-    - port: http
-      interval: 5s
----
-apiVersion: monitoring.coreos.com/v1
-kind: PodMonitor
-metadata:
-  name: worker
-spec:
-  selector:
-    matchLabels:
-      app: worker
-  podMetricsEndpoints:
-    - port: metrics
-      interval: 5s
-YAML
+kubectl apply -f observability/service-monitors.yaml
 
 kubectl -n "$NS" port-forward svc/gateway 18080:8080 > "$SESSION/gateway.log" 2>&1 &
 GW_FORWARD=$!
-kubectl -n monitoring port-forward svc/prom-kube-prometheus-stack-prometheus 19090:9090 \
+kubectl -n monitoring port-forward svc/s2z-monitoring-prometheus 19090:9090 \
   > "$SESSION/prometheus.log" 2>&1 &
 PROM_FORWARD=$!
 curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$BASE_URL/healthz"
 curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent --show-error \
   http://127.0.0.1:19090/-/ready
 ```
+
+The ScaledObject must list two Redis Streams triggers, lag (`lagCount`) and pending entries (`pendingEntriesCount`). Stop if either is missing.
 
 ## 6. Smoke from zero
 
