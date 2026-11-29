@@ -180,11 +180,29 @@ def compose_settings(session: requests.Session, args: argparse.Namespace) -> dic
             "keda": None, "seed": args.seed, "burst": args.burst, "max_tokens": args.max_tokens}
 
 
+def run_kind(args: argparse.Namespace) -> int:
+    from kube_local import Cluster, GATEWAY
+
+    run = new_run(args.results or Path("results/local/load"))
+    print(run, flush=True)
+    settings = Cluster().settings()
+    write_json(run / "settings.json", {**settings, "seed": args.seed, "burst": args.burst,
+                                      "max_tokens": args.max_tokens})
+    with local_session() as session:
+        rows = run_burst(session, args.gateway or GATEWAY, run, args.burst, args.seed,
+                         args.max_tokens, args.timeout)
+    outcome = summarize(rows)
+    write_json(run / "outcome.json", outcome)
+    print(json.dumps(outcome))
+    return int(outcome["done"] != args.burst)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gateway", default="http://127.0.0.1:8080")
+    parser.add_argument("--kind", action="store_true", help="run against the local kind deployment")
+    parser.add_argument("--gateway")
     parser.add_argument("--worker-metrics", default="http://127.0.0.1:9090/metrics")
-    parser.add_argument("--results", type=Path, default=Path("results/local/phase1"))
+    parser.add_argument("--results", type=Path)
     parser.add_argument("--burst", type=int, required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-tokens", type=int, default=8)
@@ -193,14 +211,16 @@ def main() -> int:
     args = parser.parse_args()
     if args.burst <= 0 or args.max_tokens <= 0 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("burst, max-tokens and timeout must be positive")
-    with requests.Session() as session:
-        run = new_run(args.results)
+    if args.kind:
+        return run_kind(args)
+    with local_session() as session:
+        run = new_run(args.results or Path("results/local/phase1"))
         print(run, flush=True)
         write_json(run / "settings.json", compose_settings(session, args))
         before = read_metrics(session, args.worker_metrics)
         if "worker_backend_ready_seconds " not in before:
             raise RuntimeError("Worker backend is not ready")
-        rows = run_burst(session, args.gateway, run, args.burst, args.seed,
+        rows = run_burst(session, args.gateway or "http://127.0.0.1:8080", run, args.burst, args.seed,
                          args.max_tokens, args.timeout)
         after = read_metrics(session, args.worker_metrics)
         (run / "worker-before.prom").write_text(before)
