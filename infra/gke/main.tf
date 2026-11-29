@@ -105,6 +105,11 @@ resource "google_container_cluster" "gke" {
     channel = "REGULAR"
   }
 
+  # Remove idle worker nodes sooner than the default BALANCED profile.
+  cluster_autoscaling {
+    autoscaling_profile = "OPTIMIZE_UTILIZATION"
+  }
+
   addons_config {
     http_load_balancing {
       disabled = true
