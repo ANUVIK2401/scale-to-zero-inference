@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  template:
+    spec:
+      terminationGracePeriodSeconds: 360
+      nodeSelector:
+        pool: workers
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: llm
+          effect: NoSchedule
+      containers:
+        - name: worker
+          env:
+            - name: REDIS_ADDR
+              value: redis.s2z.svc.cluster.local:6379
+            - name: WORKER_ENV
+              value: gke
+            - name: BACKEND_URL
+              value: http://127.0.0.1:11434
+            - name: BACKEND_KIND
+              value: ollama
+            - name: BACKEND_HEALTH_PATH
+              value: /

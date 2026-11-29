@@ -1,0 +1,70 @@
+- op: replace
+  path: /spec/template/spec/initContainers
+  value:
+    # A native sidecar stays up until the worker finishes draining.
+    - name: ollama
+      restartPolicy: Always
+      image: ollama/ollama:0.17.7
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          set -eu
+          ollama serve &
+          server=$!
+          puller=""
+          trap 'exit 143' TERM
+          trap 'exit 130' INT
+          trap 'kill "$server" ${puller:+"$puller"} 2>/dev/null || true' EXIT
+
+          export OLLAMA_HOST=127.0.0.1:11434
+          for attempt in $(seq 1 30); do
+            if ollama list >/dev/null 2>&1; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              echo "Ollama did not start within 30 attempts" >&2
+              exit 1
+            fi
+            sleep 1
+          done
+
+          if ! ollama show "$OLLAMA_MODEL" >/dev/null 2>&1; then
+            ollama pull "$OLLAMA_MODEL" &
+            puller=$!
+            wait "$puller"
+            puller=""
+          fi
+          wait "$server"
+      env:
+        - name: OLLAMA_HOST
+          value: 0.0.0.0:11434
+        - name: OLLAMA_MODEL
+          value: qwen2.5:0.5b
+        - name: OLLAMA_NUM_PARALLEL
+          value: "1"
+        - name: OLLAMA_NO_CLOUD
+          value: "1"
+      ports:
+        # Named backend so the base worker Service (backend -> 8000) still resolves.
+        - name: backend
+          containerPort: 11434
+      startupProbe:
+        exec:
+          command:
+            - /bin/sh
+            - -c
+            - OLLAMA_HOST=127.0.0.1:11434 ollama show "$OLLAMA_MODEL" >/dev/null
+        timeoutSeconds: 3
+        periodSeconds: 5
+        failureThreshold: 90
+      readinessProbe:
+        httpGet:
+          path: /
+          port: backend
+      resources:
+        requests:
+          # More than half of an e2-standard-4, even before the worker request.
+          cpu: 2500m
+          memory: 2Gi
+        limits:
+          memory: 4Gi
