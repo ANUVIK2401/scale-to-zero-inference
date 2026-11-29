@@ -18,3 +18,15 @@ Paste back: the GPU types listed (for example V100, A40, A100, L40S) and the app
 Console: Billing > Overview / Credits. Do not click Upgrade.
 
 Paste back: remaining credit, expiry date, and confirm the account still says "Free trial". They go in the PROGRESS.md Trial credit log.
+
+## G3-adjacent / T0.8: let gh push workflow files (one time)
+
+The public repo `ANUVIK2401/scale-to-zero-inference` exists, but the push was rejected:
+"refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml` without `workflow` scope".
+
+```bash
+gh auth refresh -h github.com -s workflow    # opens a browser; approve
+cd ~/Documents/Projects/scale-to-zero-inference && git push -u origin main
+```
+
+Then say "continue"; Claude checks CI (T0.9).

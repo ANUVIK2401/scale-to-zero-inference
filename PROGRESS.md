@@ -17,8 +17,8 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | T0.5 | docker-compose.yml: redis:7 with AOF, placeholder services | P0.5 | `docker compose config -q` exits 0 | [x] | COMPOSE_OK; gateway/worker services land in T1.18 instead of placeholders |
 | T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [x] | CI_YAML_OK; REDIS_URL set for integration tests |
 | T0.7 | Container runtime available (Docker Desktop or Colima) | P0.8 | `docker info` succeeds | [x] | Docker Desktop 29.9.2 up: 10 CPU, 7.7 GiB VM; colima not needed |
-| T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [ ] | |
-| T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | |
+| T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [GATE] | repo created PUBLIC; push rejected: OAuth token lacks `workflow` scope (needed for .github/workflows/ci.yml). Owner: see RUN_ME.md |
+| T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | after T0.8 push |
 | T0.10 | CARC login check: `noderes -c -g`, `noderes -f -g`; note GPU types | P0 / phase 0 | GPU types recorded in Decisions | [GATE] | G2 |
 | T0.11 | Confirm GCP still on Free Trial; note remaining credit and expiry | P0 / phase 0 | Row in Trial credit log | [GATE] | G1 |
 
