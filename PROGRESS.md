@@ -47,25 +47,27 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [x] | test: slow job reclaimed mid-flight -> done=1, duplicates == reclaimed; counters mirrored in Stats for tests |
 | T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [x] | make up-compose: redis/gateway/worker running; real Ollama job done in ~1.1 s; SIGTERM drained; sim v1.2.0 verified (/health, SSE, durations need units). Integration tests use a separate Redis on DB 15 |
 | T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/phase1/<run_id>/` shows 100 done, 0 lost | [x] | Source: `results/local/phase1/20261129T063604Z-ce4f350d/outcome.json`. Per-job timings and duplicate counter scrapes are in the same run. Compose Redis stays on the private network. |
+| T1.20 | Use the SDK from the selected Xcode installation | overnight | Fresh host linker invocation succeeds | [x] | The pinned SDK directory disappeared after the local Xcode update. Cargo now uses the selected toolchain. |
+| T1.21 | Guard a reclaimed job against reopening after completion | overnight | A stale attempt cannot overwrite or recreate the job hash | [x] | Atomic Redis claim, tested with a dedicated Redis container on DB 15. |
 
 ## Phase 2: kind + KEDA + Redis; scale 0 to N; E3 locally (Dec 2 to 4)
 Exit: scales 0 to N to 0; E3 local: 0 lost.
 
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
-| T2.1 | deploy/kind.yaml and kind cluster up | P3.1 | `kubectl get nodes` Ready | [ ] | |
-| T2.2 | KEDA via Helm, pinned chart, namespace keda; version recorded | P3.2 | `kubectl get crd scaledobjects.keda.sh` | [ ] | |
-| T2.3 | deploy/base: redis StatefulSet, gateway Deployment+Service, worker Deployment (replicas 0), ScaledObject | P3.3 | `kubectl kustomize deploy/base` renders | [ ] | |
-| T2.4 | deploy/overlays/local: sim backend (Ollama option), NodePort/port-forward | P3.4 | `kubectl kustomize deploy/overlays/local` renders | [ ] | |
-| T2.5 | linux/arm64 images built and loaded into kind | P3.5 | `docker exec <node> crictl images` lists them | [ ] | |
-| T2.6 | `make up` / `make down` | P3.6 | `make up` then pods Ready; `make down` deletes cluster | [ ] | |
-| T2.7 | Smoke: idle 0, 50 jobs scale to >=1, all done, back to 0; save events/timeline | P3 accept | `results/local/smoke/<run_id>/` exists with timeline | [ ] | |
-| T2.8 | load_test.py --burst N --seed S records ids | P4.1 | pytest for id recording; run on kind | [ ] | |
-| T2.9 | chaos.py (a): kill random worker pod every 20 s during 200-job burst | P4.2a | results/local/e3/kill/<run_id>/, 0 lost | [ ] | |
-| T2.10 | chaos.py (b): force scale-down mid-burst (maxReplicaCount 0 for 30 s) | P4.2b | results/local/e3/scaledown/<run_id>/, 0 lost | [ ] | |
-| T2.11 | chaos.py (c): restart Redis pod once (AOF) | P4.2c | results/local/e3/redis/<run_id>/, 0 lost | [ ] | |
-| T2.12 | Known risk: long jobs + short cooldown; record mid-job scale-to-0 and reclaim | P4.5 | results/local/e3/longjob/<run_id>/ + mitigation noted | [ ] | |
-| T2.13 | E3 scenario x outcome table in PROGRESS.md (from results files) | P4 accept | table below filled | [ ] | |
+| T2.1 | deploy/kind.yaml and kind cluster up | P3.1 | `kubectl get nodes` Ready | [x] | Node Ready in `results/local/setup/20261129T064212Z-5086e66a/nodes.txt`. |
+| T2.2 | KEDA via Helm, pinned chart, namespace keda; version recorded | P3.2 | `kubectl get crd scaledobjects.keda.sh` | [x] | Chart and app pinned to `2.18.3`. See `results/local/setup/20261129T064212Z-5086e66a/settings.json` and the established CRD in `results/local/setup/20261129T064212Z-5086e66a/up.log`. |
+| T2.3 | deploy/base: redis StatefulSet, gateway Deployment+Service, worker Deployment (replicas 0), ScaledObject | P3.3 | `kubectl kustomize deploy/base` renders | [x] | Base rendered. Redis persists its AOF on a PVC and the worker has a preStop drain. |
+| T2.4 | deploy/overlays/local with the simulator and loopback NodePort | P3.4 | `kubectl kustomize deploy/overlays/local` renders | [x] | Local overlay rendered and deployed. Uses the simulator with small requests and a loopback NodePort. |
+| T2.5 | linux/arm64 images built and loaded into kind | P3.5 | `docker exec <node> crictl images` lists them | [x] | Host platform and node image checks in `results/local/setup/20261129T064212Z-5086e66a/app-images.txt` and `results/local/setup/20261129T064212Z-5086e66a/node-images.txt`. |
+| T2.6 | `make up` / `make down` | P3.6 | `make up` then pods Ready; `make down` deletes cluster | [x] | Removal and recreation captured in `results/local/setup/20261129T064040Z-38652f5d/down.log` and `results/local/setup/20261129T064212Z-5086e66a/up.log`. |
+| T2.7 | Smoke: idle 0, 50 jobs scale to >=1, all done, back to 0; save events/timeline | P3 accept | `results/local/smoke/<run_id>/` exists with timeline | [x] | Idle, activation, terminal jobs, and return to idle in `results/local/smoke/20261129T064354Z-70dc6f24/outcome.json`. |
+| T2.8 | load_test.py --burst N --seed S records ids | P4.1 | pytest for id recording; run on kind | [x] | Seeded kind burst and accepted IDs recorded in `results/local/load/20261129T064421Z-62453752/accepted.csv`. |
+| T2.9 | chaos.py (a): kill random worker pod every 20 s during 200-job burst | P4.2a | results/local/e3/kill/<run_id>/, 0 lost | [x] | Timed worker deletions and job outcomes in `results/local/e3/kill/20261129T064431Z-af8c4036/outcome.json`. |
+| T2.10 | chaos.py (b) holds workers at zero mid-burst using the KEDA pause annotation | P4.2b | results/local/e3/scaledown/<run_id>/, 0 lost | [x] | Forced zero with KEDA's pause annotation. Hold and resume timestamps are in `results/local/e3/scaledown/20261129T064603Z-2048ffc7/actions.json`. |
+| T2.11 | chaos.py (c): restart Redis pod once (AOF) | P4.2c | results/local/e3/redis/<run_id>/, 0 lost | [x] | Dedicated read connection now reconnects. Redis pod replacement and completions on surviving workers are in `results/local/e3/redis/20261129T064719Z-f5ecf743/outcome.json`. |
+| T2.12 | Known risk: long jobs + short cooldown; record mid-job scale-to-0 and reclaim | P4.5 | results/local/e3/longjob/<run_id>/ + mitigation noted | [x] | Lag-only scale-down interrupted the job. The pending trigger woke workers and reclaimed the same ID, then protected a fresh long job. See `results/local/e3/longjob/20261129T064832Z-a21b664b/outcome.json`. |
+| T2.13 | E3 scenario x outcome table in PROGRESS.md (from results files) | P4 accept | table below filled | [x] | Measured outcomes linked in the table below. |
 
 ## Phase 3: Observability, profiler, load test (Dec 5 to 6)
 Exit: dashboards live; profiler prints phases on kind.
@@ -132,6 +134,10 @@ Exit: all GKE results captured; dashboards recorded.
 
 | Env | Scenario | Jobs | Done | Failed | Dead | Lost | Duplicates | Source |
 |---|---|---|---|---|---|---|---|---|
+| local | kill | 200 | 200 | 0 | 0 | 0 | 0 | `results/local/e3/kill/20261129T064431Z-af8c4036/outcome.json` |
+| local | scaledown | 200 | 200 | 0 | 0 | 0 | 0 | `results/local/e3/scaledown/20261129T064603Z-2048ffc7/outcome.json` |
+| local | redis | 200 | 200 | 0 | 0 | 0 | 0 | `results/local/e3/redis/20261129T064719Z-f5ecf743/outcome.json` |
+| local | longjob | 2 | 2 | 0 | 0 | 0 | 0 | `results/local/e3/longjob/20261129T064832Z-a21b664b/outcome.json` |
 
 ## Trial credit log
 
