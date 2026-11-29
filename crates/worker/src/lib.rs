@@ -8,7 +8,7 @@ pub mod reclaim;
 use anyhow::Context;
 use common::{keys, now_ms};
 use config::WorkerConfig;
-use redis::aio::{ConnectionManager, ConnectionManagerConfig, MultiplexedConnection};
+use redis::aio::{ConnectionManager, ConnectionManagerConfig};
 use redis::AsyncCommands;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
@@ -90,11 +90,11 @@ pub async fn run(cfg: WorkerConfig, cancel: CancellationToken) -> anyhow::Result
 }
 
 /// A dedicated connection for XREADGROUP BLOCK so it never stalls other commands.
-async fn blocking_connection(client: &redis::Client) -> anyhow::Result<MultiplexedConnection> {
-    let cfg = redis::AsyncConnectionConfig::new()
+async fn blocking_connection(client: &redis::Client) -> anyhow::Result<ConnectionManager> {
+    let cfg = ConnectionManagerConfig::new()
         .set_response_timeout(Some(Duration::from_millis(BLOCK_MS + 5000)));
     client
-        .get_multiplexed_async_connection_with_config(&cfg)
+        .get_connection_manager_with_config(cfg)
         .await
         .context("redis blocking connect")
 }
@@ -133,7 +133,7 @@ async fn heartbeat(ctx: Arc<Ctx>, cancel: CancellationToken) {
 /// Read new entries when capacity exists. Permits are NOT held during the blocking read (that would
 /// starve the reclaimer); each entry acquires its permit after the read. Cancellation is checked
 /// between reads, so entries already read are always processed (never stranded as pending).
-async fn consume(ctx: Arc<Ctx>, mut con: MultiplexedConnection, cancel: &CancellationToken) {
+async fn consume(ctx: Arc<Ctx>, mut con: ConnectionManager, cancel: &CancellationToken) {
     while !cancel.is_cancelled() {
         let free = tokio::select! {
             p = ctx.sem.acquire() => match p {
@@ -169,7 +169,7 @@ async fn consume(ctx: Arc<Ctx>, mut con: MultiplexedConnection, cancel: &Cancell
 
 async fn read_batch(
     ctx: &Ctx,
-    con: &mut MultiplexedConnection,
+    con: &mut ConnectionManager,
     count: usize,
 ) -> redis::RedisResult<Vec<(String, String)>> {
     let reply: Option<redis::streams::StreamReadReply> = redis::cmd("XREADGROUP")
@@ -215,5 +215,48 @@ impl Stats {
             &self.duplicates,
         ]
         .map(|a| a.load(Ordering::Relaxed))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn blocking_connection_recovers_after_disconnect() {
+        let Some(mut control) = common::test_redis::test_redis().await else {
+            return;
+        };
+        let client = redis::Client::open(control.url.as_str()).unwrap();
+        let mut blocking = blocking_connection(&client).await.unwrap();
+        let original: u64 = redis::cmd("CLIENT")
+            .arg("ID")
+            .query_async(&mut blocking)
+            .await
+            .unwrap();
+        let killed: u64 = redis::cmd("CLIENT")
+            .arg("KILL")
+            .arg("ID")
+            .arg(original)
+            .query_async(&mut control)
+            .await
+            .unwrap();
+        assert_eq!(killed, 1);
+        let recovered = tokio::time::timeout(Duration::from_secs(4), async {
+            for _ in 0..20 {
+                let id: redis::RedisResult<u64> = redis::cmd("CLIENT")
+                    .arg("ID")
+                    .query_async(&mut blocking)
+                    .await;
+                if let Ok(id) = id {
+                    return Some(id);
+                }
+                tokio::time::sleep(Duration::from_millis(100)).await;
+            }
+            None
+        })
+        .await
+        .unwrap();
+        assert!(recovered.is_some_and(|id| id != original));
     }
 }

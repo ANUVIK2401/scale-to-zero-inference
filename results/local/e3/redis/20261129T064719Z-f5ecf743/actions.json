@@ -1,0 +1,18 @@
+[
+  {
+    "action": "redis_deleted",
+    "at_ms": 1795934854406,
+    "open_jobs": 186,
+    "replacement_uid": "e405db52-2af3-498f-ad8e-6719b295aac1",
+    "uid": "b5130ffa-ffdb-4795-85c5-83848618718f"
+  },
+  {
+    "action": "redis_ready",
+    "at_ms": 1795934857201,
+    "surviving_workers": [
+      "worker-59d6d4458-8bnfq",
+      "worker-59d6d4458-pwbrb",
+      "worker-59d6d4458-xgm5k"
+    ]
+  }
+]
