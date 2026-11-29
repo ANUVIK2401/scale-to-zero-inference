@@ -1,5 +1,7 @@
-target
-.git
-.sfk
-tools/.venv
-results
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/**
+crates/**/.env
+crates/**/.env.*

@@ -1,0 +1,40 @@
+# TYPE worker_jobs_completed_total counter
+worker_jobs_completed_total{status="done"} 100
+
+# TYPE worker_backend_ready_seconds gauge
+worker_backend_ready_seconds 0.071764708
+
+# TYPE worker_job_seconds histogram
+worker_job_seconds_bucket{le="0.05"} 0
+worker_job_seconds_bucket{le="0.1"} 0
+worker_job_seconds_bucket{le="0.25"} 92
+worker_job_seconds_bucket{le="0.5"} 96
+worker_job_seconds_bucket{le="1"} 98
+worker_job_seconds_bucket{le="2.5"} 98
+worker_job_seconds_bucket{le="5"} 100
+worker_job_seconds_bucket{le="10"} 100
+worker_job_seconds_bucket{le="30"} 100
+worker_job_seconds_bucket{le="60"} 100
+worker_job_seconds_bucket{le="120"} 100
+worker_job_seconds_bucket{le="300"} 100
+worker_job_seconds_bucket{le="+Inf"} 100
+worker_job_seconds_sum 24.293987764999997
+worker_job_seconds_count 100
+
+# TYPE worker_ttft_seconds histogram
+worker_ttft_seconds_bucket{le="0.05"} 0
+worker_ttft_seconds_bucket{le="0.1"} 0
+worker_ttft_seconds_bucket{le="0.25"} 95
+worker_ttft_seconds_bucket{le="0.5"} 96
+worker_ttft_seconds_bucket{le="1"} 98
+worker_ttft_seconds_bucket{le="2.5"} 98
+worker_ttft_seconds_bucket{le="5"} 100
+worker_ttft_seconds_bucket{le="10"} 100
+worker_ttft_seconds_bucket{le="30"} 100
+worker_ttft_seconds_bucket{le="60"} 100
+worker_ttft_seconds_bucket{le="120"} 100
+worker_ttft_seconds_bucket{le="300"} 100
+worker_ttft_seconds_bucket{le="+Inf"} 100
+worker_ttft_seconds_sum 19.241000000000003
+worker_ttft_seconds_count 100
+

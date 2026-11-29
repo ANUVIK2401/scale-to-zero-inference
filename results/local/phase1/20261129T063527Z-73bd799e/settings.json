@@ -1,0 +1,17 @@
+{
+  "backend": "ollama",
+  "backend_version": "0.30.10",
+  "burst": 100,
+  "env": "local-compose",
+  "git_sha": "b8ad8e71c8e3d245478d58646927eb7c0aae0a79",
+  "image_digest": {
+    "gateway": "sha256:fbce84eba4cbe1919fd682102816b69dd080f76bb71d15854e399c786cdc5790",
+    "redis": "sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+    "worker": "sha256:a31986b8b99661d582d8fe77f3d2cb51a418ba7bf5e27dd35efa3d4939e9ae49"
+  },
+  "keda": null,
+  "max_tokens": 8,
+  "model": "qwen2.5:0.5b",
+  "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "seed": 42
+}

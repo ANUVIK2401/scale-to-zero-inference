@@ -1,1 +1,213 @@
-"""Load generator: bursts and burst-idle-burst traffic with a fixed seed; per-job CSV."""
+"""Submit seeded inference jobs and retain a record of each accepted job."""
+
+import argparse
+import csv
+import json
+import math
+import random
+import subprocess
+import time
+from collections import Counter
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from uuid import uuid4
+
+import requests
+
+TIMINGS = ("created_at", "enqueued_at", "claimed_at", "first_token_at", "finished_at")
+FIELDS = ("job_id", "status", "attempts", *TIMINGS)
+TERMINAL = {"done", "failed", "dead", "lost"}
+Row = dict[str, str | int | None]
+
+
+def submit_jobs(
+    session: requests.Session, gateway: str, count: int, seed: int, run: str,
+    max_tokens: int, on_accept: Callable[[str], None] = lambda job_id: None,
+) -> list[str]:
+    if count < 0 or max_tokens <= 0:
+        raise ValueError("Burst must be nonnegative and max_tokens must be positive")
+    rng = random.Random(seed)
+    ids: dict[str, None] = {}
+    for index in range(count):
+        payload = {
+            "messages": [{"role": "user", "content": f"Name a color. Sample {rng.randrange(10000)}."}],
+            "max_tokens": max_tokens,
+            "temperature": 0,
+        }
+        response = session.post(f"{gateway}/v1/jobs", json=payload,
+                                headers={"Idempotency-Key": f"{run}-{index}"}, timeout=5)
+        response.raise_for_status()
+        if response.status_code != 202:
+            raise ValueError(f"Expected HTTP 202, got {response.status_code}")
+        job_id = response.json()["job_id"]
+        if not isinstance(job_id, str) or not job_id:
+            raise ValueError("Missing job ID in accepted response")
+        if job_id in ids:
+            raise ValueError(f"Duplicate job ID: {job_id}")
+        ids[job_id] = None
+        on_accept(job_id)
+    return list(ids)
+
+
+def read_job(session: requests.Session, gateway: str, job_id: str, timeout: float = 2) -> Row:
+    response = session.get(f"{gateway}/v1/jobs/{job_id}", timeout=timeout)
+    if response.status_code == 404:
+        return {"job_id": job_id, "status": "lost"}
+    response.raise_for_status()
+    job = response.json()
+    timings = job.get("timings", {})
+    return {"job_id": job_id, "status": job["status"], "attempts": job.get("attempts"),
+            **{field: timings.get(field) for field in TIMINGS}}
+
+
+def collect_jobs(
+    session: requests.Session, gateway: str, ids: Sequence[str], timeout: float,
+    clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
+    observe: Callable[[list[Row]], None] = lambda rows: None,
+) -> list[Row]:
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("Collection timeout must be finite and positive")
+    rows: dict[str, Row] = {
+        job_id: {"job_id": job_id, "status": "unresolved"} for job_id in ids
+    }
+    pending = dict.fromkeys(ids)
+    deadline = clock() + timeout
+    while pending:
+        for job_id in tuple(pending):
+            remaining = deadline - clock()
+            if remaining <= 0:
+                return list(rows.values())
+            try:
+                row = read_job(session, gateway, job_id, min(2, remaining))
+            except (requests.ConnectionError, requests.Timeout):
+                continue
+            except requests.HTTPError as error:
+                if error.response is None or error.response.status_code < 500:
+                    raise
+                continue
+            rows[job_id] = row
+            if row["status"] in TERMINAL:
+                del pending[job_id]
+        observe(list(rows.values()))
+        if pending:
+            sleep(max(0, min(0.25, deadline - clock())))
+    return list(rows.values())
+
+
+def summarize(rows: Sequence[Row]) -> dict[str, int]:
+    counts = Counter(row["status"] for row in rows)
+    return {"jobs": len(rows), **{status: counts[status] for status in sorted(TERMINAL)},
+            "unresolved": sum(count for status, count in counts.items() if status not in TERMINAL)}
+
+
+def counter(metrics: str, name: str) -> int:
+    return sum(int(float(parts[1])) for line in metrics.splitlines()
+               if (parts := line.split()) and parts[0].split("{", 1)[0] == name)
+
+
+def read_metrics(session: requests.Session, url: str) -> str:
+    response = session.get(url, timeout=5)
+    response.raise_for_status()
+    return response.text
+
+
+def new_run(root: Path) -> Path:
+    run = root / f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
+    run.mkdir(parents=True)
+    return run
+
+
+def write_json(path: Path, data: object) -> None:
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def write_rows(path: Path, rows: Sequence[Row], fields: Sequence[str] = FIELDS) -> None:
+    with path.open("w", newline="") as output:
+        writer = csv.DictWriter(output, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def git_sha() -> str:
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+
+
+def run_burst(
+    session: requests.Session, gateway: str, run: Path, count: int, seed: int,
+    max_tokens: int, timeout: float, observe: Callable[[list[Row]], None] = lambda rows: None,
+) -> list[Row]:
+    ids: list[str] = []
+    with (run / "accepted.csv").open("w", newline="") as output:
+        writer = csv.writer(output)
+        writer.writerow(["job_id"])
+
+        def record(job_id: str) -> None:
+            ids.append(job_id)
+            writer.writerow([job_id])
+            output.flush()
+
+        try:
+            submit_jobs(session, gateway, count, seed, run.name, max_tokens, record)
+        except (requests.RequestException, ValueError, KeyError) as error:
+            write_json(run / "submission_error.json", {"accepted": len(ids), "error": str(error)})
+    rows = collect_jobs(session, gateway, ids, timeout, observe=observe)
+    write_rows(run / "jobs.csv", rows)
+    return rows
+
+
+def compose_settings(session: requests.Session, args: argparse.Namespace) -> dict[str, object]:
+    ollama = "http://127.0.0.1:11434/api"
+    version = session.get(f"{ollama}/version", timeout=5)
+    version.raise_for_status()
+    tags = session.get(f"{ollama}/tags", timeout=5)
+    tags.raise_for_status()
+    model = next(model for model in tags.json()["models"] if model["name"] == args.model)
+    images = subprocess.check_output(
+        ["docker", "image", "inspect", "--format", "{{.Id}}",
+         "s2z-gateway:dev", "s2z-worker:dev", "redis:7"], text=True,
+    ).splitlines()
+    return {"git_sha": git_sha(), "env": "local-compose", "backend": "ollama",
+            "backend_version": version.json()["version"], "model": args.model,
+            "model_digest": model["digest"], "image_digest": dict(zip(
+                ("gateway", "worker", "redis"), images, strict=True)),
+            "keda": None, "seed": args.seed, "burst": args.burst, "max_tokens": args.max_tokens}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gateway", default="http://127.0.0.1:8080")
+    parser.add_argument("--worker-metrics", default="http://127.0.0.1:9090/metrics")
+    parser.add_argument("--results", type=Path, default=Path("results/local/phase1"))
+    parser.add_argument("--burst", type=int, required=True)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--max-tokens", type=int, default=8)
+    parser.add_argument("--timeout", type=float, default=240)
+    parser.add_argument("--model", default="qwen2.5:0.5b")
+    args = parser.parse_args()
+    if args.burst <= 0 or args.max_tokens <= 0 or not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("burst, max-tokens and timeout must be positive")
+    with requests.Session() as session:
+        run = new_run(args.results)
+        print(run, flush=True)
+        write_json(run / "settings.json", compose_settings(session, args))
+        before = read_metrics(session, args.worker_metrics)
+        if "worker_backend_ready_seconds " not in before:
+            raise RuntimeError("Worker backend is not ready")
+        rows = run_burst(session, args.gateway, run, args.burst, args.seed,
+                         args.max_tokens, args.timeout)
+        after = read_metrics(session, args.worker_metrics)
+        (run / "worker-before.prom").write_text(before)
+        (run / "worker-after.prom").write_text(after)
+    name = "duplicate_completions_total"
+    duplicates = counter(after, name) - counter(before, name)
+    if duplicates < 0:
+        raise RuntimeError("Worker duplicate counter reset during the run")
+    outcome = {**summarize(rows), "duplicates": duplicates}
+    write_json(run / "outcome.json", outcome)
+    print(json.dumps(outcome))
+    return int(outcome["done"] != args.burst)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
