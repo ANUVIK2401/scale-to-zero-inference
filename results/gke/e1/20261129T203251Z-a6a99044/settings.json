@@ -1,0 +1,72 @@
+{
+  "backend": "ollama",
+  "context": "gke_project-906be6f7-8479-464b-a26_us-central1-a_s2z-gke",
+  "env": "gke",
+  "git_sha": "dbdc2c4d13241da3eeddcfbe573896612ffce00e",
+  "image_digest": {
+    "ollama": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama@sha256:7e34298362fef435045f930b681e4d6397ab6ba331e43b98f9b1bdfd9d34e794",
+    "worker": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/worker@sha256:4e6e1f2a0d4f25c591983a0c5698c35d0af0ef3c3ac2ab758f28a5bef2ea8118"
+  },
+  "images": {
+    "ollama": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama:93de1c8d6449-20261129193412",
+    "worker": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/worker:93de1c8d6449-20261129193412"
+  },
+  "keda": {
+    "cooldownPeriod": 300,
+    "maxReplicaCount": 2,
+    "minReplicaCount": 0,
+    "pollingInterval": 5,
+    "scaleTargetRef": {
+      "name": "worker"
+    },
+    "triggers": [
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "lagCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      },
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "pendingEntriesCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      }
+    ]
+  },
+  "max_tokens": 16,
+  "model": "qwen2.5:0.5b",
+  "namespace": "s2z",
+  "node_pool_autoscaling_enabled_at_submit": true,
+  "reset_method_after_run": {
+    "fallback_used": false,
+    "finished_utc": "2026-11-29T20:37:15Z",
+    "method": "keda-pause+resize",
+    "pause_annotation_removed": true,
+    "pause_to_zero_replicas_s": 0,
+    "reset_to_zero_nodes_s": 70,
+    "resize_calls_s": 69,
+    "started_utc": "2026-11-29T20:36:04Z",
+    "worker_nodes_confirmed": 0
+  },
+  "reset_method_before_run": {
+    "fallback_used": false,
+    "finished_utc": "2026-11-29T20:32:47Z",
+    "method": "keda-pause+resize",
+    "pause_annotation_removed": true,
+    "pause_to_zero_replicas_s": 1,
+    "reset_to_zero_nodes_s": 71,
+    "resize_calls_s": 70,
+    "started_utc": "2026-11-29T20:31:35Z",
+    "worker_nodes_confirmed": 0
+  },
+  "seed": 42
+}

@@ -1,0 +1,20 @@
+{
+  "containers": [
+    {
+      "imageID": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama@sha256:7e34298362fef435045f930b681e4d6397ab6ba331e43b98f9b1bdfd9d34e794",
+      "name": "ollama",
+      "startedAt": "2026-11-29T20:26:33Z"
+    },
+    {
+      "imageID": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/worker@sha256:4e6e1f2a0d4f25c591983a0c5698c35d0af0ef3c3ac2ab758f28a5bef2ea8118",
+      "name": "worker",
+      "startedAt": "2026-11-29T20:26:48Z"
+    }
+  ],
+  "metadata": {
+    "creationTimestamp": "2026-11-29T20:23:48Z",
+    "name": "worker-679bf4f587-wh448",
+    "uid": "c11b54f7-3885-4a1f-97b4-88c7662db2a5"
+  },
+  "node": "gke-s2z-gke-workers-b172c17f-bqm2"
+}

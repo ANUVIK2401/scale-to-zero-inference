@@ -1,0 +1,2 @@
+job_id,status,attempts,created_at,enqueued_at,claimed_at,first_token_at,finished_at
+01a2290f-4877-733f-a4e2-389e212ceb42,done,1,1795985197178,1795985197178,1795985380837,1795985383334,1795985383960
