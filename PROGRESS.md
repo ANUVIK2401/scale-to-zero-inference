@@ -36,7 +36,7 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.7 | gateway: GET /v1/jobs/{id} with ?wait=N long-poll (200 ms, cap 30 s) | P1.7 | integration test: wait returns once status flips | [x] | test long_poll_returns_when_job_finishes (returns on done, under 5 s with wait=10); 404 for unknown id |
 | T1.8 | gateway: POST /v1/chat/completions (sync up to SYNC_TIMEOUT, else 202 + Location) | P1.8 | integration test for both branches | [x] | test chat_completions_sync_and_timeout (200 OpenAI body; 202 + Location with no worker); stream=true rejected 400 |
 | T1.9 | gateway: /metrics (section 2.7 names), /healthz, XINFO GROUPS poller every 2 s | P1.9 | test: /metrics contains `gateway_jobs_submitted_total` and `queue_lag` | [x] | test metrics_and_healthz; histogram labels path/method/status |
-| T1.10 | gateway: graceful shutdown on SIGTERM; README dev section with curl examples | P1.10 | `make test` green; README has curl block | [ ] | |
+| T1.10 | gateway: graceful shutdown on SIGTERM; README dev section with curl examples | P1.10 | `make test` green; README has curl block | [x] | SIGTERM on real binary: "shutdown signal received" then "gateway stopped", exit; README dev section with curl |
 | T1.11 | worker: config (BACKEND_URL, BACKEND_HEALTH_PATH, MODEL, concurrency, prefetch, visibility, attempts, drain, env) | P2.1 | unit tests for config parse | [ ] | |
 | T1.12 | worker: register worker:{id}, wait for backend health, Ollama model-presence check, backend_ready_at | P2.2 | integration test against fake server | [ ] | |
 | T1.13 | worker: consumer loop (XREADGROUP COUNT PREFETCH BLOCK 5000) with semaphore | P2.3 | integration test: N jobs consumed | [ ] | |
