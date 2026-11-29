@@ -15,7 +15,7 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [x] | 4 passed; uv virtual project, uv.lock committed |
 | T0.4 | Makefile: build, test, fmt, lint, up-compose, down-compose | P0.4 | `make test` exits 0 | [x] | make test exit=0; SDKROOT pinned in .cargo/config.toml (force=false) |
 | T0.5 | docker-compose.yml: redis:7 with AOF, placeholder services | P0.5 | `docker compose config -q` exits 0 | [x] | COMPOSE_OK; gateway/worker services land in T1.18 instead of placeholders |
-| T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [ ] | |
+| T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [x] | CI_YAML_OK; REDIS_URL set for integration tests |
 | T0.7 | Container runtime available (Docker Desktop or Colima) | P0.8 | `docker info` succeeds | [ ] | |
 | T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [ ] | |
 | T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | |
