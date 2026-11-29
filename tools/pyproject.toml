@@ -1,0 +1,16 @@
+[project]
+name = "s2z-tools"
+version = "0.1.0"
+description = "Profiler, load tests, chaos and analysis for scale-to-zero-inference"
+requires-python = ">=3.11"
+dependencies = ["requests", "redis", "kubernetes", "pandas"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -12,7 +12,7 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | T0.0 | Scaffolding for autonomous execution (CLAUDE.md, PROGRESS.md, PROMPTS.md, commands, settings) | setup | `git log --oneline -1` shows T0.0 | [x] | settings.json deny syntax to verify with /permissions |
 | T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`, `.sfk/`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [x] | LAYOUT_OK; empty dirs hold .gitkeep |
 | T0.2 | Cargo workspace with common, gateway, worker; binaries print version; P0.2 deps | P0.2 | `cargo run -q -p gateway -- --version` and same for worker print a version | [x] | gateway 0.1.0 / worker 0.1.0; redis 1.2, axum 0.8, reqwest 0.13 (no TLS), resolver 3 MSRV 1.87 |
-| T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [ ] | |
+| T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [x] | 4 passed; uv virtual project, uv.lock committed |
 | T0.4 | Makefile: build, test, fmt, lint, up-compose, down-compose | P0.4 | `make test` exits 0 | [ ] | |
 | T0.5 | docker-compose.yml: redis:7 with AOF, placeholder services | P0.5 | `docker compose config -q` exits 0 | [ ] | |
 | T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [ ] | |
