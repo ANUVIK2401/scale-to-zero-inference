@@ -10,7 +10,7 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
 | T0.0 | Scaffolding for autonomous execution (CLAUDE.md, PROGRESS.md, PROMPTS.md, commands, settings) | setup | `git log --oneline -1` shows T0.0 | [x] | settings.json deny syntax to verify with /permissions |
-| T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`, `.sfk/`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [ ] | |
+| T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`, `.sfk/`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [x] | LAYOUT_OK; empty dirs hold .gitkeep |
 | T0.2 | Cargo workspace with common, gateway, worker; binaries print version; P0.2 deps | P0.2 | `cargo run -q -p gateway -- --version` and same for worker print a version | [ ] | |
 | T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [ ] | |
 | T0.4 | Makefile: build, test, fmt, lint, up-compose, down-compose | P0.4 | `make test` exits 0 | [ ] | |

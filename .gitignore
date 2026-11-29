@@ -1,2 +1,33 @@
+# Local tooling (never modify .sfk/)
 .sfk/
 .claude/settings.local.json
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+
+# Results scratch
+results/**/*.tmp
+
+# Secrets and OS
+.env
+.env.*
+.DS_Store
