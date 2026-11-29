@@ -1,0 +1,5 @@
+target
+.git
+.sfk
+tools/.venv
+results

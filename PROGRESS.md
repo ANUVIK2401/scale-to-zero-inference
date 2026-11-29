@@ -44,7 +44,7 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.15 | worker: reclaimer XAUTOCLAIM, attempts+1, DLQ after MAX_ATTEMPTS | P2.5 | tests: 5xx job reclaimed; DLQ after max attempts | [x] | tests: 500 then ok -> done with attempts 2; always 503 with MAX_ATTEMPTS=2 -> dead, 1 DLQ entry, attempts 2, 0 pending. Bug found+fixed: permits held during XREADGROUP starved the reclaimer |
 | T1.16 | worker: heartbeat 5 s, SIGTERM and /drain bounded by DRAIN_TIMEOUT | P2.6 | test: drain finishes in-flight then exits | [x] | test: cancel while job running, run() returns only after it is done, 0 pending. Drain can wait up to BLOCK (5 s) for the current read |
 | T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [x] | test: slow job reclaimed mid-flight -> done=1, duplicates == reclaimed; counters mirrored in Stats for tests |
-| T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [ ] | |
+| T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [x] | make up-compose: redis/gateway/worker running; real Ollama job done in ~1.1 s; SIGTERM drained; sim v1.2.0 verified (/health, SSE, durations need units). Tests flush Redis DBs 0-15: never run them against the compose Redis |
 | T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/compose/<run_id>/` shows 100 done, 0 lost | [ ] | |
 
 ## Phase 2: kind + KEDA + Redis; scale 0 to N; E3 locally (Dec 2 to 4)

@@ -1,4 +1,5 @@
-# Local stack (Phase 1). gateway and worker are filled in by T1.18.
+# Local stack (Phase 1). Default backend: Ollama on the Mac host.
+# Sim backend instead: BACKEND_URL=http://sim:8000 BACKEND_KIND=sim BACKEND_HEALTH_PATH=/health docker compose --profile sim up -d
 services:
   redis:
     image: redis:7
@@ -10,6 +11,36 @@ services:
       interval: 2s
       timeout: 2s
       retries: 15
+
+  gateway:
+    build: { context: ., args: { BIN: gateway } }
+    image: s2z-gateway:dev
+    environment:
+      REDIS_URL: redis://redis:6379
+      LISTEN_ADDR: 0.0.0.0:8080
+    ports: ["8080:8080"]
+    depends_on: { redis: { condition: service_healthy } }
+
+  worker:
+    build: { context: ., args: { BIN: worker } }
+    image: s2z-worker:dev
+    environment:
+      REDIS_URL: redis://redis:6379
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:11434}
+      BACKEND_KIND: ${BACKEND_KIND:-ollama}
+      BACKEND_HEALTH_PATH: ${BACKEND_HEALTH_PATH:-/}
+      MODEL: ${MODEL:-qwen2.5:0.5b}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      WORKER_ENV: local
+    ports: ["9090:9090"]
+    depends_on: { redis: { condition: service_healthy } }
+    stop_grace_period: 60s
+
+  sim:
+    profiles: ["sim"]
+    image: ghcr.io/llm-d/llm-d-inference-sim:v1.2.0
+    command: ["--model", "qwen2.5:0.5b", "--port", "8000", "--mode", "random",
+              "--time-to-first-token", "200ms", "--inter-token-latency", "20ms"]
 
 volumes:
   redis-data:
