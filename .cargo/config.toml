@@ -1,5 +1,0 @@
-# Host workaround (macOS only, see PROGRESS.md Decisions): the Command Line Tools
-# default SDK is newer than the selected Xcode linker understands. An SDKROOT
-# already set in the environment wins (force = false). Ignored on Linux CI.
-[env]
-SDKROOT = { value = "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk", force = false }
