@@ -1,0 +1,177 @@
+[
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988293382,
+    "open_jobs": 200,
+    "pod": "worker-679bf4f587-vwmnr",
+    "uid": "4419b05a-10e6-4b4a-8337-e2143baa1dc3"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988314689,
+    "open_jobs": 197,
+    "pod": "worker-679bf4f587-bvjc9",
+    "uid": "df5aa88a-7859-4add-be28-0d38f42a6027"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988335989,
+    "open_jobs": 195,
+    "pod": "worker-679bf4f587-fpfg6",
+    "uid": "5c8ad2f5-12ae-4193-809c-a95e723fe3e8"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988357461,
+    "open_jobs": 193,
+    "pod": "worker-679bf4f587-d42b2",
+    "uid": "a52efeab-36ae-42ae-8acb-1f4b1ea24b19"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988378832,
+    "open_jobs": 191,
+    "pod": "worker-679bf4f587-mg4vm",
+    "uid": "d8e49b68-9397-4df0-82dd-b31d77d9d419"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988400299,
+    "open_jobs": 190,
+    "pod": "worker-679bf4f587-hvcxl",
+    "uid": "4c799b35-45f4-483a-97f0-ae4cde3790dc"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988421683,
+    "open_jobs": 182,
+    "pod": "worker-679bf4f587-gkhjn",
+    "uid": "b45542eb-52f6-4995-a63c-4b024748627d"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988443046,
+    "open_jobs": 168,
+    "pod": "worker-679bf4f587-9dlvm",
+    "uid": "79ca990d-c874-4082-9e0e-e205c00d4b5b"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988464494,
+    "open_jobs": 154,
+    "pod": "worker-679bf4f587-sqtnw",
+    "uid": "57b607e6-4524-4434-803c-af2407044b02"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988486061,
+    "open_jobs": 141,
+    "pod": "worker-679bf4f587-6zxpt",
+    "uid": "cad188bc-251d-4c3d-a0d1-f6dbf12e2416"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988507419,
+    "open_jobs": 127,
+    "pod": "worker-679bf4f587-kxzd7",
+    "uid": "ba0fefb9-e94d-4c3d-8a45-a83303dc4bac"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988528731,
+    "open_jobs": 114,
+    "pod": "worker-679bf4f587-q7pql",
+    "uid": "919c35f4-2139-460b-bc67-2972883979dd"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988550198,
+    "open_jobs": 100,
+    "pod": "worker-679bf4f587-vw4s7",
+    "uid": "f577d31c-34cb-4bb2-a25a-c366de332fac"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988571566,
+    "open_jobs": 87,
+    "pod": "worker-679bf4f587-774lf",
+    "uid": "14fd5d6d-00ae-4094-9bda-d823cf5d979d"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988592925,
+    "open_jobs": 74,
+    "pod": "worker-679bf4f587-gntt7",
+    "uid": "70c32876-425d-4ffd-b6ec-48e4aaf7cfec"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988614309,
+    "open_jobs": 60,
+    "pod": "worker-679bf4f587-p4j6x",
+    "uid": "74b91dff-9e71-410a-80fd-2434edf9852c"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988635935,
+    "open_jobs": 47,
+    "pod": "worker-679bf4f587-vzmhm",
+    "uid": "d654d4e0-4961-493d-944e-b633aba2faf1"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988657346,
+    "open_jobs": 34,
+    "pod": "worker-679bf4f587-lrcwk",
+    "uid": "a952b4d2-e708-49ee-b69e-fe825534a693"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988678781,
+    "open_jobs": 21,
+    "pod": "worker-679bf4f587-qv9fd",
+    "uid": "01ed2aaa-4b76-4ece-a62c-8ca0f71b5ecc"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988700300,
+    "open_jobs": 7,
+    "pod": "worker-679bf4f587-m4td4",
+    "uid": "292f612f-9ea4-4eeb-8e66-832c557aa380"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988721620,
+    "open_jobs": 3,
+    "pod": "worker-679bf4f587-9kd4b",
+    "uid": "8a26fa5d-b2ad-4c0f-9297-5ad8685b17f3"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988743124,
+    "open_jobs": 3,
+    "pod": "worker-679bf4f587-kd6lt",
+    "uid": "7fc1de91-1b47-4e2f-8470-51f60e3eb194"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988764541,
+    "open_jobs": 3,
+    "pod": "worker-679bf4f587-xpwcw",
+    "uid": "7d7de739-8181-49fb-abc5-996c19f6c987"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988786006,
+    "open_jobs": 2,
+    "pod": "worker-679bf4f587-r9nkx",
+    "uid": "b7a2e2c3-6e4a-4cdb-9345-afc0568088a3"
+  },
+  {
+    "action": "worker_deleted",
+    "at_ms": 1795988807336,
+    "open_jobs": 2,
+    "pod": "worker-679bf4f587-qcswc",
+    "uid": "c80d3c5b-3e1a-481e-9163-7367ec6087c2"
+  }
+]

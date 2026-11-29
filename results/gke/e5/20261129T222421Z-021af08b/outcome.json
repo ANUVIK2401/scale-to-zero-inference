@@ -1,0 +1,19 @@
+{
+  "cold": {
+    "dead": 0,
+    "done": 50,
+    "failed": 0,
+    "jobs": 50,
+    "lost": 0,
+    "unresolved": 0
+  },
+  "passed": true,
+  "warm": {
+    "dead": 0,
+    "done": 50,
+    "failed": 0,
+    "jobs": 50,
+    "lost": 0,
+    "unresolved": 0
+  }
+}

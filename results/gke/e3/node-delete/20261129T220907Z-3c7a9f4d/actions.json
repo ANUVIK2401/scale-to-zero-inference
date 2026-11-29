@@ -1,0 +1,8 @@
+[
+  {
+    "action": "node_deleted",
+    "at_ms": 1795990368135,
+    "command": "gcloud compute instances delete gke-s2z-gke-workers-b172c17f-mvhp --project=project-906be6f7-8479-464b-a26 --zone=us-central1-a --quiet",
+    "open_jobs": 200
+  }
+]

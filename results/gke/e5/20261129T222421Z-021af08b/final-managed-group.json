@@ -1,0 +1,22 @@
+{
+  "currentActions": {
+    "abandoning": 0,
+    "creating": 0,
+    "creatingWithoutRetries": 0,
+    "deleting": 0,
+    "none": 0,
+    "recreating": 0,
+    "refreshing": 0,
+    "restarting": 0,
+    "resuming": 0,
+    "starting": 0,
+    "stopping": 0,
+    "suspending": 0,
+    "verifying": 0
+  },
+  "name": "gke-s2z-gke-workers-b172c17f-grp",
+  "status": {
+    "isStable": true
+  },
+  "targetSize": 0
+}

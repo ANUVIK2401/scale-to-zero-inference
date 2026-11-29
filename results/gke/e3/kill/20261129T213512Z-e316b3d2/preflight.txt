@@ -1,0 +1,8 @@
+Captured before the burst using the explicit s2z-gke context.
+Worker desired replicas: 0
+Worker ready replicas: 0 (readyReplicas absent)
+Worker pods: 0
+Worker-pool nodes: 0 (only the system node was listed)
+Gateway loopback forward: 127.0.0.1:28080, healthz returned ok
+Redis loopback forward: 127.0.0.1:26379, PING succeeded
+Redis workers group: pending 0, lag 0

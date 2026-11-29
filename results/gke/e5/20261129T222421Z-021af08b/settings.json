@@ -1,0 +1,15 @@
+{
+  "backend": "ollama",
+  "burst": 50,
+  "env": "gke",
+  "gateway": "http://127.0.0.1:28080",
+  "git_sha": "c305c535ab22f5957495c3e5ec00f4bca17feade",
+  "idle_seconds": 600.0,
+  "image_digest": null,
+  "keda": null,
+  "max_tokens": 32,
+  "model": "qwen2.5:0.5b",
+  "scenario": "burst-idle-burst",
+  "seed": 42,
+  "timeout_seconds": 900.0
+}

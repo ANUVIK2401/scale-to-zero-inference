@@ -1,0 +1,12 @@
+{
+  "dead": 0,
+  "done": 200,
+  "dry_run": false,
+  "duplicates": 0,
+  "errors": [],
+  "failed": 0,
+  "jobs": 200,
+  "lost": 0,
+  "passed": true,
+  "unresolved": 0
+}

@@ -114,8 +114,8 @@ Exit: all GKE results captured; dashboards recorded.
 | T5.6 | Owner: apply, push images, install KEDA + prom, deploy, smoke from 0 nodes | P6.4-6 | results/gke/smoke/<run_id>/ | [x] | Smoke passed 2026-11-29: `results/gke/smoke/20261129T194847Z-8b70283c/` (enqueue to first token 184366 ms, node provisioning 62000 ms, image pull 91424 ms, model load 18495 ms). Worker node gone 440 s after job finish (126 s after pods gone), see `scale-down-summary.json`. Image digests: `results/gke/images/93de1c8d6449-20261129193412/images.json`. Run `20261129T194741Z-7187afc3` is INVALID (127.0.0.1:18080 was the local kind gateway, not GKE); kept as evidence, not counted. |
 | T5.7 | E1 baseline, 5 cold starts | P7.1 | results/gke/e1/ | [x] | 5 of 5 passed 2026-11-29 (20:19Z to 20:41Z), stock Ollama image, each from 0 replicas and 0 worker nodes with node-pool autoscaling enabled. Median total 194981 ms (max 197584), median node provisioning 64000, image pull 94352, model load 15917. Reset between runs: KEDA `paused-replicas=0`, then `gcloud container clusters resize --num-nodes 0` (accepted on the autoscaled pool, 65 to 72 s to 0 nodes), recorded in each `settings.json`. Run 1 started from the autoscaler's earlier scale-down. |
 | T5.8 | E2 variants (baked model, smaller image/streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | [ ] | E2a baked model done: `results/gke/e2/baked/`, 5 of 5 passed 2026-11-29 (20:42Z to 21:04Z), same reset method. Median total 186156 ms (max 211441), model load 7415, image pull 100631. Comparison with E1: `results/gke/e2/summary.md`. E2b (smaller image) and E2c (cron warm) not run. |
-| T5.9 | E3 on GKE incl. node deletion | P7.3 | results/gke/e3/ | [GATE] | G1 |
-| T5.10 | E5 burst-idle-burst warm vs cold | P7.4 | results/gke/e5/ | [GATE] | G1 |
+| T5.9 | E3 on GKE incl. node deletion | P7.3 | results/gke/e3/ | [x] | GKE outcomes and actions below. See [GKE numbers](docs/numbers.md#e3-worker-failures). |
+| T5.10 | E5 burst-idle-burst warm vs cold | P7.4 | results/gke/e5/ | [x] | `results/gke/e5/20261129T222421Z-021af08b/summary.json` records warm and cold latency. Worker pool reset and final check in `results/gke/e5/20261129T222421Z-021af08b/final-capacity.csv`. |
 
 ## Phase 6: Teardown (Dec 15)
 
@@ -141,6 +141,14 @@ Exit: all GKE results captured; dashboards recorded.
 | local | scaledown | 200 | 200 | 0 | 0 | 0 | 0 | `results/local/e3/scaledown/20261129T064603Z-2048ffc7/outcome.json` |
 | local | redis | 200 | 200 | 0 | 0 | 0 | 0 | `results/local/e3/redis/20261129T064719Z-f5ecf743/outcome.json` |
 | local | longjob | 2 | 2 | 0 | 0 | 0 | 0 | `results/local/e3/longjob/20261129T064832Z-a21b664b/outcome.json` |
+
+### GKE
+
+| Scenario | Jobs | Lost | Done | Failed | Dead | Duplicates | Unresolved | Outcome |
+|---|---|---|---|---|---|---|---|---|
+| kill | 200 | 0 | 200 | 0 | 0 | 0 | 0 | [outcome.json](results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json) |
+| scaledown | 200 | 0 | 200 | 0 | 0 | 0 | 0 | [outcome.json](results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json) |
+| node-delete | 200 | 0 | 200 | 0 | 0 | 0 | 0 | [outcome.json](results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json) |
 
 ## Trial credit log
 

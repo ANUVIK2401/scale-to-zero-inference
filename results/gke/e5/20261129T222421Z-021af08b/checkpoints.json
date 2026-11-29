@@ -1,0 +1,36 @@
+{
+  "warm": {
+    "first_enqueue_ms": 1795991250889,
+    "sample_before_enqueue": {
+      "observed_at_ms": 1795991250239,
+      "desired": 1,
+      "ready": 1,
+      "worker_pods": 1,
+      "worker_nodes": 1
+    },
+    "sample_after_enqueue": {
+      "observed_at_ms": 1795991255843,
+      "desired": 1,
+      "ready": 1,
+      "worker_pods": 1,
+      "worker_nodes": 1
+    }
+  },
+  "cold": {
+    "first_enqueue_ms": 1795991937604,
+    "sample_before_enqueue": {
+      "observed_at_ms": 1795991933305,
+      "desired": 0,
+      "ready": 0,
+      "worker_pods": 0,
+      "worker_nodes": 0
+    },
+    "sample_after_enqueue": {
+      "observed_at_ms": 1795991938835,
+      "desired": 0,
+      "ready": 0,
+      "worker_pods": 0,
+      "worker_nodes": 0
+    }
+  }
+}
