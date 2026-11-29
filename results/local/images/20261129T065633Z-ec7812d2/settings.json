@@ -1,0 +1,18 @@
+{
+  "buildx": "github.com/docker/buildx v0.38.1 0dbe87f36ed472fe36b6796c3f70b4210a731fc5",
+  "context": "desktop-linux",
+  "env": "local-docker-buildx",
+  "git_sha": "1234caefb7f33afbb1e944444656c93cc9659f1c",
+  "images": [
+    {
+      "image_digest": "sha256:ac0e8d2ab724b44a4994efa938f235b043aa976d2177ce0dfe123f4e4ab011ed",
+      "platform": "linux/amd64",
+      "tag": "s2z-gateway:amd64"
+    },
+    {
+      "image_digest": "sha256:4e6e1f2a0d4f25c591983a0c5698c35d0af0ef3c3ac2ab758f28a5bef2ea8118",
+      "platform": "linux/amd64",
+      "tag": "s2z-worker:amd64"
+    }
+  ]
+}

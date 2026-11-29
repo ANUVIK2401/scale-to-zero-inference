@@ -1,0 +1,2 @@
+s2z-gateway:amd64 linux/amd64 sha256:ac0e8d2ab724b44a4994efa938f235b043aa976d2177ce0dfe123f4e4ab011ed
+s2z-worker:amd64 linux/amd64 sha256:4e6e1f2a0d4f25c591983a0c5698c35d0af0ef3c3ac2ab758f28a5bef2ea8118

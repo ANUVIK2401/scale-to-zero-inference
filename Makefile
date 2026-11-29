@@ -7,7 +7,7 @@ KEDA_VERSION = $(shell cat deploy/keda.version)
 MONITORING_VERSION = $(shell cat observability/chart.version)
 
 .PHONY: build test fmt fmt-check lint cargo-test pytest up-compose down-compose
-.PHONY: kind-cluster keda-install images-kind up down
+.PHONY: kind-cluster keda-install images-kind images-amd64 up down
 .PHONY: monitoring-core monitoring
 
 build:
@@ -56,6 +56,10 @@ images-kind: kind-cluster
 	kind load docker-image --name "$(KIND_CLUSTER)" s2z-gateway:kind s2z-worker:kind
 	docker exec "$(KIND_CLUSTER)-control-plane" crictl pull docker.io/library/redis:7
 	docker exec "$(KIND_CLUSTER)-control-plane" crictl pull ghcr.io/llm-d/llm-d-inference-sim:v1.2.0
+
+images-amd64:
+	docker buildx build --platform linux/amd64 --load --provenance=false --build-arg BIN=gateway -t s2z-gateway:amd64 .
+	docker buildx build --platform linux/amd64 --load --provenance=false --build-arg BIN=worker -t s2z-worker:amd64 .
 
 up: keda-install images-kind
 	@restart=false; \
