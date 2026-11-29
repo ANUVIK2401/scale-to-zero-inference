@@ -1,0 +1,12 @@
+{
+  "job": {
+    "enqueued_at": null,
+    "finished_at": null,
+    "first_token_at": null
+  },
+  "job_id": "01a228d9-61b8-7491-8819-dab693e508f6",
+  "output_bytes": 0,
+  "worker": "",
+  "worker_backend_ready_at": null,
+  "worker_started_at": null
+}

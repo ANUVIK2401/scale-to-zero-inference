@@ -1,0 +1,11 @@
+{
+  "note": "derived from node-watch-*.log (10s poll, +/-10s) and phases.csv",
+  "job_finished_utc": "2026-11-29T19:51:54Z",
+  "desired_replicas_zero_first_seen_utc": "2026-11-29T19:56:57Z",
+  "last_desired_one_utc": "2026-11-29T19:56:46Z",
+  "worker_pods_gone_utc": "2026-11-29T19:57:08Z",
+  "worker_node_gone_utc": "2026-11-29T19:59:14Z",
+  "system_node_ready_after": true,
+  "job_finished_to_node_gone_s": 440,
+  "pods_gone_to_node_gone_s": 126
+}

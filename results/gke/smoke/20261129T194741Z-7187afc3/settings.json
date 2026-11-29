@@ -1,0 +1,46 @@
+{
+  "backend": "ollama",
+  "context": "gke_project-906be6f7-8479-464b-a26_us-central1-a_s2z-gke",
+  "env": "gke",
+  "git_sha": "93de1c8d644976f4fa89098d15e4f732e836573e",
+  "image_digest": {},
+  "images": {
+    "ollama": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama:93de1c8d6449-20261129193412",
+    "worker": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/worker:93de1c8d6449-20261129193412"
+  },
+  "keda": {
+    "cooldownPeriod": 300,
+    "maxReplicaCount": 2,
+    "minReplicaCount": 0,
+    "pollingInterval": 5,
+    "scaleTargetRef": {
+      "name": "worker"
+    },
+    "triggers": [
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "lagCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      },
+      {
+        "metadata": {
+          "activationLagCount": "0",
+          "addressFromEnv": "REDIS_ADDR",
+          "consumerGroup": "workers",
+          "pendingEntriesCount": "8",
+          "stream": "jobs"
+        },
+        "type": "redis-streams"
+      }
+    ]
+  },
+  "max_tokens": 16,
+  "model": "qwen2.5:0.5b",
+  "namespace": "s2z",
+  "seed": 42
+}

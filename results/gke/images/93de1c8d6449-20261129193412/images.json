@@ -1,0 +1,32 @@
+{
+  "git_sha": "93de1c8d644976f4fa89098d15e4f732e836573e",
+  "registry": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke",
+  "tag": "93de1c8d6449-20261129193412",
+  "platform": "linux/amd64",
+  "source": "docker buildx imagetools inspect --raw (sum of compressed layer sizes) and gcloud artifacts docker images describe",
+  "images": [
+    {
+      "name": "gateway",
+      "digest": "sha256:ac0e8d2ab724b44a4994efa938f235b043aa976d2177ce0dfe123f4e4ab011ed",
+      "compressed_layer_bytes": 30767287
+    },
+    {
+      "name": "worker",
+      "digest": "sha256:4e6e1f2a0d4f25c591983a0c5698c35d0af0ef3c3ac2ab758f28a5bef2ea8118",
+      "compressed_layer_bytes": 31410999
+    },
+    {
+      "name": "ollama",
+      "base": "ollama/ollama:0.30.10",
+      "digest": "sha256:7e34298362fef435045f930b681e4d6397ab6ba331e43b98f9b1bdfd9d34e794",
+      "compressed_layer_bytes": 3392767881
+    },
+    {
+      "name": "ollama-baked",
+      "base": "ollama:93de1c8d6449-20261129193412",
+      "model": "qwen2.5:0.5b",
+      "digest": "sha256:9c8221cac2e5034003d3184a1e5b3cc7e45b0d7a729311a8ab04440112986aac",
+      "compressed_layer_bytes": 3777858386
+    }
+  ]
+}

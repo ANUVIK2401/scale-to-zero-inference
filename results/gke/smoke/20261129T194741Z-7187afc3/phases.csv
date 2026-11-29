@@ -1,0 +1,11 @@
+phase,name,timestamp_ms,duration_ms,source
+T0,Job enqueued,,,
+T1,KEDA activated workers,,,
+T2,Worker pod created,,,
+T3,Cluster autoscaler triggered,,,
+T4,Worker node Ready,,,
+T5,Container images available,,,
+T6,Backend container started,,,
+T7,Backend ready,,,
+T8,First token,,,
+T9,Job finished,,,
