@@ -176,7 +176,15 @@ Terraform will perform the following actions:
 
       + autopilot_cluster_policy_config (known after apply)
 
-      + cluster_autoscaling (known after apply)
+      + cluster_autoscaling {
+          + auto_provisioning_locations = (known after apply)
+          + autoscaling_profile         = "OPTIMIZE_UTILIZATION"
+          + enabled                     = (known after apply)
+
+          + auto_provisioning_defaults (known after apply)
+
+          + resource_limits (known after apply)
+        }
 
       + confidential_nodes (known after apply)
 
