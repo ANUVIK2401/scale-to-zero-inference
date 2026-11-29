@@ -1,0 +1,210 @@
+//! Client for an OpenAI-compatible model backend (Ollama, vLLM, sim).
+//! Streaming format verified against Ollama 0.17.7 on 2026-11-28: SSE `data: {chunk}` lines,
+//! `choices[0].delta.content`, a final usage chunk when `stream_options.include_usage` is set,
+//! then `data: [DONE]`. Unknown model returns 404.
+
+use crate::config::{BackendKind, WorkerConfig};
+use common::{now_ms, JobPayload};
+use futures_util::StreamExt;
+use serde_json::{json, Value};
+use std::time::Duration;
+use tokio_util::sync::CancellationToken;
+
+const HEALTH_POLL: Duration = Duration::from_millis(500);
+
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum BackendError {
+    /// 4xx or a malformed request: retrying will not help.
+    #[error("backend rejected request ({0}): {1}")]
+    Client(u16, String),
+    /// 5xx, timeouts, connection errors, truncated streams: leave unacked for reclaim.
+    #[error("backend unavailable: {0}")]
+    Retryable(String),
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ChatResult {
+    pub output: String,
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub first_token_at: Option<u64>,
+}
+
+/// Incremental SSE parser: feed bytes, get complete `data:` payloads.
+#[derive(Debug, Default)]
+pub struct SseParser {
+    buf: Vec<u8>,
+}
+
+impl SseParser {
+    pub fn feed(&mut self, bytes: &[u8]) -> Vec<String> {
+        self.buf.extend_from_slice(bytes);
+        let mut out = Vec::new();
+        while let Some(pos) = self.buf.iter().position(|b| *b == b'\n') {
+            let line: Vec<u8> = self.buf.drain(..=pos).collect();
+            let line = String::from_utf8_lossy(&line);
+            if let Some(data) = line.trim_end().strip_prefix("data:") {
+                out.push(data.trim_start().to_string());
+            }
+        }
+        out
+    }
+}
+
+/// Apply one SSE data payload. Returns true on `[DONE]`.
+pub fn apply_event(data: &str, acc: &mut ChatResult) -> Result<bool, BackendError> {
+    if data == "[DONE]" {
+        return Ok(true);
+    }
+    let v: Value = serde_json::from_str(data)
+        .map_err(|e| BackendError::Retryable(format!("bad stream chunk: {e}")))?;
+    if let Some(text) = v
+        .pointer("/choices/0/delta/content")
+        .and_then(Value::as_str)
+    {
+        if !text.is_empty() {
+            acc.first_token_at.get_or_insert_with(now_ms);
+            acc.output.push_str(text);
+        }
+    }
+    if let Some(u) = v.get("usage").filter(|u| u.is_object()) {
+        acc.prompt_tokens = u["prompt_tokens"].as_u64().unwrap_or(acc.prompt_tokens);
+        acc.completion_tokens = u["completion_tokens"]
+            .as_u64()
+            .unwrap_or(acc.completion_tokens);
+    }
+    Ok(false)
+}
+
+pub fn build_client(cfg: &WorkerConfig) -> reqwest::Result<reqwest::Client> {
+    reqwest::Client::builder()
+        .timeout(cfg.request_timeout)
+        .connect_timeout(Duration::from_secs(5))
+        .build()
+}
+
+/// Stream one chat completion and collect the output.
+pub async fn stream_chat(
+    http: &reqwest::Client,
+    cfg: &WorkerConfig,
+    payload: &JobPayload,
+) -> Result<ChatResult, BackendError> {
+    let body = json!({
+        "model": cfg.model,
+        "messages": payload.messages,
+        "max_tokens": payload.max_tokens,
+        "temperature": payload.temperature,
+        "stream": true,
+        "stream_options": { "include_usage": true },
+    });
+    let url = format!(
+        "{}/v1/chat/completions",
+        cfg.backend_url.trim_end_matches('/')
+    );
+    let resp = http
+        .post(url)
+        .json(&body)
+        .send()
+        .await
+        .map_err(|e| BackendError::Retryable(e.to_string()))?;
+    let status = resp.status();
+    if status.is_client_error() {
+        let text = resp.text().await.unwrap_or_default();
+        return Err(BackendError::Client(
+            status.as_u16(),
+            text.chars().take(500).collect(),
+        ));
+    }
+    if !status.is_success() {
+        return Err(BackendError::Retryable(format!("status {status}")));
+    }
+    let mut parser = SseParser::default();
+    let mut acc = ChatResult::default();
+    let mut stream = resp.bytes_stream();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk.map_err(|e| BackendError::Retryable(e.to_string()))?;
+        for data in parser.feed(&chunk) {
+            if apply_event(&data, &mut acc)? {
+                return Ok(acc);
+            }
+        }
+    }
+    Err(BackendError::Retryable("stream ended before [DONE]".into()))
+}
+
+async fn is_ready(http: &reqwest::Client, cfg: &WorkerConfig) -> bool {
+    let base = cfg.backend_url.trim_end_matches('/');
+    let health = format!("{base}{}", cfg.backend_health_path);
+    let healthy = matches!(http.get(health).send().await, Ok(r) if r.status().is_success());
+    if !healthy || cfg.backend_kind != BackendKind::Ollama {
+        return healthy;
+    }
+    // Ollama answers `/` before the model is pulled; require it in `/api/tags`.
+    let Ok(resp) = http.get(format!("{base}/api/tags")).send().await else {
+        return false;
+    };
+    let Ok(tags) = resp.json::<Value>().await else {
+        return false;
+    };
+    tags["models"].as_array().is_some_and(|ms| {
+        ms.iter()
+            .any(|m| m["name"].as_str() == Some(cfg.model.as_str()))
+    })
+}
+
+/// Poll until the backend is healthy (and, for Ollama, has the model). False if cancelled first.
+pub async fn wait_ready(
+    http: &reqwest::Client,
+    cfg: &WorkerConfig,
+    cancel: &CancellationToken,
+) -> bool {
+    loop {
+        if is_ready(http, cfg).await {
+            return true;
+        }
+        tokio::select! {
+            _ = cancel.cancelled() => return false,
+            _ = tokio::time::sleep(HEALTH_POLL) => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parser_handles_split_chunks_and_done() {
+        let mut p = SseParser::default();
+        let mut acc = ChatResult::default();
+        let a = br#"data: {"choices":[{"delta":{"content":"Hel"}}]}"#;
+        let (left, right) = a.split_at(10);
+        assert!(p.feed(left).is_empty(), "no complete line yet");
+        let mut events = p.feed(right);
+        events.extend(p.feed(b"\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"lo\"}}]}\n\n"));
+        events.extend(p.feed(b"data: {\"choices\":[],\"usage\":{\"prompt_tokens\":31,\"completion_tokens\":5}}\n\ndata: [DONE]\n\n"));
+        let mut done = false;
+        for e in &events {
+            done = apply_event(e, &mut acc).unwrap();
+        }
+        assert!(done);
+        assert_eq!(acc.output, "Hello");
+        assert_eq!((acc.prompt_tokens, acc.completion_tokens), (31, 5));
+        assert!(acc.first_token_at.is_some());
+    }
+
+    #[test]
+    fn empty_delta_does_not_set_first_token() {
+        let mut acc = ChatResult::default();
+        apply_event(
+            r#"{"choices":[{"delta":{"role":"assistant","content":""}}]}"#,
+            &mut acc,
+        )
+        .unwrap();
+        assert!(acc.first_token_at.is_none());
+        assert!(matches!(
+            apply_event("not json", &mut acc),
+            Err(BackendError::Retryable(_))
+        ));
+    }
+}

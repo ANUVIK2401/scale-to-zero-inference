@@ -71,6 +71,32 @@ pub async fn complete_job<C: ConnectionLike + Send>(
     })
 }
 
+/// Sets a terminal non-done status (failed or dead) unless the job is already done.
+const SET_TERMINAL_LUA: &str = r#"
+if redis.call('EXISTS', KEYS[1]) == 0 then return -1 end
+if redis.call('HGET', KEYS[1], 'status') == 'done' then return 0 end
+redis.call('HSET', KEYS[1], 'status', ARGV[1], 'error', ARGV[2], 'finished_at', ARGV[3])
+return 1
+"#;
+
+/// Mark a job `failed` or `dead` with `error`. Returns false if it was already done or is missing.
+pub async fn set_terminal<C: ConnectionLike + Send>(
+    con: &mut C,
+    job_id: &str,
+    status: crate::JobStatus,
+    error: &str,
+    finished_at: u64,
+) -> redis::RedisResult<bool> {
+    let code: i64 = redis::Script::new(SET_TERMINAL_LUA)
+        .key(keys::job(job_id))
+        .arg(status.as_str())
+        .arg(error)
+        .arg(finished_at)
+        .invoke_async(con)
+        .await?;
+    Ok(code == 1)
+}
+
 /// Test support: connect to `REDIS_URL` database `db` and flush it. `None` when `REDIS_URL` is unset,
 /// so integration tests skip. Panics if `REDIS_URL` is set but unreachable, so tests never pass vacuously.
 /// Each test uses its own `db` (0..=15) to avoid interference.

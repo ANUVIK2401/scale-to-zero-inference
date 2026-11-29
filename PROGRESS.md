@@ -37,13 +37,13 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | T1.8 | gateway: POST /v1/chat/completions (sync up to SYNC_TIMEOUT, else 202 + Location) | P1.8 | integration test for both branches | [x] | test chat_completions_sync_and_timeout (200 OpenAI body; 202 + Location with no worker); stream=true rejected 400 |
 | T1.9 | gateway: /metrics (section 2.7 names), /healthz, XINFO GROUPS poller every 2 s | P1.9 | test: /metrics contains `gateway_jobs_submitted_total` and `queue_lag` | [x] | test metrics_and_healthz; histogram labels path/method/status |
 | T1.10 | gateway: graceful shutdown on SIGTERM; README dev section with curl examples | P1.10 | `make test` green; README has curl block | [x] | SIGTERM on real binary: "shutdown signal received" then "gateway stopped", exit; README dev section with curl |
-| T1.11 | worker: config (BACKEND_URL, BACKEND_HEALTH_PATH, MODEL, concurrency, prefetch, visibility, attempts, drain, env) | P2.1 | unit tests for config parse | [ ] | |
-| T1.12 | worker: register worker:{id}, wait for backend health, Ollama model-presence check, backend_ready_at | P2.2 | integration test against fake server | [ ] | |
-| T1.13 | worker: consumer loop (XREADGROUP COUNT PREFETCH BLOCK 5000) with semaphore | P2.3 | integration test: N jobs consumed | [ ] | |
-| T1.14 | worker: per-job streaming call, first_token_at, completion Lua, XACK; 4xx failed; 5xx left unacked | P2.4 | fake-server tests: success, 4xx, 5xx | [ ] | |
-| T1.15 | worker: reclaimer XAUTOCLAIM, attempts+1, DLQ after MAX_ATTEMPTS | P2.5 | tests: 5xx job reclaimed; DLQ after max attempts | [ ] | |
-| T1.16 | worker: heartbeat 5 s, SIGTERM and /drain bounded by DRAIN_TIMEOUT | P2.6 | test: drain finishes in-flight then exits | [ ] | |
-| T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [ ] | |
+| T1.11 | worker: config (BACKEND_URL, BACKEND_HEALTH_PATH, MODEL, concurrency, prefetch, visibility, attempts, drain, env) | P2.1 | unit tests for config parse | [x] | unit tests defaults/vllm/validation; added BACKEND_KIND (ollama|vllm|sim), REQUEST_TIMEOUT, RECLAIM_INTERVAL_MS, WORKER_ID, LISTEN_ADDR |
+| T1.12 | worker: register worker:{id}, wait for backend health, Ollama model-presence check, backend_ready_at | P2.2 | integration test against fake server | [x] | health poll 500 ms; Ollama model check via /api/tags (verified locally on Ollama 0.17.7); backend_ready_at asserted in test |
+| T1.13 | worker: consumer loop (XREADGROUP COUNT PREFETCH BLOCK 5000) with semaphore | P2.3 | integration test: N jobs consumed | [x] | dedicated blocking connection (redis crate default response timeout is 500 ms, BLOCK is 5000); permits not held during the read |
+| T1.14 | worker: per-job streaming call, first_token_at, completion Lua, XACK; 4xx failed; 5xx left unacked | P2.4 | fake-server tests: success, 4xx, 5xx | [x] | tests: success (output, usage, first_token_at >= claimed_at), 400 -> failed + acked, 500 -> left pending |
+| T1.15 | worker: reclaimer XAUTOCLAIM, attempts+1, DLQ after MAX_ATTEMPTS | P2.5 | tests: 5xx job reclaimed; DLQ after max attempts | [x] | tests: 500 then ok -> done with attempts 2; always 503 with MAX_ATTEMPTS=2 -> dead, 1 DLQ entry, attempts 2, 0 pending. Bug found+fixed: permits held during XREADGROUP starved the reclaimer |
+| T1.16 | worker: heartbeat 5 s, SIGTERM and /drain bounded by DRAIN_TIMEOUT | P2.6 | test: drain finishes in-flight then exits | [x] | test: cancel while job running, run() returns only after it is done, 0 pending. Drain can wait up to BLOCK (5 s) for the current read |
+| T1.17 | worker: metrics per section 2.7; duplicate completion test | P2.7 | test: duplicate_completions_total increments | [x] | test: slow job reclaimed mid-flight -> done=1, duplicates == reclaimed; counters mirrored in Stats for tests |
 | T1.18 | Dockerfiles + compose: gateway + worker + backend (Ollama on host, sim option) | P2.8 | `make up-compose` brings stack healthy | [ ] | |
 | T1.19 | Minimal submit script; 100 jobs end to end, 0 lost, duplicates reported | P2 accept | `results/local/compose/<run_id>/` shows 100 done, 0 lost | [ ] | |
 
@@ -145,6 +145,8 @@ Exit: all GKE results captured; dashboards recorded.
 | 2026-11-28 | Pin SDKROOT to Xcode MacOSX15.5.sdk in .cargo/config.toml [env] (force=false) | CLT default SDK 27.2 .tbd files break clang 17 ld ("unknown architecture arm64e.x1-macos"); Xcode SDK 15.5 links |
 | 2026-11-28 | T1.4 to T1.9 landed in one commit | handlers share api.rs/store.rs; splitting would create commits that do not build alone |
 | 2026-11-28 | Gateway uses redis ConnectionManager | auto-reconnect needed for the Redis restart chaos scenario (E3c) |
+| 2026-11-28 | attempts = number of starts (HINCRBY at claim); reclaimer dead-letters when attempts >= MAX_ATTEMPTS | gives exactly MAX_ATTEMPTS tries, tested |
+| 2026-11-28 | Worker always sends its configured MODEL; client `model` is ignored | one worker pool serves one model |
 
 ## Open issues
 

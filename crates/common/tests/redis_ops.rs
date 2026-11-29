@@ -2,8 +2,9 @@
 
 use common::keys;
 use common::redis_ops::{
-    complete_job, ensure_group, test_connection, Completion, CompletionOutcome,
+    complete_job, ensure_group, set_terminal, test_connection, Completion, CompletionOutcome,
 };
+use common::JobStatus;
 use redis::AsyncCommands;
 
 fn completion(output: &str) -> Completion {
@@ -66,4 +67,26 @@ async fn completion_of_missing_job_does_not_create_it() {
     );
     let exists: bool = con.exists(keys::job("gone")).await.unwrap();
     assert!(!exists);
+}
+
+#[tokio::test]
+async fn set_terminal_never_overwrites_done() {
+    let Some(mut con) = test_connection(13).await else {
+        return;
+    };
+    let _: () = con.hset(keys::job("a"), "status", "running").await.unwrap();
+    assert!(set_terminal(&mut con, "a", JobStatus::Failed, "bad", 5)
+        .await
+        .unwrap());
+    let st: String = con.hget(keys::job("a"), "status").await.unwrap();
+    assert_eq!(st, "failed");
+    let _: () = con.hset(keys::job("b"), "status", "running").await.unwrap();
+    complete_job(&mut con, "b", &completion("ok"))
+        .await
+        .unwrap();
+    assert!(!set_terminal(&mut con, "b", JobStatus::Dead, "late", 6)
+        .await
+        .unwrap());
+    let st: String = con.hget(keys::job("b"), "status").await.unwrap();
+    assert_eq!(st, "done");
 }
