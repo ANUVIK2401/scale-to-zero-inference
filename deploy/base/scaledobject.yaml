@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 0
+  maxReplicaCount: 3
+  pollingInterval: 5
+  cooldownPeriod: 300
+  triggers:
+    - type: redis-streams
+      metadata:
+        addressFromEnv: REDIS_ADDR
+        stream: jobs
+        consumerGroup: workers
+        lagCount: "8"
+        activationLagCount: "0"
