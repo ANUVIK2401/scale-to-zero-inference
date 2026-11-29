@@ -1,29 +1,31 @@
 # Owner runbook for the CPU-only GKE trial
 
+Today's scope: smoke, E1 (5 cold runs), E2a model baked into the image (5 runs), E3 (pod kills, forced scale-down, one worker node deletion) and E5. E2b (smaller image) and E2c (cron warm window) are optional and sit at the end of section 8.
+
 Run from `~/Documents/Projects/s2z-gke` on `prep/gke`, starting November 29, 2026. These commands are for the owner and include cloud mutations. Recheck the [trial balance and expiry](https://console.cloud.google.com/billing/credits?project=project-906be6f7-8479-464b-a26) first. Stay on the Free Trial, use CPU nodes and port-forward only, and destroy by December 15 or earlier if the trial expires first. Review the plan before apply, review each experiment estimate before starting, and confirm the VM belongs to the worker pool before the E3 node deletion.
 
 ## Credit estimates
 
-USD credit draw, rounded up to the next cent. System node hour ≈ $0.074 and worker node hour ≈ $0.141, including $0.005 for the ephemeral IPv4 address and $0.00165 for the 30 GB boot disk (`30 × $0.04 / 730`). Add about $0.0014 per cluster hour for the 10 GB Redis balanced disk after deployment. The estimate assumes GKE's monthly $74.40 fee credit is available. If it is exhausted, add $0.10 per cluster hour. The rows total 16.25 system and 17 worker node-hours, or $3.68. Allow $5 in trial credit for provisioning delays, storage and egress, or $6 if the GKE fee credit is exhausted. Check actual credit after the session. A running system node with Redis costs about $1.81 per extra day even when worker nodes are at zero.
+These are estimates, not measurements. Rates come from the pricing links below: system node hour about $0.074 and worker node hour about $0.141, including $0.005 for the ephemeral IPv4 address and $0.00165 for the 30 GB boot disk (`30 × $0.04 / 730`). Each row is `system hours × 0.074 + worker hours × 0.141`, rounded up to the next cent. The per-run assumptions are 0.3 system hours of wall clock and 0.25 worker node-hours (provision, pull, one job, the 300 s KEDA cooldown) with the worker pool reset to zero between runs. E3 and E5 keep the earlier assumption of at most two workers. Replace every row with node timestamps from the run evidence afterwards. The GKE fee credit of $74.40 per month is assumed available. If it is exhausted, add $0.10 per cluster hour.
 
 | Step | System node-hours | Worker node-hours | Estimated credit |
 | --- | ---: | ---: | ---: |
 | 1. Check prerequisites and review plan | 0 | 0 | $0.00 |
-| 2. Apply and connect, including bootstrap | 0.50 | 0 | $0.04 |
+| 2. Apply and connect | 0.5 | 0 | $0.04 |
 | 3. Build and push images | 0.75 | 0 | $0.06 |
 | 4. Install KEDA | 0.25 | 0 | $0.02 |
-| 5. Install Prometheus and deploy | 0.50 | 0 | $0.04 |
-| 6. Smoke and worker scale-down | 0.50 | 0.50 | $0.11 |
-| 7. E1, five cold starts | 2.50 | 2.50 | $0.55 |
-| 8. E2a, baked model, five runs | 2.50 | 2.50 | $0.55 |
-| 8. E2b, smaller image, five runs | 2.50 | 2.50 | $0.55 |
-| 8. E2c, cron warm window, five runs | 2.50 | 2.50 | $0.55 |
-| 9. E3, three 200-job runs | 2.25 | 4.50 | $0.81 |
-| 10. E5, warm and cold bursts | 0.75 | 1.50 | $0.27 |
-| 11. Final scale to zero | 0.25 | 0.50 | $0.09 |
-| 12. Teardown and check | 0.50 | 0 | $0.04 |
+| 5. Install Prometheus and deploy | 0.5 | 0 | $0.04 |
+| 6. Smoke, one cold run | 0.5 | 0.25 | $0.08 |
+| 7. E1, five cold runs | 1.5 | 1.25 | $0.29 |
+| 8. E2a baked image, five cold runs | 1.5 | 1.25 | $0.29 |
+| 9. E3, three 200-job runs | 2.25 | 4.5 | $0.81 |
+| 10. E5, warm and cold bursts | 0.75 | 1.5 | $0.27 |
+| 11. Final scale to zero | 0.25 | 0.25 | $0.06 |
+| 12. Teardown and check | 0.5 | 0 | $0.04 |
+| Optional E2b smaller image, five runs | 1.5 | 1.25 | $0.29 |
+| Optional E2c cron warm window, five runs | 2 | 1.5 | $0.36 |
 
-Worker totals assume at most one worker for single-job runs and up to two for bursts. Artifact Registry storage has a billing-account allowance of 0.5 GiB-month, then $0.000136986/GiB-hour. Same-region delivery from the registry is free. The number of worker node-hours is measured from node timestamps in the run evidence. [E2 pricing](https://cloud.google.com/products/compute/pricing/general-purpose) · [Disks](https://cloud.google.com/products/block-storage) · [IPv4](https://cloud.google.com/vpc/network-pricing#ipaddress) · [GKE](https://cloud.google.com/kubernetes-engine/pricing) · [Artifact Registry](https://cloud.google.com/artifact-registry/pricing)
+Required rows (1 to 12): system 9.25 h, worker 9.00 h, sum of rounded rows $2.00, unrounded $1.96. Redis disk over 9.25 cluster hours: $0.02. Optional rows are excluded from the totals. Leave headroom for provisioning delays, storage and egress, and check actual credit in the billing console after the session. A running system node with Redis costs about $1.81 per extra day even when worker nodes are at zero. Artifact Registry storage has a billing-account allowance of 0.5 GiB-month, then $0.000136986/GiB-hour. Same-region delivery from the registry is free. [E2 pricing](https://cloud.google.com/products/compute/pricing/general-purpose) · [Disks](https://cloud.google.com/products/block-storage) · [IPv4](https://cloud.google.com/vpc/network-pricing#ipaddress) · [GKE](https://cloud.google.com/kubernetes-engine/pricing) · [Artifact Registry](https://cloud.google.com/artifact-registry/pricing)
 
 ## 1. Preflight and review the saved plan
 
@@ -172,7 +174,7 @@ The ScaledObject must list two Redis Streams triggers, lag (`lagCount`) and pend
 
 ## 6. Smoke from zero
 
-Load these helpers in the same shell. Each run preserves accepted IDs, timestamped snapshots and metrics, and writes a CSV and summary. The app tools in this worktree are stubs, so the commands below use the job API directly. The `wait_zero` helper checks desired replicas, actual pods and worker nodes for up to 25 minutes.
+Load these helpers in the same shell. `profile` runs main's `tools/measure_cold_start.py` against GKE for smoke, E1 and E2a. It waits for zero replicas and zero worker-pool nodes, submits one job, and writes `phases.csv`, `outcome.json`, `settings.json`, `node.json`, `pod.json`, `events.json` and `timeline.csv` into a new `results/gke/<experiment>/<run_id>/` folder. The other helpers below back E3 and E5. Main's `chaos.py`, `load_test.py --burst-idle-burst` and `smoke.py` are bound to the kind cluster (`tools/kube_local.py` fixes the context to `kind-s2z-local`) and cannot target GKE, so those steps use the job API directly. `wait_zero` checks desired replicas, actual pods and worker nodes for up to 25 minutes.
 
 ```bash
 k() { kubectl --request-timeout=15s -n "$NS" "$@"; }
@@ -368,71 +370,63 @@ PY
 submit() { python3 "$SESSION/jobs.py" submit "$RUN" "$1" "$2" "$3"; }
 watch_jobs() { python3 "$SESSION/jobs.py" watch "$RUN" "${1:-1200}"; }
 
-cold_once() {
-  wait_zero
-  new_run "$1"
-  date -u +%FT%TZ > "$RUN/idle-before.txt"
-  submit cold 1 16
-  watch_jobs
-  local job worker
-  job="$(jq -er '.job_id' "$RUN/accepted.ndjson")"
-  worker="$(k exec redis-0 -- redis-cli --raw HGET "job:$job" worker)"
-  if [ -n "$worker" ]; then
-    k exec redis-0 -- redis-cli --raw HGET "worker:$worker" backend_ready_at \
-      > "$RUN/backend-ready-ms.txt"
-  fi
-  wait_zero > "$RUN/idle-after.txt"
-  close_run
-  jq -e --arg job "$job" '.[$job].status == "done"' "$RUN/terminal.json" >/dev/null
+export CONTEXT="gke_${PROJECT}_${ZONE}_${CLUSTER}"
+
+profile() {
+  uv run --project tools python tools/measure_cold_start.py --environment gke \
+    --kubeconfig "$KUBECONFIG" --context "$CONTEXT" --namespace "$NS" \
+    --gateway "$BASE_URL" --results "results/gke/$1" \
+    --idle-timeout 1500 --timeout 900 --max-tokens 16
 }
 
-cold_once smoke
+wait_pods_zero() {
+  local deadline=$((SECONDS + 900))
+  until (( SECONDS >= deadline )); do
+    if [ "$(k get deployment/worker -o jsonpath='{.spec.replicas}')" = 0 ] &&
+       [ -z "$(k get pods -l app=worker -o name)" ]; then
+      return 0
+    fi
+    sleep 10
+  done
+  return 1
+}
+
+# Delete the idle worker VM now instead of waiting for the autoscaler. GKE may reject a
+# resize on an autoscaled pool. If it does, the next profile run waits for scale-down instead.
+reset_workers() {
+  gcloud container clusters resize "$CLUSTER" --node-pool workers --num-nodes 0 \
+    --zone "$ZONE" --project "$PROJECT" --quiet ||
+    printf '%s\n' 'Resize rejected. Waiting for the autoscaler instead.' >&2
+}
+
+profile smoke
 ```
 
-Confirm the timeline shows a worker node appear, a job finish and the worker node disappear with the system node still Ready. Record from job completion to the first snapshot with the worker node absent. Start E1 only after the smoke passes.
+The run passes when `outcome.json` has `"passed": true`. Confirm in `timeline.csv` that a worker node appeared, the job finished and the node disappeared with the system node still Ready, then run `wait_pods_zero; reset_workers`. If `reset_workers` printed the rejection message, note it and let the autoscaler remove the node. Start E1 only after the smoke passes.
 
 ## 7. E1 baseline, five cold starts
 
-```bash
-for trial in 1 2 3 4 5; do cold_once e1; done
-```
-
-For each cold run, write the phase table in `summary.md` using the collected evidence below. Mark missing timestamps as unavailable. Use milliseconds consistently. Ollama confirms local weights at T7, and first inference can still map those weights into memory before T8. [Architecture timing contract](../docs/ARCHITECTURE.md#28-cold-start-phases-profiler-output-per-run)
-
-| Phase | Recorded evidence |
-| --- | --- |
-| T0, T8, T9 | `jobs.csv` fields `enqueued_at`, `first_token_at`, `finished_at` |
-| T1 | HPA `SuccessfulRescale` event or first observed positive Deployment replicas |
-| T2, T3 | `FailedScheduling` and `TriggeredScaleUp` events scoped to the worker Pod |
-| T4 | The worker Node's Ready condition `lastTransitionTime` |
-| T5 | Worker and Ollama `Pulled` event messages with pull durations |
-| T6 | Earliest startedAt across worker and Ollama init-container statuses |
-| T7 | `backend-ready-ms.txt` |
+Each run starts from zero worker replicas and zero worker nodes. `reset_workers` between runs removes the idle node at once, so a run never starts on a warm node. The profiler records T0 to T9 in `phases.csv` and the derived phase durations in `outcome.json`. Ollama confirms local weights at T7, and first inference can still map those weights into memory before T8. [Architecture timing contract](../docs/ARCHITECTURE.md#28-cold-start-phases-profiler-output-per-run)
 
 ```bash
-jq -s '[.[] | .items[] | select(.kind=="Event") |
-  {object:.involvedObject.name,reason,message,at:(.eventTime // .firstTimestamp //
-  .metadata.creationTimestamp)}] | unique | sort_by(.at)' "$RUN/timeline.ndjson"
-jq -s '[.[] | .items[] | select(.kind=="Node" and .metadata.labels.pool=="workers") |
-  {node:.metadata.name,ready:[.status.conditions[] | select(.type=="Ready" and
-   .status=="True") | .lastTransitionTime]}] | unique' "$RUN/timeline.ndjson"
-jq -s '[.[] | .items[] | select(.kind=="Pod" and .metadata.labels.app=="worker") |
-  (.status.initContainerStatuses // []) + (.status.containerStatuses // []) | .[] |
-  {name,start:.state.running.startedAt}] | unique' "$RUN/timeline.ndjson"
-cat "$RUN/jobs.csv" "$RUN/backend-ready-ms.txt"
+for trial in 1 2 3 4 5; do
+  profile e1
+  wait_pods_zero
+  reset_workers
+done
+jq -c . results/gke/e1/*/outcome.json
 ```
 
-## 8. E2, one change at a time
+A run that prints `"passed": false` keeps its folder as evidence. Do not edit or delete it, and do not count it toward the five. Repeat the trial and note the rejection in `PROGRESS.md`.
 
-Use the E1 phase-table method for the baked and smaller images. Confirm the smaller image has fewer compressed layer bytes before running it. A cron sample starts with zero nodes, records the cron activation and waits for the worker to be Ready before submitting. Its job latency measures the effect of shifting the cold start before user traffic. Include the warm-window node time in the comparison. [KEDA cron trigger](https://keda.sh/docs/2.18/scalers/cron/)
+## 8. E2a, model baked into the image
+
+One change at a time: only the Ollama sidecar image changes, from the stock image (the model is pulled at start) to the image with `qwen2.5:0.5b` baked in. Everything else matches E1. The profiler writes the same phase table, so compare `image_pull_ms` and `model_load_ms` against the E1 outcomes.
 
 ```bash
 ollama_image() {
-  k patch deployment worker --type=strategic -p "$(jq -nc --arg image "$1"     '{spec:{template:{spec:{initContainers:[{name:"ollama",image:$image}]}}}}')"
-}
-
-compressed_bytes() {
-  docker buildx imagetools inspect --raw "$1" | jq -er '[.layers[].size] | add'
+  k patch deployment worker --type=strategic -p "$(jq -nc --arg image "$1" \
+    '{spec:{template:{spec:{initContainers:[{name:"ollama",image:$image}]}}}}')"
 }
 
 worker_ready() {
@@ -445,17 +439,46 @@ worker_ready() {
   return 1
 }
 
-wait_zero
+wait_pods_zero
 ollama_image "$REGISTRY/ollama-baked:$REV"
-for trial in 1 2 3 4 5; do cold_once e2/baked; done
-
-test "$(compressed_bytes "$REGISTRY/ollama-small:$REV")"   -lt "$(compressed_bytes "$REGISTRY/ollama:$REV")"
-ollama_image "$REGISTRY/ollama-small:$REV"
-for trial in 1 2 3 4 5; do cold_once e2/small-image; done
-
+for trial in 1 2 3 4 5; do
+  profile e2/baked
+  wait_pods_zero
+  reset_workers
+done
+jq -c . results/gke/e2/baked/*/outcome.json
 ollama_image "$REGISTRY/ollama:$REV"
+```
+
+The last command restores the stock image for E3 and E5.
+
+### Optional: E2b smaller image and E2c cron warm window
+
+Skip these today unless time and credit are left after E5. Confirm the smaller image has fewer compressed layer bytes before running E2b. An E2c sample starts with zero nodes, records the cron activation and waits for the worker to be Ready before submitting. Its job latency measures the effect of shifting the cold start before user traffic. Include the warm-window node time in the comparison. [KEDA cron trigger](https://keda.sh/docs/2.18/scalers/cron/)
+
+```bash
+compressed_bytes() {
+  docker buildx imagetools inspect --raw "$1" | jq -er '[.layers[].size] | add'
+}
+
+test "$(compressed_bytes "$REGISTRY/ollama-small:$REV")" -lt "$(compressed_bytes "$REGISTRY/ollama:$REV")"
+ollama_image "$REGISTRY/ollama-small:$REV"
+for trial in 1 2 3 4 5; do
+  profile e2/small-image
+  wait_pods_zero
+  reset_workers
+done
+ollama_image "$REGISTRY/ollama:$REV"
+
+# The base has two Redis Streams triggers (lag and pending entries), so the cron trigger is
+# appended after them. Find it by type instead of by position.
 remove_cron() {
-  k patch scaledobject worker --type=json -p='[{"op":"remove","path":"/spec/triggers/1"}]'
+  local index
+  index="$(k get scaledobject worker -o json |
+    jq -er '[.spec.triggers | to_entries[] | select(.value.type=="cron") | .key] | last')" ||
+    return 0
+  k patch scaledobject worker --type=json \
+    -p "[{\"op\":\"remove\",\"path\":\"/spec/triggers/$index\"}]"
 }
 
 cron_once() (
@@ -488,7 +511,7 @@ for trial in 1 2 3 4 5; do cron_once; done
 
 ## 9. E3, pod kill, forced scale-down and worker VM deletion
 
-Use 200 jobs per scenario with the same seed and 32-token cap. Confirm active Redis lag or pending work before a disruption. The pause annotation requests zero replicas while preserving the ScaledObject's normal bounds. Record when the deployment requests zero and when the pods actually terminate. The 360-second grace window can last beyond the 30-second pause. [KEDA pause semantics](https://keda.sh/docs/2.18/concepts/scaling-deployments/#pausing-autoscaling)
+Use 200 jobs per scenario with the same seed and 32-token cap. These steps use the shell helpers from section 6 because main's `chaos.py` covers only the kind cluster and has no worker-node deletion scenario. Confirm active Redis lag or pending work before a disruption. The pause annotation requests zero replicas while preserving the ScaledObject's normal bounds. Record when the deployment requests zero and when the pods actually terminate. The 360-second grace window can last beyond the 30-second pause. [KEDA pause semantics](https://keda.sh/docs/2.18/concepts/scaling-deployments/#pausing-autoscaling)
 
 ```bash
 burst_begin() {
@@ -583,9 +606,33 @@ close_run
 cat "$RUN/summary.md"
 ```
 
+Main's `tools/analyze.py` reads a folder holding `jobs.csv` (phases `warm` and `cold` only) and `metrics.csv` (`observed_at_ms,ready,worker_nodes`) and writes `summary.json` and `summary.md` with p50/p95 and replica-seconds and node-seconds. The helper's `jobs.csv` has the needed columns but includes the primer, and the collector writes `timeline.ndjson`, so build the two inputs first. The snippet was checked only against synthetic rows, never against real data.
+
+```bash
+mkdir "$RUN/analysis"
+python3 -c '
+import csv, sys
+run = sys.argv[1]
+with open(run + "/jobs.csv", newline="") as src, open(run + "/analysis/jobs.csv", "w", newline="") as dst:
+    rows = csv.DictReader(src)
+    out = csv.DictWriter(dst, rows.fieldnames)
+    out.writeheader()
+    out.writerows(r for r in rows if r["phase"] != "primer")
+' "$RUN"
+jq -rs '["observed_at_ms","ready","worker_nodes"],
+  (.[] | [(.at | fromdate * 1000),
+    ([.items[] | select(.kind=="Deployment" and .metadata.name=="worker") | .status.readyReplicas // 0] | add // 0),
+    ([.items[] | select(.kind=="Node" and .metadata.labels.pool=="workers")] | length)]) | @csv' \
+  "$RUN/timeline.ndjson" > "$RUN/analysis/metrics.csv"
+python3 tools/analyze.py "$RUN/analysis"
+cat "$RUN/analysis/summary.md"
+```
+
+If `analyze.py` rejects an input, keep the error text in the run folder, report the capacity numbers as unavailable, and use `summary.md` for latency.
+
 ## 11. Verify workers at zero and record credit
 
-Stop submitting traffic. Restore the stock image and the single Redis Streams trigger if a variant was interrupted. Clear the pause annotation if present. Let the queue drain and verify the worker pool reaches zero through autoscaling.
+Stop submitting traffic. Restore the stock image and the two Redis Streams triggers (lag and pending entries) if a variant was interrupted, and remove any cron trigger. Clear the pause annotation if present. Let the queue drain and verify the worker pool reaches zero through autoscaling.
 
 ```bash
 k get scaledobject worker -o json | jq '{triggers:.spec.triggers, annotations:.metadata.annotations}'
