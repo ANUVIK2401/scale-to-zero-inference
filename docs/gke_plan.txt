@@ -1,0 +1,28 @@
+W2 GKE prep, 2026-11-28 (America/Los_Angeles)
+Project: project-906be6f7-8479-464b-a26
+
+PLAN SKIPPED: container.googleapis.com was absent from the project's enabled
+services. compute.googleapis.com and artifactregistry.googleapis.com were present.
+No saved tfplan was generated. The owner command to enable GKE and generate and
+review the plan is in tools/gke_run.md.
+
+Local checks performed:
+  terraform -chdir=infra/gke fmt -check
+  terraform -chdir=infra/gke init -backend=false -input=false -no-color
+  terraform -chdir=infra/gke validate -no-color
+
+Terraform v1.17.2 (darwin_arm64) initialized hashicorp/google v8.12.0.
+Validation succeeded with one deprecation warning for remove_default_node_pool.
+The temporary one-node bootstrap pool allows creation on GKE releases below
+1.36.4-gke.1469000. Terraform removes it before creating the two managed pools.
+
+Configuration inventory for owner review:
+  google_compute_network.gke
+  google_compute_subnetwork.gke
+  google_service_account.nodes
+  google_project_iam_member.nodes
+  google_artifact_registry_repository.images
+  google_artifact_registry_repository_iam_member.pull
+  google_container_cluster.gke
+  google_container_node_pool.system
+  google_container_node_pool.workers
