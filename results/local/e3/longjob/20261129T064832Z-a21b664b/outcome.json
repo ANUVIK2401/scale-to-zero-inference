@@ -1,0 +1,15 @@
+{
+  "baseline_job_id": "01a22610-027a-7323-b203-494654cc9df3",
+  "baseline_recovery_attempts": 2,
+  "dead": 0,
+  "done": 2,
+  "duplicates": 0,
+  "failed": 0,
+  "jobs": 2,
+  "lost": 0,
+  "mitigation_interrupted": false,
+  "passed": true,
+  "recovery_trigger_restored_at_ms": 1795934923631,
+  "stranded": true,
+  "unresolved": 0
+}
