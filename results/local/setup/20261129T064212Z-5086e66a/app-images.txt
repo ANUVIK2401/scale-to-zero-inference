@@ -1,0 +1,2 @@
+s2z-gateway:kind linux/arm64 sha256:8190c857ebbf8406ff027553bfdb8f41c4f39af2df51bbca7c1274743d5d3971
+s2z-worker:kind linux/arm64 sha256:33cd980a68cc8874c1823f5c97366a1bc82d20afdc9849cbcfac2fc7bbf4c7bf
