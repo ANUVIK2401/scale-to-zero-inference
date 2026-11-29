@@ -1,0 +1,25 @@
+{
+  "cold": {
+    "done": 10,
+    "jobs": 10,
+    "latency_p50_ms": 5747.0,
+    "latency_p95_ms": 6628.349999999999,
+    "latency_samples": 10,
+    "ttft_p50_ms": 5675.0,
+    "ttft_p95_ms": 6600.45,
+    "ttft_samples": 10
+  },
+  "metric_samples": 66,
+  "node_seconds": 0.0,
+  "replica_seconds": 30.115,
+  "warm": {
+    "done": 10,
+    "jobs": 10,
+    "latency_p50_ms": 1348.0,
+    "latency_p95_ms": 2292.0499999999997,
+    "latency_samples": 10,
+    "ttft_p50_ms": 1306.5,
+    "ttft_p95_ms": 2238.4999999999995,
+    "ttft_samples": 10
+  }
+}
