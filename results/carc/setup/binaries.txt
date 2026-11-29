@@ -1,0 +1,6 @@
+bin/gateway: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+bin/worker:  ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+gateway 0.1.0
+worker 0.1.0
+ac7cef2d1ecca05e24596326dd12e5fe544d03cc917e0356afc807cd21dc2db1  bin/gateway
+a6d8859e9b8e3af546834305a73403147e75f0b25146539948776e2d8c9527b7  bin/worker

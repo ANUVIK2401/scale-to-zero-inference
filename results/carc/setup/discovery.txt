@@ -1,0 +1,160 @@
+2026-11-28T22:38:36-08:00
+discovery2.hpc.usc.edu
+discovery|xiangren_1987|athota|
+gpu:a100:2
+gpu:a40:2
+gpu:l40s:3
+gpu:l40s:4
+gpu:p100:2
+gpu:v100:2
+---------------------------------------------------------------------
+Node      Partition       State         CPU      GPU  Cfg    Cfg  Cfg
+                                      Model    Model CPUs Memory GPUs
+------ ------------ ----------- ----------- -------- ---- ------ ----
+a01-01          gpu   allocated   epyc-7513     a100   64   248G    2
+a01-06          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+a01-15          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+a01-20          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+a02-01          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a02-06          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a02-15          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a02-20          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a03-01          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a03-06          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a03-15          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a03-20          gpu       drain   epyc-7282      a40   32   248G    2
+a04-01          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a04-06          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a04-15          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+a04-20          gpu  mixed/plnd   epyc-7282      a40   32   248G    2
+b01-01          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b01-06          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b01-15          gpu        down   epyc-7513     a100   64   248G    2
+b01-20          gpu        down   epyc-7513     a100   64   248G    2
+b02-01          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b02-06          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b02-15          gpu        down   epyc-7513     a100   64   248G    2
+b02-20          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b04-09          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b04-10          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b04-11          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b04-12          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b04-13          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b04-14          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b05-09          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b05-10          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b05-11          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b05-12          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b05-13          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b05-14          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b09-09          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b09-10          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b09-11          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b09-12          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b09-13          gpu  mixed/plnd   epyc-7513     a100   64   248G    2
+b10-09          gpu       drain   epyc-7313      a40   32   248G    2
+b10-10          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b10-11          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b11-09        debug  mixed/plnd   epyc-7313      a40   32   248G    2
+b11-13          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b11-14          gpu  mixed/plnd   epyc-7313      a40   32   248G    2
+b17-14          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+b17-15          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+b17-16          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+b18-16          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+b18-17          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+b18-18          gpu  mixed/plnd   epyc-9534     l40s   64   748G    3
+c04-02          gpu  mixed/plnd   epyc-9354     l40s   64   748G    4
+d11-02          gpu       mixed   xeon-6130     v100   32   184G    2
+d11-03          gpu       mixed   xeon-6130     v100   32   184G    2
+d11-04          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-02          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-03          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-04          gpu   allocated   xeon-6130     v100   32   184G    2
+d13-05          gpu       drain   xeon-6130     v100   32   184G    2
+d13-06          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-07          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-08          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-09          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-10          gpu       mixed   xeon-6130     v100   32   184G    2
+d13-11          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-05          gpu       drain   xeon-6130     v100   32   184G    2
+d14-06          gpu   allocated   xeon-6130     v100   32   184G    2
+d14-07          gpu   allocated   xeon-6130     v100   32   184G    2
+d14-08          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-09          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-10          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-11          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-12          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-13          gpu   allocated   xeon-6130     v100   32   184G    2
+d14-14          gpu       drain   xeon-6130     v100   32   184G    2
+d14-15          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-16          gpu       drain   xeon-6130     v100   32   184G    2
+d14-17          gpu       mixed   xeon-6130     v100   32   184G    2
+d14-18          gpu       mixed   xeon-6130     v100   32   184G    2
+d23-10          gpu       mixed xeon-2640v4     p100   20   123G    2
+d23-13          gpu       mixed xeon-2640v4     p100   20   123G    2
+d23-14          gpu       mixed xeon-2640v4     p100   20   123G    2
+d23-15          gpu       mixed xeon-2640v4     p100   20   123G    2
+d23-16          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-01          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-02          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-03          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-04          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-05          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-06          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-07          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-08          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-09          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-10          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-11          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-12          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-13          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-14          gpu       mixed xeon-2640v4     p100   20   123G    2
+e21-15          gpu   allocated xeon-2640v4     p100   20   123G    2
+e21-16          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-01          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-02          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-03          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-04          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-05          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-06          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-07          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-08          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-09          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-10          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-11          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-12          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-13          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-14          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-15          gpu       mixed xeon-2640v4     p100   20   123G    2
+e22-16          gpu       mixed xeon-2640v4     p100   20   123G    2
+e23-01          gpu       mixed xeon-2640v4     p100   20   123G    2
+e23-02        debug       mixed xeon-2640v4     p100   20   123G    2
+---------------------------------------------------------------------
+Node      Partition       State         CPU      GPU Free   Free Free
+                                      Model    Model CPUs Memory GPUs
+------ ------------ ----------- ----------- -------- ---- ------ ----
+a03-20          gpu       drain   epyc-7282      a40   32   248G    2
+b10-09          gpu       drain   epyc-7313      a40   32   248G    2
+d13-05          gpu       drain   xeon-6130     v100   32   184G    2
+d14-16          gpu       drain   xeon-6130     v100   32   184G    2
+d23-13          gpu       mixed xeon-2640v4     p100   12    26G    1
+e22-01          gpu       mixed xeon-2640v4     p100   19   121G    1
+e22-04          gpu       mixed xeon-2640v4     p100    4    59G    1
+e22-11          gpu       mixed xeon-2640v4     p100   19   121G    1
+e23-01          gpu       mixed xeon-2640v4     p100   19   121G    1
+e23-02        debug       mixed xeon-2640v4     p100   19   121G    1
+/apps/lmod/modules/misc:
+apptainer/1.3.6
+apptainer/1.4.5
+apptainer/1.5.0
+apptainer/1.5.1
+apptainer/1.5.2
+apptainer/1.5.3
+apptainer/1.5.4
+apptainer/1.5.5
+apptainer version 1.5.5-1.el8
+drwxr-sr-x athota xiangren_1987 /project2/xiangren_1987/athota
+drwx------ athota athota /scratch1/athota
+/project absent on login host
