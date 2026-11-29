@@ -1,7 +1,12 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := test
+KIND_CLUSTER := s2z-local
+KIND_KUBECONFIG := $(abspath $(shell git rev-parse --git-dir)/kind-local.kubeconfig)
+LOCAL_KUBECTL := kubectl --kubeconfig "$(KIND_KUBECONFIG)" --context kind-$(KIND_CLUSTER)
+KEDA_VERSION = $(shell cat deploy/keda.version)
 
 .PHONY: build test fmt fmt-check lint cargo-test pytest up-compose down-compose
+.PHONY: kind-cluster keda-install images-kind up down
 
 build:
 	cargo build --workspace
@@ -19,12 +24,46 @@ cargo-test:
 	cargo test --workspace
 
 pytest:
-	cd tools && uv run pytest -q
+	uv run --project tools pytest -q tools/tests
 
 test: fmt-check lint cargo-test pytest
 
 up-compose:
-	docker compose up -d --build
+	COMPOSE_DISABLE_ENV_FILE=1 docker compose up -d --build
 
 down-compose:
-	docker compose down
+	COMPOSE_DISABLE_ENV_FILE=1 docker compose down
+
+kind-cluster:
+	@if kind get clusters | rg -Fxq '$(KIND_CLUSTER)'; then \
+		kind export kubeconfig --name "$(KIND_CLUSTER)" --kubeconfig "$(KIND_KUBECONFIG)"; \
+	else \
+		kind create cluster --config deploy/kind.yaml --kubeconfig "$(KIND_KUBECONFIG)" --wait 120s; \
+	fi
+	$(LOCAL_KUBECTL) wait --for=condition=Ready nodes --all --timeout=120s
+
+keda-install: kind-cluster
+	helm upgrade --install keda keda --repo https://kedacore.github.io/charts \
+		--version "$(KEDA_VERSION)" --namespace keda --create-namespace \
+		--kubeconfig "$(KIND_KUBECONFIG)" --kube-context kind-$(KIND_CLUSTER) --wait --timeout 180s
+	$(LOCAL_KUBECTL) wait --for=condition=Established crd/scaledobjects.keda.sh --timeout=60s
+
+images-kind: kind-cluster
+	docker buildx build --platform linux/arm64 --load --provenance=false --build-arg BIN=gateway -t s2z-gateway:kind .
+	docker buildx build --platform linux/arm64 --load --provenance=false --build-arg BIN=worker -t s2z-worker:kind .
+	kind load docker-image --name "$(KIND_CLUSTER)" s2z-gateway:kind s2z-worker:kind
+	docker exec "$(KIND_CLUSTER)-control-plane" crictl pull docker.io/library/redis:7
+	docker exec "$(KIND_CLUSTER)-control-plane" crictl pull ghcr.io/llm-d/llm-d-inference-sim:v1.2.0
+
+up: keda-install images-kind
+	@restart=false; \
+	if $(LOCAL_KUBECTL) -n s2z get deployment gateway -o name >/dev/null 2>&1; then restart=true; fi; \
+	$(LOCAL_KUBECTL) apply -k deploy/overlays/local && \
+	if $$restart; then $(LOCAL_KUBECTL) -n s2z rollout restart deployment/gateway deployment/worker; fi
+	$(LOCAL_KUBECTL) -n s2z rollout status statefulset/redis --timeout=120s
+	$(LOCAL_KUBECTL) -n s2z rollout status deployment/gateway --timeout=120s
+	$(LOCAL_KUBECTL) -n s2z wait --for=condition=Ready scaledobject/worker --timeout=120s
+	curl -fsS --max-time 3 --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:18080/healthz
+
+down:
+	kind delete cluster --name "$(KIND_CLUSTER)" --kubeconfig "$(KIND_KUBECONFIG)"

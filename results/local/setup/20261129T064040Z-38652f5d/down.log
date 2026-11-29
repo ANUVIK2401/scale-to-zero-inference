@@ -1,0 +1,3 @@
+kind delete cluster --name "s2z-local" --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig"
+Deleting cluster "s2z-local" ...
+Deleted nodes: ["s2z-local-control-plane"]

@@ -1,0 +1,2 @@
+NAME                      STATUS   ROLES           AGE   VERSION
+s2z-local-control-plane   Ready    control-plane   36s   v1.33.12

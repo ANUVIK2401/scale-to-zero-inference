@@ -1,0 +1,194 @@
+Set kubectl context to "kind-s2z-local"
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local wait --for=condition=Ready nodes --all --timeout=120s
+node/s2z-local-control-plane condition met
+helm upgrade --install keda keda --repo https://kedacore.github.io/charts \
+		--version "2.18.3" --namespace keda --create-namespace \
+		--kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --kube-context kind-s2z-local --wait --timeout 180s
+docker image inspect redis:7 --format '{{.Architecture}}' | rg -Fxq arm64 || docker pull --platform linux/arm64 redis:7
+docker image inspect ghcr.io/llm-d/llm-d-inference-sim:v1.2.0 --format '{{.Architecture}}' | rg -Fxq arm64 || docker pull --platform linux/arm64 ghcr.io/llm-d/llm-d-inference-sim:v1.2.0
+docker buildx build --platform linux/arm64 --load --provenance=false --build-arg BIN=gateway -t s2z-gateway:kind .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 554B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:1.87-slim-bookworm
+#2 DONE 0.7s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 119B done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/library/rust:1.87-slim-bookworm@sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb
+#5 resolve docker.io/library/rust:1.87-slim-bookworm@sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#6 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.58kB done
+#7 DONE 0.0s
+
+#8 [stage-1 2/3] RUN useradd --uid 10001 --no-create-home app
+#8 CACHED
+
+#9 [build 2/4] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/4] COPY . .
+#10 CACHED
+
+#11 [build 4/4] RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked     --mount=type=cache,target=/src/target,sharing=locked     cargo build --release --locked -p gateway && cp target/release/gateway /app
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=build /app /usr/local/bin/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:8190c857ebbf8406ff027553bfdb8f41c4f39af2df51bbca7c1274743d5d3971 done
+#13 exporting config sha256:615d4430d27074df450f17aed8e3c35ab3147097550858c3644ffeb7071e93ea done
+#13 naming to docker.io/library/s2z-gateway:kind done
+#13 unpacking to docker.io/library/s2z-gateway:kind done
+#13 DONE 0.0s
+docker buildx build --platform linux/arm64 --load --provenance=false --build-arg BIN=worker -t s2z-worker:kind .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 554B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:1.87-slim-bookworm
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 0.2s
+Release "keda" has been upgraded. Happy Helming!
+NAME: keda
+LAST DEPLOYED: Sat Nov 28 22:42:15 2026
+NAMESPACE: keda
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+:::^.     .::::^:     :::::::::::::::    .:::::::::.                   .^.                  
+7???~   .^7????~.     7??????????????.   :?????????77!^.              .7?7.                 
+7???~  ^7???7~.       ~!!!!!!!!!!!!!!.   :????!!!!7????7~.           .7???7.                
+7???~^7????~.                            :????:    :~7???7.         :7?????7.               
+7???7????!.           ::::::::::::.      :????:      .7???!        :7??77???7.              
+7????????7:           7???????????~      :????:       :????:      :???7?5????7.             
+7????!~????^          !77777777777^      :????:       :????:     ^???7?#P7????7.            
+7???~  ^????~                            :????:      :7???!     ^???7J#@J7?????7.           
+7???~   :7???!.                          :????:   .:~7???!.    ~???7Y&@#7777????7.          
+7???~    .7???7:      !!!!!!!!!!!!!!!    :????7!!77????7^     ~??775@@@GJJYJ?????7.         
+7???~     .!????^     7?????????????7.   :?????????7!~:      !????G@@@@@@@@5??????7:        
+::::.       :::::     :::::::::::::::    .::::::::..        .::::JGGGB@@@&7:::::::::        
+                                                                      ?@@#~                  
+                                                                      P@B^                   
+                                                                    :&G:                    
+                                                                    !5.                     
+                                                                    .Kubernetes Event-driven Autoscaling (KEDA) - Application autoscaling made simple.
+
+Get started by deploying Scaled Objects to your cluster:
+    - Information about Scaled Objects : https://keda.sh/docs/latest/concepts/
+    - Samples: https://github.com/kedacore/samples
+
+Get information about the deployed ScaledObjects:
+  kubectl get scaledobject [--namespace <namespace>]
+
+Get details about a deployed ScaledObject:
+  kubectl describe scaledobject <scaled-object-name> [--namespace <namespace>]
+
+Get information about the deployed TriggerAuthentications:
+  kubectl get triggerauthentication [--namespace <namespace>]
+
+Get details about a deployed TriggerAuthentication:
+  kubectl describe triggerauthentication <trigger-authentication-name> [--namespace <namespace>]
+
+Get an overview of the Horizontal Pod Autoscalers (HPA) that KEDA is using behind the scenes:
+  kubectl get hpa [--all-namespaces] [--namespace <namespace>]
+
+Learn more about KEDA:
+- Documentation: https://keda.sh/
+- Support: https://keda.sh/support/
+- File an issue: https://github.com/kedacore/keda/issues/new/choose
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local wait --for=condition=Established crd/scaledobjects.keda.sh --timeout=60s
+
+#2 [internal] load metadata for docker.io/library/rust:1.87-slim-bookworm
+#2 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 119B done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/library/rust:1.87-slim-bookworm@sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb
+#5 resolve docker.io/library/rust:1.87-slim-bookworm@sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#6 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.58kB done
+#7 DONE 0.0s
+
+#8 [stage-1 2/3] RUN useradd --uid 10001 --no-create-home app
+#8 CACHED
+
+#9 [build 2/4] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/4] COPY . .
+#10 CACHED
+
+#11 [build 4/4] RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked     --mount=type=cache,target=/src/target,sharing=locked     cargo build --release --locked -p worker && cp target/release/worker /app
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=build /app /usr/local/bin/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:33cd980a68cc8874c1823f5c97366a1bc82d20afdc9849cbcfac2fc7bbf4c7bf done
+#13 exporting config sha256:020f9f39917d59111f8df4500284c00f6a1b69647ee869cc7d04dd583bd5dfa6 done
+#13 naming to docker.io/library/s2z-worker:kind done
+#13 unpacking to docker.io/library/s2z-worker:kind done
+#13 DONE 0.0s
+kind load docker-image --name "s2z-local" s2z-gateway:kind s2z-worker:kind
+customresourcedefinition.apiextensions.k8s.io/scaledobjects.keda.sh condition met
+Image: "s2z-gateway:kind" with ID "sha256:8190c857ebbf8406ff027553bfdb8f41c4f39af2df51bbca7c1274743d5d3971" not yet present on node "s2z-local-control-plane", loading...
+Image: "s2z-worker:kind" with ID "sha256:33cd980a68cc8874c1823f5c97366a1bc82d20afdc9849cbcfac2fc7bbf4c7bf" not yet present on node "s2z-local-control-plane", loading...
+docker exec "s2z-local-control-plane" crictl pull docker.io/library/redis:7
+Image is up to date for sha256:e491b47a0827b3cdf2bd57f86cc2be2c345e0b8dc4386d3b2c39b19c4d791c66
+docker exec "s2z-local-control-plane" crictl pull ghcr.io/llm-d/llm-d-inference-sim:v1.2.0
+Image is up to date for sha256:9b669cd7d66a860172395b05de843bacb91043b1ee38c9ea6099a948b8611bd7
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local apply -k deploy/overlays/local
+namespace/s2z created
+service/gateway created
+service/redis created
+service/worker created
+deployment.apps/gateway created
+deployment.apps/worker created
+statefulset.apps/redis created
+scaledobject.keda.sh/worker created
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local -n s2z rollout restart deployment/gateway deployment/worker
+deployment.apps/gateway restarted
+deployment.apps/worker restarted
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local -n s2z rollout status statefulset/redis --timeout=120s
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local -n s2z rollout status deployment/gateway --timeout=120s
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+deployment "gateway" successfully rolled out
+kubectl --kubeconfig "/Users/AnuvikThota/Documents/Projects/scale-to-zero-inference/.git/kind-local.kubeconfig" --context kind-s2z-local -n s2z wait --for=condition=Ready scaledobject/worker --timeout=120s
+scaledobject.keda.sh/worker condition met
