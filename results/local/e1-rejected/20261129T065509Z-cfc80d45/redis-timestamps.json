@@ -1,0 +1,12 @@
+{
+  "job": {
+    "enqueued_at": 1795935325355,
+    "finished_at": 1795935328288,
+    "first_token_at": 1795935328146
+  },
+  "job_id": "01a22616-4caa-759c-b49f-15f8294789a4",
+  "output_bytes": 32,
+  "worker": "worker-7fb6b8d8b9-gqh74",
+  "worker_backend_ready_at": 1795935327739,
+  "worker_started_at": 1795935327737
+}

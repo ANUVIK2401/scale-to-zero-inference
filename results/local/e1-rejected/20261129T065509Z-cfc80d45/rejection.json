@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "reason": "An idle-wait sample from the prior run was reported as this job's activation",
+  "source": "phases.csv"
+}

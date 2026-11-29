@@ -228,8 +228,11 @@ def wait_idle(
 def activation_evidence(
     timeline: Sequence[dict[str, int]], events: Sequence[JSON], enqueued_at: int | None,
 ) -> tuple[int | None, str]:
-    observed = next((sample["observed_at_ms"] for sample in timeline if sample["desired"] > 0), None)
-    if enqueued_at is None or observed is None:
+    if enqueued_at is None:
+        return None, ""
+    observed = next((sample["observed_at_ms"] for sample in timeline
+                     if sample["desired"] > 0 and sample["observed_at_ms"] >= enqueued_at), None)
+    if observed is None:
         return None, ""
     for event in events:
         reference = event.get("involvedObject", event.get("regarding", {}))
@@ -300,6 +303,8 @@ def capture_profile(
 ) -> tuple[list[Row], list[Row], dict[str, str]]:
     selector = args.worker_node_selector if args.environment == "gke" else None
     wait_idle(observer, selector, args.idle_timeout)
+    observer.timeline = observer.timeline[-1:]
+    observer.pods = {}
     cluster = observer.cluster
     initial_events = cluster.events()["items"]
     existing = {item["metadata"]["uid"]: item["metadata"].get("resourceVersion")
@@ -337,7 +342,9 @@ def complete_profile(phases: Sequence[Row], measured: dict[str, int | None], gke
     if gke:
         required.add("node_provisioning_ms")
     pending = {"T3", "T4"} if not gke else set()
-    return (len(phases) == 10 and all(measured.get(key) is not None for key in required)
+    timestamps = {row["phase"]: millis(row["timestamp_ms"]) for row in phases}
+    return (len(phases) == 10 and elapsed_ms(timestamps.get("T0"), timestamps.get("T1")) is not None
+            and all(measured.get(key) is not None for key in required)
             and all(row["timestamp_ms"] is not None for row in phases if row["phase"] not in pending))
 
 

@@ -30,6 +30,16 @@ def test_event_timestamp_uses_most_recent_repetition() -> None:
     }) == 4123
 
 
+def test_activation_ignores_previous_worker_samples() -> None:
+    timeline = [
+        {"observed_at_ms": 1000, "desired": 1},
+        {"observed_at_ms": 2000, "desired": 0},
+        {"observed_at_ms": 3000, "desired": 1},
+    ]
+    activation, _ = activation_evidence(timeline, [], 2100)
+    assert activation == 3000
+
+
 def test_redis_evidence_does_not_infer_a_token_from_empty_output() -> None:
     class RedisStub:
         def redis(self, operation: str, key: str, field: str) -> str:
