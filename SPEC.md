@@ -19,3 +19,12 @@ Work from the repository root and keep each run in a new directory.
 | `load_test.py --environment gke --burst-idle-burst --burst 2 --idle-seconds 600 --seed 42 --out /tmp/gke-load-example` | Use `http://127.0.0.1:28080`. Collect the first two jobs, wait 600 seconds, and submit the same two seeded prompts with distinct idempotency keys. The new directory contains a phase-tagged `jobs.csv` and `settings.json`. The timer does not measure worker capacity. The gateway does not report image digests or KEDA settings, so those run fields are null. |
 | `--idle-seconds 0` or an existing `--out` | Zero idle is allowed. An existing directory is rejected before sending jobs. Negative or nonfinite idle is invalid. |
 | A submission fails halfway through a burst | Retain the accepted IDs and their outcomes, record the submission error, and return a failure exit code. |
+
+## GKE chaos
+
+| Example | Expected result |
+|---|---|
+| `chaos.py kill --environment gke --kubeconfig PATH --context CONTEXT` | Delete one seeded, ready worker pod at the first eligible poll, then at least 20 seconds apart while accepted jobs are active. |
+| `chaos.py scaledown --environment gke --kubeconfig PATH --context CONTEXT` | Set `autoscaling.keda.sh/paused-replicas` to `0` for 30 seconds and remove it in cleanup. Reject an existing pause. The pod grace period can extend beyond the annotation window. |
+| `chaos.py node-delete --environment gke --kubeconfig PATH --context CONTEXT` | Submit the burst and print the exact deletion command for a ready worker's node with both worker-pool labels and an identity matching the selected GKE context. With `--confirm-node-delete`, invoke that same command. A missing or mismatched identity prevents deletion. |
+| Redis job hashes show `done`, `failed`, `dead`, a missing hash, and a job still running at the deadline | Report one of each terminal outcome including `lost`, plus one `unresolved`. Sum per-job duplicate completions through the loopback Redis forward on port 26379 after the worker drain. A failed fault, failed drain, missing status, or timeout yields a failure exit code. |

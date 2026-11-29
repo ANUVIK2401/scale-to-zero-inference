@@ -151,6 +151,7 @@ def run_burst(
     session: requests.Session, gateway: str, run: Path, count: int, seed: int,
     max_tokens: int, timeout: float, observe: Callable[[list[Row]], None] = lambda rows: None,
     *, run_id: str | None = None,
+    collect: Callable[[Sequence[str], float, Callable[[list[Row]], None]], list[Row]] | None = None,
 ) -> list[Row]:
     ids: list[str] = []
     with (run / "accepted.csv").open("w", newline="") as output:
@@ -166,7 +167,8 @@ def run_burst(
             submit_jobs(session, gateway, count, seed, run_id or run.name, max_tokens, record)
         except (requests.RequestException, ValueError, KeyError) as error:
             write_json(run / "submission_error.json", {"accepted": len(ids), "error": str(error)})
-    rows = collect_jobs(session, gateway, ids, timeout, observe=observe)
+    rows = (collect(ids, timeout, observe) if collect is not None else
+            collect_jobs(session, gateway, ids, timeout, observe=observe))
     write_rows(run / "jobs.csv", rows)
     return rows
 

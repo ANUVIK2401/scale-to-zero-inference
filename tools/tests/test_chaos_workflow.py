@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
+import redis
 import requests
 
 import chaos
@@ -266,3 +267,280 @@ def test_scaledown_holds_zero_and_restores_with_injected_time(
         "zero_requested", "zero_reached", "scaling_restored",
     ]
     assert [call[2] for call in cluster.calls] == [f"{chaos.PAUSE}=0", f"{chaos.PAUSE}-"]
+
+
+GKE_CONTEXT = "gke_trial-project_us-central1-a_s2z-gke"
+WORKER_VM = "gke-s2z-gke-workers-abcd-1234"
+
+
+class GkeStub(ClusterStub):
+    context = GKE_CONTEXT
+
+    def run(self, *args: str, timeout: float = 15) -> str:
+        if args[-1] == f"{chaos.PAUSE}=0":
+            self.annotations = {chaos.PAUSE: "0"}
+        if args[-1] == f"{chaos.PAUSE}-":
+            self.annotations = {}
+        return super().run(*args)
+
+    def workers(self) -> list[dict[str, Any]]:
+        worker = pod("worker", "worker-uid")
+        return [{**worker, "spec": {"nodeName": WORKER_VM}}]
+
+    def data(self, *args: str) -> dict[str, Any]:
+        if args == ("get", "node", WORKER_VM):
+            return {"metadata": {"name": WORKER_VM, "labels": {
+                "pool": "workers", "cloud.google.com/gke-nodepool": "workers",
+            }}, "spec": {"providerID": f"gce://trial-project/us-central1-a/{WORKER_VM}"}}
+        return super().data(*args)
+
+
+@pytest.mark.parametrize("confirm", [False, True])
+def test_gke_node_delete_prints_exact_confirmed_command(
+    capsys: pytest.CaptureFixture[str], confirm: bool,
+) -> None:
+    cluster = GkeStub()
+    ran: list[list[str]] = []
+    experiment = chaos.GkeExperiment(cluster, "node-delete", 42, confirm=confirm,
+                                     execute=lambda command: ran.append(list(command)))
+    experiment.observe([{"job_id": "one", "status": "running"}])
+    experiment.observe([{"job_id": "one", "status": "running"}])
+
+    argv = ["gcloud", "compute", "instances", "delete", WORKER_VM,
+            "--project=trial-project", "--zone=us-central1-a", "--quiet"]
+    assert capsys.readouterr().out.strip() == " ".join(argv)
+    assert ran == ([argv] if confirm else [])
+    assert [action["action"] for action in experiment.actions] == [
+        "node_deleted" if confirm else "node_delete_preview",
+    ]
+
+
+@pytest.mark.parametrize("invalid", ["pool", "cloud.google.com/gke-nodepool", "providerID"])
+def test_gke_node_delete_rejects_foreign_worker_node(invalid: str) -> None:
+    class WrongNode(GkeStub):
+        def data(self, *args: str) -> dict[str, Any]:
+            node = super().data(*args)
+            if invalid == "providerID":
+                return {**node, "spec": {"providerID": f"gce://foreign/us-central1-a/{WORKER_VM}"}}
+            return {**node, "metadata": {**node["metadata"], "labels": {
+                **node["metadata"]["labels"], invalid: "system",
+            }}}
+
+    experiment = chaos.GkeExperiment(WrongNode(), "node-delete", 42, confirm=True,
+                                     execute=lambda command: pytest.fail("unsafe deletion"))
+    with pytest.raises(RuntimeError, match="worker node"):
+        experiment.observe([{"job_id": "one", "status": "running"}])
+
+
+def test_gke_kill_cadence_and_terminal_stop() -> None:
+    clock = Clock()
+    cluster = GkeStub()
+    experiment = chaos.GkeExperiment(cluster, "kill", 42, clock=clock.now, sleep=clock.advance)
+    steps = [(0, "running", 1), (19.5, "running", 1), (20, "running", 2), (40, "done", 2)]
+    for seconds, status, kills in steps:
+        clock.seconds = seconds
+        experiment.observe([{"job_id": "one", "status": status}])
+        assert len(cluster.calls) == kills
+    assert cluster.calls == [
+        ("delete", "pod", "worker", "--grace-period=0", "--force", "--wait=false"),
+    ] * 2
+
+
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_gke_pause_is_removed_after_30_seconds_or_failure(interrupt: bool) -> None:
+    clock = Clock()
+    cluster = GkeStub()
+
+    def sleep(seconds: float) -> None:
+        clock.advance(seconds)
+        if interrupt:
+            raise RuntimeError("hold interrupted")
+
+    experiment = chaos.GkeExperiment(cluster, "scaledown", 42, clock=clock.now, sleep=sleep)
+    if interrupt:
+        with pytest.raises(RuntimeError, match="interrupted"):
+            experiment.scale_down(3)
+    else:
+        experiment.scale_down(3)
+    assert clock.now() == 30
+    assert cluster.calls == [
+        ("annotate", "scaledobject/worker", f"{chaos.PAUSE}=0"),
+        ("wait", "deployment/worker", "--for=jsonpath={.spec.replicas}=0", "--timeout=30s"),
+        ("annotate", "scaledobject/worker", f"{chaos.PAUSE}-"),
+    ]
+
+
+def test_gke_pause_reconciles_an_uncertain_write_and_retries_cleanup() -> None:
+    class TimedOutCluster(GkeStub):
+        def run(self, *args: str, timeout: float = 15) -> str:
+            if args[-1] == f"{chaos.PAUSE}=0":
+                super().run(*args)
+                raise TimeoutError("annotate response timed out")
+            if len(self.calls) == 1:
+                self.calls.append(args)
+                raise TimeoutError("cleanup response timed out")
+            return super().run(*args)
+
+    cluster = TimedOutCluster()
+    clock = Clock()
+    experiment = chaos.GkeExperiment(cluster, "scaledown", 42, clock=clock.now, sleep=clock.advance)
+    with pytest.raises(TimeoutError, match="annotate response timed out"):
+        experiment.scale_down(1)
+    assert not cluster.annotations
+    assert [call[-1] for call in cluster.calls] == [f"{chaos.PAUSE}=0", f"{chaos.PAUSE}-", f"{chaos.PAUSE}-"]
+
+
+def test_gke_pause_times_out_when_keda_does_not_request_zero() -> None:
+    clock = Clock()
+
+    class NonzeroCluster(GkeStub):
+        def run(self, *args: str, timeout: float = 15) -> str:
+            if args[0] == "wait":
+                clock.advance(timeout)
+                raise subprocess.TimeoutExpired(list(args), timeout)
+            return super().run(*args)
+
+    cluster = NonzeroCluster()
+    experiment = chaos.GkeExperiment(cluster, "scaledown", 42, clock=clock.now, sleep=clock.advance)
+    with pytest.raises(TimeoutError, match="KEDA did not request zero"):
+        experiment.scale_down(1)
+    assert clock.now() == 30
+    assert cluster.calls[-1][-1] == f"{chaos.PAUSE}-"
+
+
+def test_gke_scale_down_leaves_an_existing_pause_alone() -> None:
+    cluster = GkeStub()
+    cluster.annotations = {chaos.PAUSE: "2"}
+    experiment = chaos.GkeExperiment(cluster, "scaledown", 42)
+    with pytest.raises(RuntimeError, match="Clear the ScaledObject pause"):
+        experiment.scale_down(1)
+    assert not cluster.calls
+
+
+class RedisStub:
+    def __init__(self) -> None:
+        self.reads = 0
+        self.keys: list[str] = []
+        self.completed = False
+
+    def pipeline(self, *, transaction: bool) -> Any:
+        assert not transaction
+        self.keys = []
+        return self
+
+    def __enter__(self) -> Any:
+        return self
+
+    def __exit__(self, *args: Any) -> None:
+        return None
+
+    def hmget(self, key: str, fields: tuple[str, ...]) -> None:
+        assert fields == ("status", "attempts", "created_at", "enqueued_at", "claimed_at",
+                          "first_token_at", "finished_at", "duplicate_completions")
+        self.keys.append(key)
+
+    def execute(self) -> list[list[str | None]]:
+        self.reads += 1
+        if self.reads == 1:
+            raise redis.ConnectionError("temporary outage")
+        data = {
+            "job:one": ["done", "2", "100", "101", "110", "113", "116", "2"],
+            "job:two": ["failed", "1", "100", "101", "111", None, "117", None],
+            "job:three": ["dead", "3", "100", "101", "110", None, "120", None],
+            "job:lost": [None] * 8,
+            "job:busy": ["done" if self.completed else "running", "1", "100", "101", "110",
+                         None, None, "3"],
+        }
+        return [data[key] for key in self.keys]
+
+
+def test_gke_redis_distinguishes_loss_from_timeout_and_outage() -> None:
+    client = RedisStub()
+    clock = Clock()
+    ids = ["one", "two", "three", "lost", "busy"]
+    assert chaos.redis_snapshot(client, []) == ([], 0)
+    rows = chaos.collect_redis_jobs(client, ids, 2, lambda rows: None, clock.now, clock.advance)
+
+    assert client.reads == 2
+    assert [row["status"] for row in rows] == ["done", "failed", "dead", "lost", "running"]
+    assert rows[0]["attempts"] == 2 and rows[0]["first_token_at"] == 113
+    assert chaos.summarize(rows) == {"jobs": 5, "done": 1, "failed": 1, "dead": 1,
+                                     "lost": 1, "unresolved": 1}
+    assert chaos.redis_snapshot(client, ids)[1] == 5
+
+
+@pytest.mark.parametrize("redis_error", [False, True])
+def test_gke_cli_drains_before_final_redis_count_or_keeps_uncertain_jobs(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str],
+    redis_error: bool,
+) -> None:
+    clock = Clock()
+
+    class RunRedis(RedisStub):
+        def execute(self) -> list[list[str | None]]:
+            self.reads += 1
+            assert self.keys == ["job:one"]
+            if redis_error:
+                raise redis.ResponseError("malformed job hash")
+            status = "running" if self.reads == 1 else "done"
+            duplicates = "2" if self.completed else None
+            return [[status, "1", "100", "101", "110", "113", "116", duplicates]]
+
+    client = RunRedis()
+    cluster = GkeStub()
+    session = requests.Session()
+
+    def post(url: str, **kwargs: Any) -> requests.Response:
+        assert url == "http://127.0.0.1:28080/v1/jobs"
+        return response(202, {"job_id": "one"})
+
+    def open_redis(**kwargs: Any) -> RunRedis:
+        assert (kwargs["host"], kwargs["port"], kwargs["db"], kwargs["decode_responses"]) == (
+            "127.0.0.1", 26379, 0, True,
+        )
+        return client
+
+    def drain(condition: Any, description: str, timeout: float, *, interval: int) -> None:
+        assert client.reads == 2
+        assert timeout == 900 and interval == 5
+        client.completed = True
+
+    monkeypatch.setattr(chaos, "GkeCluster", lambda *args: cluster)
+    monkeypatch.setattr(chaos.subprocess, "run", lambda *args, **kwargs: pytest.fail("real subprocess"))
+    monkeypatch.setattr(chaos.redis, "Redis", open_redis)
+    monkeypatch.setattr(chaos, "wait_for", drain)
+    monkeypatch.setattr(chaos, "collect_redis_jobs",
+                        partial(chaos.collect_redis_jobs, clock=clock.now, sleep=clock.advance))
+    monkeypatch.setattr(session, "post", post)
+    monkeypatch.setattr(session, "get", lambda *args, **kwargs: pytest.fail("used gateway for polling"))
+    monkeypatch.setattr(chaos, "local_session", lambda: nullcontext(session))
+    monkeypatch.setattr(chaos, "new_run", lambda root: tmp_path)
+    monkeypatch.setattr(sys, "argv", ["chaos.py", "node-delete", "--environment", "gke", "--burst", "1",
+                                     "--context", GKE_CONTEXT, "--kubeconfig", "fixture-kubeconfig"])
+
+    assert chaos.main() == int(redis_error)
+    if redis_error:
+        outcome = json.loads((tmp_path / "outcome.json").read_text())
+        assert outcome["unresolved"] == 1 and outcome["duplicates"] is None and not outcome["passed"]
+        assert "malformed job hash" in outcome["errors"][0]
+        assert [row["status"] for row in read_rows(tmp_path / "jobs.csv")] == ["unresolved"]
+        return
+    assert client.reads == 3 and not cluster.calls
+    assert "gcloud compute instances delete" in capsys.readouterr().out
+    assert json.loads((tmp_path / "outcome.json").read_text()) == {
+        "jobs": 1, "done": 1, "failed": 0, "dead": 0, "lost": 0, "unresolved": 0,
+        "duplicates": 2, "errors": [], "dry_run": True, "passed": True,
+    }
+    assert [(row["job_id"], row["status"]) for row in read_rows(tmp_path / "jobs.csv")] == [("one", "done")]
+
+
+@pytest.mark.parametrize("scenario,environment", [("kill", "gke"), ("node-delete", "kind")])
+def test_gke_confirm_flag_is_rejected_outside_node_delete(
+    monkeypatch: pytest.MonkeyPatch, scenario: str, environment: str,
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["chaos.py", scenario, "--environment", environment,
+                                     "--confirm-node-delete"])
+    monkeypatch.setattr(chaos, "new_run", lambda root: pytest.fail("invalid flags created a run"))
+    with pytest.raises(SystemExit) as error:
+        chaos.main()
+    assert error.value.code == 2
