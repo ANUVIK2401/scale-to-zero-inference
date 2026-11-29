@@ -19,6 +19,30 @@ pub async fn ensure_group<C: ConnectionLike + Send>(con: &mut C) -> redis::Redis
     }
 }
 
+const START_ATTEMPT_LUA: &str = r#"
+local status = redis.call('HGET', KEYS[1], 'status')
+if status ~= 'queued' and status ~= 'running' then return 0 end
+redis.call('HINCRBY', KEYS[1], 'attempts', 1)
+redis.call('HSET', KEYS[1], 'status', 'running', 'worker', ARGV[1], 'claimed_at', ARGV[2])
+return 1
+"#;
+
+/// Begin an attempt only while the job is nonterminal.
+pub async fn start_attempt<C: ConnectionLike + Send>(
+    con: &mut C,
+    job_id: &str,
+    worker: &str,
+    claimed_at: u64,
+) -> redis::RedisResult<bool> {
+    let started: i64 = redis::Script::new(START_ATTEMPT_LUA)
+        .key(keys::job(job_id))
+        .arg(worker)
+        .arg(claimed_at)
+        .invoke_async(con)
+        .await?;
+    Ok(started == 1)
+}
+
 /// Sets `done` only if the job is not already `done`. Never recreates an expired hash.
 /// Returns 1 = won, 0 = lost (already done), -1 = job hash missing.
 const COMPLETE_LUA: &str = r#"

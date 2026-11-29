@@ -2,7 +2,7 @@
 
 use crate::backend::{stream_chat, BackendError};
 use crate::Ctx;
-use common::redis_ops::{complete_job, set_terminal, Completion, CompletionOutcome};
+use common::redis_ops::{complete_job, set_terminal, start_attempt, Completion, CompletionOutcome};
 use common::{keys, now_ms, JobPayload, JobStatus};
 use redis::AsyncCommands;
 use std::collections::HashMap;
@@ -61,18 +61,9 @@ async fn process(ctx: &Ctx, job_id: &str) -> redis::RedisResult<Disposition> {
             return Ok(Disposition::Ack);
         }
     };
-    redis::pipe()
-        .hset_multiple(
-            &key,
-            &[
-                ("status", "running"),
-                ("worker", ctx.cfg.worker_id.as_str()),
-            ],
-        )
-        .hset(&key, "claimed_at", now_ms())
-        .hincr(&key, "attempts", 1)
-        .exec_async(&mut con)
-        .await?;
+    if !start_attempt(&mut con, job_id, &ctx.cfg.worker_id, now_ms()).await? {
+        return Ok(Disposition::Ack);
+    }
     run_backend(ctx, &mut con, job_id, &payload).await
 }
 

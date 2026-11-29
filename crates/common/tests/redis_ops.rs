@@ -89,3 +89,40 @@ async fn set_terminal_never_overwrites_done() {
     let st: String = con.hget(keys::job("b"), "status").await.unwrap();
     assert_eq!(st, "done");
 }
+
+#[tokio::test]
+async fn start_attempt_cannot_reopen_or_recreate_job() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let key = keys::job("raced");
+    let _: () = con.hset(&key, "status", "queued").await.unwrap();
+    assert!(common::redis_ops::start_attempt(&mut con, "raced", "w1", 8)
+        .await
+        .unwrap());
+    assert_eq!(
+        complete_job(&mut con, "raced", &completion("winner"))
+            .await
+            .unwrap(),
+        CompletionOutcome::Won
+    );
+    assert!(
+        !common::redis_ops::start_attempt(&mut con, "raced", "w2", 21)
+            .await
+            .unwrap()
+    );
+    assert!(
+        !common::redis_ops::start_attempt(&mut con, "gone", "w2", 21)
+            .await
+            .unwrap()
+    );
+    let actual: (String, u32, String) = redis::cmd("HMGET")
+        .arg(&key)
+        .arg(&["status", "attempts", "output"])
+        .query_async(&mut con)
+        .await
+        .unwrap();
+    assert_eq!(actual, ("done".into(), 1, "winner".into()));
+    let exists: bool = con.exists(keys::job("gone")).await.unwrap();
+    assert!(!exists);
+}
