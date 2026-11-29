@@ -86,7 +86,7 @@ Confirm the one system node is Ready, worker nodes are absent and the selected s
 
 ## 3. Build and push linux/amd64 images
 
-The Rust builds use the committed tree as context so local Terraform files and other untracked files stay outside it. The baseline and both Ollama image variants use the same release and registry. E2b copies the CPU libraries from the upstream image and retains the same runtime dependencies. [Docker push authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication) · [Upstream Ollama image](https://github.com/ollama/ollama/blob/v0.17.7/Dockerfile)
+The Rust builds use the committed tree as context so local Terraform files and other untracked files stay outside it. The baseline and both Ollama image variants use the same release and registry. E2b copies the CPU libraries from the upstream image and retains the same runtime dependencies. [Docker push authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication) · [Upstream Ollama image](https://github.com/ollama/ollama/blob/v0.30.10/Dockerfile)
 
 ```bash
 gcloud auth configure-docker "$REGION-docker.pkg.dev"
@@ -96,7 +96,7 @@ for bin in gateway worker; do
 done
 
 mkdir -p "$SESSION/baseline" "$SESSION/baked" "$SESSION/small"
-printf '%s\n' 'FROM ollama/ollama:0.17.7' > "$SESSION/baseline/Dockerfile"
+printf '%s\n' 'FROM ollama/ollama:0.30.10' > "$SESSION/baseline/Dockerfile"
 docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
   --push -t "$REGISTRY/ollama:$REV" "$SESSION/baseline"
 cat > "$SESSION/baked/Dockerfile" <<'DOCKER'
@@ -149,7 +149,7 @@ helm upgrade --install s2z-monitoring prometheus-community/kube-prometheus-stack
 kubectl kustomize deploy/overlays/gke | sed \
   -e "s|s2z-gateway:kind|$REGISTRY/gateway:$REV|g" \
   -e "s|s2z-worker:kind|$REGISTRY/worker:$REV|g" \
-  -e "s|ollama/ollama:0.17.7|$REGISTRY/ollama:$REV|g" > "$SESSION/apps.yaml"
+  -e "s|ollama/ollama:0.30.10|$REGISTRY/ollama:$REV|g" > "$SESSION/apps.yaml"
 kubectl apply --server-side -f "$SESSION/apps.yaml"
 kubectl -n "$NS" rollout status statefulset/redis --timeout=8m
 kubectl -n "$NS" rollout status deployment/gateway --timeout=8m
