@@ -8,7 +8,7 @@ USD credit draw, rounded up to the next cent. System node hour ≈ $0.074 and wo
 
 | Step | System node-hours | Worker node-hours | Estimated credit |
 | --- | ---: | ---: | ---: |
-| 1. Enable API, validate and plan | 0 | 0 | $0.00 |
+| 1. Check prerequisites and review plan | 0 | 0 | $0.00 |
 | 2. Apply and connect, including bootstrap | 0.50 | 0 | $0.04 |
 | 3. Build and push images | 0.75 | 0 | $0.06 |
 | 4. Install KEDA | 0.25 | 0 | $0.02 |
@@ -25,14 +25,18 @@ USD credit draw, rounded up to the next cent. System node hour ≈ $0.074 and wo
 
 Worker totals assume at most one worker for single-job runs and up to two for bursts. Artifact Registry storage has a billing-account allowance of 0.5 GiB-month, then $0.000136986/GiB-hour. Same-region delivery from the registry is free. The number of worker node-hours is measured from node timestamps in the run evidence. [E2 pricing](https://cloud.google.com/products/compute/pricing/general-purpose) · [Disks](https://cloud.google.com/products/block-storage) · [IPv4](https://cloud.google.com/vpc/network-pricing#ipaddress) · [GKE](https://cloud.google.com/kubernetes-engine/pricing) · [Artifact Registry](https://cloud.google.com/artifact-registry/pricing)
 
-## 1. Preflight, enable GKE, and save the plan
+## 1. Preflight and review the saved plan
 
-Open a Bash shell and use it for the sections below. Check the missing local prerequisites before enabling or applying. Helm and the GKE auth plugin were absent from the prep shell's PATH. [Helm installation](https://helm.sh/docs/intro/install/) · [GKE authentication plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl)
+The GKE, Compute Engine, and Artifact Registry APIs are enabled. Helm and the GKE auth plugin are installed. Open a Bash shell and use it for the sections below. The preflight adds the Cloud SDK bin directory when the installed plugin is missing from PATH. [Helm](https://helm.sh/docs/helm/helm_version/) · [GKE authentication plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl)
 
 ```bash
 cd ~/Documents/Projects/s2z-gke
 set -eo pipefail
 test "$(git branch --show-current)" = prep/gke
+if ! command -v gke-gcloud-auth-plugin >/dev/null &&
+   [ -x /opt/homebrew/share/google-cloud-sdk/bin/gke-gcloud-auth-plugin ]; then
+  export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
+fi
 for executable in gcloud terraform docker kubectl helm gke-gcloud-auth-plugin jq curl python3; do
   command -v "$executable" >/dev/null || { printf 'Missing %s\n' "$executable"; exit 1; }
 done
@@ -50,18 +54,20 @@ test "$(gcloud billing projects describe "$PROJECT" --format='value(billingEnabl
 gcloud compute regions describe "$REGION" --project="$PROJECT" \
   --flatten=quotas --filter='quotas.metric=CPUS OR quotas.metric=E2_CPUS' \
   --format='table(quotas.metric,quotas.usage,quotas.limit)'
-gcloud services enable container.googleapis.com --project="$PROJECT"
-gcloud services enable cloudresourcemanager.googleapis.com --project="$PROJECT"
-gcloud services list --enabled --project="$PROJECT" \
-  --filter='config.name:container.googleapis.com OR config.name:compute.googleapis.com OR config.name:artifactregistry.googleapis.com OR config.name:cloudresourcemanager.googleapis.com' \
-  --format='value(config.name)'
+enabled_services="$(gcloud services list --enabled --project="$PROJECT" --format='value(config.name)')"
+for api in container.googleapis.com compute.googleapis.com artifactregistry.googleapis.com; do
+  printf '%s\n' "$enabled_services" | grep -Fx "$api"
+done
+if ! printf '%s\n' "$enabled_services" | grep -Fx cloudresourcemanager.googleapis.com; then
+  printf '%s\n' 'Resource Manager API is absent from the list. Verify access for project IAM before provisioning.'
+fi
 terraform -chdir=infra/gke init -input=false
 terraform -chdir=infra/gke validate -no-color
 terraform -chdir=infra/gke plan -input=false -no-color -var="project_id=$PROJECT" -out=tfplan
 terraform -chdir=infra/gke show -no-color tfplan | tee docs/gke_plan.txt
 ```
 
-Review the saved plan and confirm it targets the trial project. Expect one zonal Standard cluster, two node pools, one regional Docker registry, a VPC and subnet, and node IAM. Keep the binary plan and state local. If provisioning or an experiment stops midway, go directly to step 12 to clean up.
+The [saved plan](../docs/gke_plan.txt) shows 9 additions, 0 changes, and 0 deletions for the trial project. Review the zonal Standard cluster, two node pools, regional Docker registry, VPC and subnet, and node IAM. Keep the binary plan and state local. Stop here for read-only preparation. Step 2 starts owner-only provisioning. If provisioning or an experiment stops midway, go directly to step 12 to clean up.
 
 ## 2. Apply and connect
 
