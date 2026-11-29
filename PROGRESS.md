@@ -28,7 +28,7 @@ Exit: `cargo test` green; 100 jobs done end to end; 0 lost.
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
 | T1.1 | common: Job, JobStatus, JobPayload, Timings types (serde) and state transitions | P1.1 | `cargo test -p common` covers transitions | [x] | 4 unit tests: transitions, round trip, validation boundaries, defaults |
-| T1.2 | common: Redis key helpers and Config from env (REDIS_URL, MAX_QUEUE, SYNC_TIMEOUT, ...) | P1.1 | unit tests for defaults and parse errors pass | [ ] | |
+| T1.2 | common: Redis key helpers and Config from env (REDIS_URL, MAX_QUEUE, SYNC_TIMEOUT, ...) | P1.1 | unit tests for defaults and parse errors pass | [x] | tests: key formats, defaults, empty override, parse error |
 | T1.3 | common: completion Lua script (won/lost) and `ensure_group()` (ignore BUSYGROUP) | P1.2, P1.3 | Redis integration test: second completion returns lost | [ ] | |
 | T1.4 | gateway: POST /v1/jobs (validate, UUIDv7, HSET, XADD, 202) | P1.4 | integration test: job hash status=queued, stream entry exists | [ ] | |
 | T1.5 | gateway: Idempotency-Key via SET NX EX 86400 | P1.5 | integration test: same key returns same job_id | [ ] | |
