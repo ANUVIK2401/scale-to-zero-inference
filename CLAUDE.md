@@ -45,7 +45,7 @@ Other
 | `make up` / `make down` | local kind cluster with KEDA, Redis, gateway, worker (Phase 2+) |
 | `make up-compose` / `make down-compose` | docker compose stack (Phase 1) |
 
-Green means `make test` exits 0 with zero clippy warnings and zero failed tests. Integration tests that need Redis read `REDIS_URL` and skip when it is unset; CI sets it.
+Green means `make test` exits 0 with zero clippy warnings and zero failed tests. Integration tests that need Redis use only `REDIS_TEST_URL` (default `redis://127.0.0.1:6379/15`) and `FLUSHDB` only that database. They skip on database 0, on a URL equal to `REDIS_URL`, or when the default URL is unreachable; an explicit but unreachable `REDIS_TEST_URL` fails. CI sets it.
 
 ## Conventions
 

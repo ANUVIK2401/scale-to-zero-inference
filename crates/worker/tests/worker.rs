@@ -1,4 +1,4 @@
-//! Worker integration tests: real Redis (REDIS_URL, skipped when unset) plus a fake OpenAI
+//! Worker integration tests: real Redis (REDIS_TEST_URL, skipped when unusable) plus a fake OpenAI
 //! streaming backend. Each test owns one Redis DB.
 
 use axum::extract::State;
@@ -6,7 +6,7 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use common::redis_ops::test_connection;
+use common::test_redis::test_redis;
 use common::{keys, now_ms};
 use redis::AsyncCommands;
 use serde_json::json;
@@ -71,10 +71,9 @@ async fn fake_backend(modes: Vec<Mode>) -> String {
     format!("http://{addr}")
 }
 
-fn config(db: u8, backend: &str, f: impl Fn(&mut WorkerConfig)) -> WorkerConfig {
-    let base = std::env::var("REDIS_URL").unwrap();
+fn config(redis_url: &str, backend: &str, f: impl Fn(&mut WorkerConfig)) -> WorkerConfig {
     let mut c = WorkerConfig::from_lookup(&|_| None).unwrap();
-    c.redis_url = format!("{}/{db}", base.trim_end_matches('/'));
+    c.redis_url = redis_url.to_string();
     c.backend_url = backend.to_string();
     c.model = "test-model".into();
     c.reclaim_interval = Duration::from_millis(100);
@@ -135,7 +134,7 @@ fn start(
 
 #[tokio::test]
 async fn success_then_4xx_then_drain_finishes_in_flight() {
-    let Some(mut con) = test_connection(14).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     let backend = fake_backend(vec![
@@ -144,7 +143,7 @@ async fn success_then_4xx_then_drain_finishes_in_flight() {
         Mode::Ok { delay_ms: 1500 },
     ])
     .await;
-    let (cancel, handle) = start(config(14, &backend, |_| {}));
+    let (cancel, handle) = start(config(&con.url, &backend, |_| {}));
     tokio::time::sleep(Duration::from_millis(300)).await; // group created by worker
 
     enqueue(&mut con, "ok").await;
@@ -182,11 +181,11 @@ async fn success_then_4xx_then_drain_finishes_in_flight() {
 
 #[tokio::test]
 async fn server_error_is_reclaimed_and_retried() {
-    let Some(mut con) = test_connection(15).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     let backend = fake_backend(vec![Mode::Status(500), Mode::Ok { delay_ms: 0 }]).await;
-    let (cancel, handle) = start(config(15, &backend, |_| {}));
+    let (cancel, handle) = start(config(&con.url, &backend, |_| {}));
     tokio::time::sleep(Duration::from_millis(300)).await;
     enqueue(&mut con, "flaky").await;
     assert!(wait_status(&mut con, "flaky", "done").await);
@@ -200,11 +199,11 @@ async fn server_error_is_reclaimed_and_retried() {
 
 #[tokio::test]
 async fn persistent_errors_go_to_dlq_after_max_attempts() {
-    let Some(mut con) = test_connection(12).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     let backend = fake_backend(vec![Mode::Status(503)]).await;
-    let (cancel, handle) = start(config(12, &backend, |c| c.max_attempts = 2));
+    let (cancel, handle) = start(config(&con.url, &backend, |c| c.max_attempts = 2));
     tokio::time::sleep(Duration::from_millis(300)).await;
     enqueue(&mut con, "doomed").await;
     assert!(wait_status(&mut con, "doomed", "dead").await);
@@ -224,12 +223,12 @@ async fn persistent_errors_go_to_dlq_after_max_attempts() {
 
 #[tokio::test]
 async fn slow_job_reclaimed_mid_flight_counts_one_duplicate() {
-    let Some(mut con) = test_connection(0).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     // Job runs 1.2 s but visibility is 300 ms: the reclaimer re-runs it while the first attempt is live.
     let backend = fake_backend(vec![Mode::Ok { delay_ms: 1200 }]).await;
-    let (cancel, handle) = start(config(0, &backend, |c| c.concurrency = 2));
+    let (cancel, handle) = start(config(&con.url, &backend, |c| c.concurrency = 2));
     tokio::time::sleep(Duration::from_millis(300)).await;
     enqueue(&mut con, "dup").await;
     assert!(wait_status(&mut con, "dup", "done").await);

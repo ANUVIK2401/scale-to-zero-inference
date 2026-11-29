@@ -18,7 +18,7 @@ jobs:
           --health-timeout 2s
           --health-retries 15
     env:
-      REDIS_URL: redis://localhost:6379
+      REDIS_TEST_URL: redis://localhost:6379/15
       CARGO_TERM_COLOR: always
     steps:
       - uses: actions/checkout@v4

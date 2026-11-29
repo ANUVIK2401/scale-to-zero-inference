@@ -1,9 +1,8 @@
-//! Integration tests against REDIS_URL (skipped when unset).
+//! Integration tests against REDIS_TEST_URL (default redis://127.0.0.1:6379/15; skipped when unusable).
 
 use common::keys;
-use common::redis_ops::{
-    complete_job, ensure_group, set_terminal, test_connection, Completion, CompletionOutcome,
-};
+use common::redis_ops::{complete_job, ensure_group, set_terminal, Completion, CompletionOutcome};
+use common::test_redis::test_redis;
 use common::JobStatus;
 use redis::AsyncCommands;
 
@@ -20,7 +19,7 @@ fn completion(output: &str) -> Completion {
 
 #[tokio::test]
 async fn ensure_group_is_idempotent() {
-    let Some(mut con) = test_connection(1).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     ensure_group(&mut con).await.unwrap();
@@ -33,7 +32,7 @@ async fn ensure_group_is_idempotent() {
 
 #[tokio::test]
 async fn second_completion_loses() {
-    let Some(mut con) = test_connection(2).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     let k = keys::job("j1");
@@ -56,7 +55,7 @@ async fn second_completion_loses() {
 
 #[tokio::test]
 async fn completion_of_missing_job_does_not_create_it() {
-    let Some(mut con) = test_connection(3).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     assert_eq!(
@@ -71,7 +70,7 @@ async fn completion_of_missing_job_does_not_create_it() {
 
 #[tokio::test]
 async fn set_terminal_never_overwrites_done() {
-    let Some(mut con) = test_connection(13).await else {
+    let Some(mut con) = test_redis().await else {
         return;
     };
     let _: () = con.hset(keys::job("a"), "status", "running").await.unwrap();

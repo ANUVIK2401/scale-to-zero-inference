@@ -96,21 +96,3 @@ pub async fn set_terminal<C: ConnectionLike + Send>(
         .await?;
     Ok(code == 1)
 }
-
-/// Test support: connect to `REDIS_URL` database `db` and flush it. `None` when `REDIS_URL` is unset,
-/// so integration tests skip. Panics if `REDIS_URL` is set but unreachable, so tests never pass vacuously.
-/// Each test uses its own `db` (0..=15) to avoid interference.
-pub async fn test_connection(db: u8) -> Option<redis::aio::MultiplexedConnection> {
-    let base = std::env::var("REDIS_URL").ok()?;
-    let url = format!("{}/{db}", base.trim_end_matches('/'));
-    let connect = async {
-        let client = redis::Client::open(url.as_str())?;
-        let mut con = client.get_multiplexed_async_connection().await?;
-        let _: () = redis::cmd("FLUSHDB").query_async(&mut con).await?;
-        redis::RedisResult::Ok(con)
-    };
-    match connect.await {
-        Ok(con) => Some(con),
-        Err(e) => panic!("REDIS_URL={url} set but unusable: {e}"),
-    }
-}

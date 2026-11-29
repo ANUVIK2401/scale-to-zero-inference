@@ -1,9 +1,10 @@
-//! Gateway integration tests against REDIS_URL (skipped when unset). Each test owns one Redis DB.
+//! Gateway integration tests against REDIS_TEST_URL (default redis://127.0.0.1:6379/15; skipped when unusable). Tests share the scratch DB from REDIS_TEST_URL and serialize.
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use axum::Router;
-use common::redis_ops::{complete_job, ensure_group, test_connection, Completion};
+use common::redis_ops::{complete_job, ensure_group, Completion};
+use common::test_redis::{test_redis, TestRedis};
 use common::{keys, GatewayConfig};
 use gateway::{metrics_handle, router, AppState};
 use http_body_util::BodyExt;
@@ -12,17 +13,9 @@ use serde_json::{json, Value};
 use std::time::Duration;
 use tower::ServiceExt;
 
-async fn setup(
-    db: u8,
-    max_queue: u64,
-    sync_timeout: Duration,
-) -> Option<(Router, redis::aio::MultiplexedConnection)> {
-    let mut raw = test_connection(db).await?;
-    let url = format!(
-        "{}/{db}",
-        std::env::var("REDIS_URL").ok()?.trim_end_matches('/')
-    );
-    let mut con = redis::Client::open(url)
+async fn setup(max_queue: u64, sync_timeout: Duration) -> Option<(Router, TestRedis)> {
+    let mut raw = test_redis().await?;
+    let mut con = redis::Client::open(raw.url.as_str())
         .unwrap()
         .get_connection_manager()
         .await
@@ -82,7 +75,7 @@ fn done(output: &str) -> Completion {
 
 #[tokio::test]
 async fn submit_writes_hash_and_stream_entry() {
-    let Some((app, mut con)) = setup(4, 1000, Duration::from_secs(1)).await else {
+    let Some((app, mut con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     let (status, headers, v) = call(&app, post("/v1/jobs", &job_body(), None)).await;
@@ -104,7 +97,7 @@ async fn submit_writes_hash_and_stream_entry() {
 
 #[tokio::test]
 async fn invalid_payload_is_400_and_not_queued() {
-    let Some((app, mut con)) = setup(5, 1000, Duration::from_secs(1)).await else {
+    let Some((app, mut con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     let (status, _, v) = call(&app, post("/v1/jobs", &json!({ "messages": [] }), None)).await;
@@ -116,7 +109,7 @@ async fn invalid_payload_is_400_and_not_queued() {
 
 #[tokio::test]
 async fn idempotency_key_returns_same_job() {
-    let Some((app, mut con)) = setup(6, 1000, Duration::from_secs(1)).await else {
+    let Some((app, mut con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     let (_, _, a) = call(&app, post("/v1/jobs", &job_body(), Some("k-1"))).await;
@@ -132,7 +125,7 @@ async fn idempotency_key_returns_same_job() {
 
 #[tokio::test]
 async fn backlog_over_max_queue_is_429() {
-    let Some((app, _con)) = setup(7, 1, Duration::from_secs(1)).await else {
+    let Some((app, _con)) = setup(1, Duration::from_secs(1)).await else {
         return;
     };
     for _ in 0..2 {
@@ -146,7 +139,7 @@ async fn backlog_over_max_queue_is_429() {
 
 #[tokio::test]
 async fn long_poll_returns_when_job_finishes() {
-    let Some((app, mut con)) = setup(8, 1000, Duration::from_secs(1)).await else {
+    let Some((app, con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     let (status, _, _) = call(&app, get("/v1/jobs/nope")).await;
@@ -156,13 +149,14 @@ async fn long_poll_returns_when_job_finishes() {
     let (_, _, now) = call(&app, get(&format!("/v1/jobs/{id}"))).await;
     assert_eq!(now["status"], "queued");
     let id2 = id.clone();
+    let mut bg = (*con).clone(); // keep the lock guard in this test, not in the task
     tokio::spawn(async move {
         tokio::time::sleep(Duration::from_millis(500)).await;
-        complete_job(&mut con, &id2, &done("hi")).await.unwrap();
+        complete_job(&mut bg, &id2, &done("hi")).await.unwrap();
     });
     let start = std::time::Instant::now();
     let (_, _, waited) = call(&app, get(&format!("/v1/jobs/{id}?wait=10"))).await;
-    assert_eq!(waited["status"], "done");
+    assert_eq!(waited["status"], "done", "body: {waited}");
     assert_eq!(waited["output"], "hi");
     assert!(
         start.elapsed() < Duration::from_secs(5),
@@ -185,17 +179,18 @@ async fn complete_first_job(mut con: redis::aio::MultiplexedConnection) {
 
 #[tokio::test]
 async fn chat_completions_sync_and_timeout() {
-    let Some((app, con)) = setup(9, 1000, Duration::from_secs(5)).await else {
+    let Some((app, con)) = setup(1000, Duration::from_secs(5)).await else {
         return;
     };
-    tokio::spawn(complete_first_job(con));
+    tokio::spawn(complete_first_job((*con).clone()));
     let (status, _, v) = call(&app, post("/v1/chat/completions", &job_body(), None)).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(v["object"], "chat.completion");
     assert_eq!(v["choices"][0]["message"]["content"], "pong");
     assert_eq!(v["usage"]["total_tokens"], 5);
+    drop(con); // release the shared scratch DB lock before the second setup
 
-    let Some((app, _con)) = setup(10, 1000, Duration::from_secs(1)).await else {
+    let Some((app, _con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     let (status, headers, v) = call(&app, post("/v1/chat/completions", &job_body(), None)).await;
@@ -209,7 +204,7 @@ async fn chat_completions_sync_and_timeout() {
 
 #[tokio::test]
 async fn metrics_and_healthz() {
-    let Some((app, _con)) = setup(11, 1000, Duration::from_secs(1)).await else {
+    let Some((app, _con)) = setup(1000, Duration::from_secs(1)).await else {
         return;
     };
     call(&app, post("/v1/jobs", &job_body(), None)).await;
