@@ -1,0 +1,7 @@
+{
+  "method": "keda-pause+resize",
+  "fallback_used": false,
+  "pause_seconds": 1,
+  "reset_seconds": 77,
+  "completed_utc": "2026-11-30T00:00:43Z"
+}

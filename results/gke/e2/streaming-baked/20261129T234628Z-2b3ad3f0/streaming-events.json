@@ -1,0 +1,602 @@
+[
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Image was garbage collected. Image name: us-central1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init@sha256:a8f60049c80dd59f3de2aa42ec69747eacc21fcfeff310435951b6d2695c3231",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e814c524b3",
+      "namespace": "default",
+      "resourceVersion": "1795996066220463015",
+      "uid": "7f8623e8-a738-4a0a-89f4-b6b69831b0f8"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Layer was garbage collected. Layer id: sha256:92fdf4e20b4fa60f2072d65ad5c85a596ded5f787e9e8c5e97a08013c95763b2",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e8155336a9",
+      "namespace": "default",
+      "resourceVersion": "1795996066235039010",
+      "uid": "cf439319-5609-4852-b521-fff82510b6a8"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Layer was garbage collected. Layer id: sha256:758ca991764de0a0d8bec4f90d30362c9837aa18505fc806b3cd628cf50ee749",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e81713de1a",
+      "namespace": "default",
+      "resourceVersion": "1795996066257263015",
+      "uid": "cfef8e7a-38ef-4792-a9e4-b50d0ae26942"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Layer was garbage collected. Layer id: sha256:4ec5dd3e1659f3f9a462d34b295a64ab673d7bda2715ca8060379a61e0e64f7c",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e81776a3c6",
+      "namespace": "default",
+      "resourceVersion": "1795996066270383019",
+      "uid": "548737a1-9573-48ef-bb75-3107d6887e94"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Layer was garbage collected. Layer id: sha256:98465783ba840ee8d287188c715429f8bf4245873d415c8041a61bc85616d347",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e8192e3a2e",
+      "namespace": "default",
+      "resourceVersion": "1795996066285007014",
+      "uid": "90a98ac6-6dc1-46bf-acf8-bfe9b756a14d"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 2,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:42Z",
+    "message": "Layer was garbage collected. Layer id: sha256:9fefc23e755a9d4d71bb8020fbd5c37e71b5172c69435e01f4bfa243ac8c0af3",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e81a2750a3",
+      "namespace": "default",
+      "resourceVersion": "1795996122616575016",
+      "uid": "0cb6f951-6e1b-4080-b886-4787e7cfd058"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:46Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:46Z",
+    "message": "Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init@sha256:a8f60049c80dd59f3de2aa42ec69747eacc21fcfeff310435951b6d2695c3231 is not backed by Image Streaming.",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:46Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e81df62fa2",
+      "namespace": "default",
+      "resourceVersion": "1795996066393551011",
+      "uid": "afc0a003-e67c-43f5-befa-e9a259c863ac"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:47Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:47Z",
+    "message": "Image gke.gcr.io/kube-proxy-amd64:v1.36.4-gke.400 is backed by image streaming.",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:47Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e85e3e49f1",
+      "namespace": "default",
+      "resourceVersion": "1795996067389375017",
+      "uid": "d9739f2a-a3b9-441e-8906-75020a030fbc"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:47Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:47Z",
+    "message": "Image gke.gcr.io/kube-proxy-amd64:v1.36.4-gke.400 is backed by secondary boot disk caching by 0.0% (0/8 layers), by image streaming by 100.0% (8/8 layers).",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:47Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8e85f2a44ce",
+      "namespace": "default",
+      "resourceVersion": "1795996067406175019",
+      "uid": "a18a8da6-51ae-427a-b433-6ed1f4d04616"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:57Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:57Z",
+    "message": "{\"method\":\"AuthImage\",\"code\":\"FAILED_PRECONDITION\",\"message\":\"Image import is in progress and not yet ready.\",\"info\":{\"metadata\":{\"error_id\":\"ERROR_IMAGE_LAYERS_NOT_AVAILABLE\",\"image\":\"us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama-baked:93de1c8d6449-20261129193412\",\"image_id\":\"sha256:9e76d3fa296f0d6f344f3e4afdd0fcf8fe1a638896dd337562788315d05c1173\"}}}",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:57Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8ea9f35a424",
+      "namespace": "default",
+      "resourceVersion": "1795996077072623013",
+      "uid": "059fb450-a7fa-4b49-a9f4-1cc0c2604747"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:47:57Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:47:57Z",
+    "message": "Image was garbage collected. Image name: us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama-baked:93de1c8d6449-20261129193412",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:47:57Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8ea9f3c4549",
+      "namespace": "default",
+      "resourceVersion": "1795996077089151001",
+      "uid": "92d9467c-3ca0-4cf9-aaa7-bfb9bba0d4af"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:01Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:01Z",
+    "message": "Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/gcp-compute-persistent-disk-csi-driver@sha256:a6377e5095bd4a3a7a5fed2c8a17a5283637066d57a10bc2f78128c4a80fc5c4 is backed by image streaming.",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:01Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8eb9ebc27db",
+      "namespace": "default",
+      "resourceVersion": "1795996081355727009",
+      "uid": "a0ee8b15-b114-410d-a1bb-10950ec66b34"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:01Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:01Z",
+    "message": "Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/gcp-compute-persistent-disk-csi-driver@sha256:a6377e5095bd4a3a7a5fed2c8a17a5283637066d57a10bc2f78128c4a80fc5c4 is backed by secondary boot disk caching by 0.0% (0/79 layers), by image streaming by 100.0% (79/79 layers).",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:01Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8eb9f4f0181",
+      "namespace": "default",
+      "resourceVersion": "1795996081370015016",
+      "uid": "e27d4eec-ba81-40a0-a866-6f2852f2477f"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:02Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:02Z",
+    "message": "Image was garbage collected. Image name: us-central1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache@sha256:3fab05ccac52d8d9d12704fe2f327bdcb596db95a89d21fef8a09f9c9451fe42",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:02Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8ebdc831e1c",
+      "namespace": "default",
+      "resourceVersion": "1795996082393023021",
+      "uid": "8c190dce-62e2-49a0-819b-1c859362da71"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 15,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:02Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996065535183014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:43Z",
+    "message": "(combined from similar events): Layer was garbage collected. Layer id: sha256:98465783ba840ee8d287188c715429f8bf4245873d415c8041a61bc85616d347",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:02Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8ebdd6cdb4d",
+      "namespace": "default",
+      "resourceVersion": "1795996124020975008",
+      "uid": "b9af7509-8415-4b6c-97da-27fdd970eaac"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfsd"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:39Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996092526447014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:39Z",
+    "message": "Image us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama-baked:93de1c8d6449-20261129193412 is backed by image streaming.",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:39Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8f498c04816",
+      "namespace": "default",
+      "resourceVersion": "1795996119917391022",
+      "uid": "4e21d057-2c0a-49de-80ed-4203cf4034c9"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:39Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996092526447014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:39Z",
+    "message": "Image us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama-baked:93de1c8d6449-20261129193412 is backed by secondary boot disk caching by 0.0% (0/5 layers), by image streaming by 80.0% (4/5 layers).",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:39Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8f4999b1661",
+      "namespace": "default",
+      "resourceVersion": "1795996119932383009",
+      "uid": "3039ba44-720f-47ac-b99a-e0faa8b83622"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:40Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996092526447014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:40Z",
+    "message": "Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache@sha256:3fab05ccac52d8d9d12704fe2f327bdcb596db95a89d21fef8a09f9c9451fe42 is backed by image streaming.",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:40Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8f4a7a31a4a",
+      "namespace": "default",
+      "resourceVersion": "1795996120160431019",
+      "uid": "139264b4-4fd5-4ae1-a923-c6134a958c28"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 1,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:40Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996092526447014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:40Z",
+    "message": "Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache@sha256:3fab05ccac52d8d9d12704fe2f327bdcb596db95a89d21fef8a09f9c9451fe42 is backed by secondary boot disk caching by 0.0% (0/7 layers), by image streaming by 57.1% (4/7 layers).",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:40Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8f4a88880e0",
+      "namespace": "default",
+      "resourceVersion": "1795996120176271020",
+      "uid": "2772b68e-b842-4e71-8cea-ff1db7969463"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "gcfs-snapshotter",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  },
+  {
+    "apiVersion": "v1",
+    "count": 13,
+    "eventTime": null,
+    "firstTimestamp": "2026-11-29T23:48:42Z",
+    "involvedObject": {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7",
+      "resourceVersion": "1795996092526447014",
+      "uid": "4f58701f-fff4-4815-bd0a-ef26ac255f61"
+    },
+    "kind": "Event",
+    "lastTimestamp": "2026-11-29T23:48:58Z",
+    "message": "(combined from similar events): Image us-central1-artifactregistry.gcr.io/gke-release/gke-release/prometheus-engine/config-reloader@sha256:639d8d8b5ed224515ee0c1a52f579db56fd5a66ad62a4a165acce19006845324 is backed by secondary boot disk caching by 0.0% (0/8 layers), by image streaming by 25.0% (2/8 layers).",
+    "metadata": {
+      "creationTimestamp": "2026-11-29T23:48:42Z",
+      "name": "gke-s2z-gke-workers-b172c17f-hlp7.18eca8f51af098ee",
+      "namespace": "default",
+      "resourceVersion": "1795996138368591005",
+      "uid": "7ac11f79-69e8-4933-965b-983e229df2e8"
+    },
+    "reason": "ImageStreaming",
+    "reportingComponent": "",
+    "reportingInstance": "",
+    "source": {
+      "component": "gcfs-snapshotter"
+    },
+    "type": "Normal"
+  }
+]

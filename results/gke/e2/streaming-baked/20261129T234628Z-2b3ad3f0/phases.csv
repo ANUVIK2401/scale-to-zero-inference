@@ -1,0 +1,11 @@
+phase,name,timestamp_ms,duration_ms,source
+T0,Job enqueued,1795995990709,,Redis job.enqueued_at
+T1,KEDA activated workers,1795995995000,,Kubernetes ScalingReplicaSet event
+T2,Worker pod created,1795995995000,,Kubernetes pod creationTimestamp
+T3,Cluster autoscaler triggered,1795995997000,,Pod event
+T4,Worker node Ready,1795996063000,,Kubernetes node Ready condition
+T5,Container images available,1795996131000,50252,Pod Pulled events
+T6,Backend container started,1795996121000,,Kubernetes pod container status
+T7,Backend ready,1795996131742,,Redis worker.backend_ready_at
+T8,First token,1795996141253,,Redis job.first_token_at
+T9,Job finished,1795996142309,,Redis job.finished_at

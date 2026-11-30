@@ -1,0 +1,13 @@
+results/gke/e2/streaming-baked/20261129T234628Z-2b3ad3f0
+Phase  Name                             Time (ms UTC)   Duration (ms)
+T0     Job enqueued                     1795995990709                
+T1     KEDA activated workers           1795995995000                
+T2     Worker pod created               1795995995000                
+T3     Cluster autoscaler triggered     1795995997000                
+T4     Worker node Ready                1795996063000                
+T5     Container images available       1795996131000           50252
+T6     Backend container started        1795996121000                
+T7     Backend ready                    1795996131742                
+T8     First token                      1795996141253                
+T9     Job finished                     1795996142309                
+{"cold_to_first_token_ms": 150544, "image_pull_ms": 50252, "job_id": "01a229b3-fab2-766a-94ac-a275b3805fe5", "job_status": "done", "model_load_ms": 10742, "node_provisioning_ms": 68000, "passed": true}

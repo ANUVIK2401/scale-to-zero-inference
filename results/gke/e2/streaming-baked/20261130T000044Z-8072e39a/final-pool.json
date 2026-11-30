@@ -1,0 +1,11 @@
+{
+  "config": {
+    "gcfsConfig": {
+      "enabled": true
+    }
+  },
+  "instanceGroupUrls": [
+    "https://www.googleapis.com/compute/v1/projects/project-906be6f7-8479-464b-a26/zones/us-central1-a/instanceGroupManagers/gke-s2z-gke-workers-b172c17f-grp"
+  ],
+  "status": "RUNNING"
+}

@@ -1,0 +1,9 @@
+{
+  "cold_to_first_token_ms": 115705,
+  "image_pull_ms": 4808,
+  "job_id": "01a229ad-9c83-7076-95b1-6445b7cc027e",
+  "job_status": "done",
+  "model_load_ms": 34383,
+  "node_provisioning_ms": 69000,
+  "passed": true
+}

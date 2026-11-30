@@ -1,0 +1,7 @@
+{
+  "desired_replicas": 0,
+  "ready_replicas": 0,
+  "worker_pods": 0,
+  "worker_nodes": 0,
+  "ollama": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama:93de1c8d6449-20261129193412"
+}

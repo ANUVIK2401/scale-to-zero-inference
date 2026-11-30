@@ -53,6 +53,42 @@ Median and maximum timings use the passed outcomes above. [E1/E2a comparison sou
 | ollama | 3392767881 | [images.json](../results/gke/images/93de1c8d6449-20261129193412/images.json) |
 | ollama-baked | 3777858386 | [images.json](../results/gke/images/93de1c8d6449-20261129193412/images.json) |
 
+## E2b Image streaming
+
+Each cell shows median / maximum in milliseconds. E2b statistics use complete profiles with streaming confirmed for Ollama. [Per-attempt timings and evidence](../results/gke/e2/summary.md)
+
+| Phase | E1 | E2a | E2b-stock | E2b-baked |
+|---|---:|---:|---:|---:|
+| Enqueue to first token | 194981 / 197584 | 186156 / 211441 | 115705 / 117277 | 111325 / 150544 |
+| Enqueue to KEDA activation | 2970 / 3649 | 2822 / 3631 | 898 / 2554 | 3924 / 4291 |
+| Pod creation timestamp minus activation | 0 / 0 | 0 / 0 | -1213 / 0 | 0 / 0 |
+| Pod creation to autoscaler request | 2000 / 4000 | 2000 / 4000 | 2000 / 2000 | 2000 / 3000 |
+| Autoscaler request to node Ready | 63000 / 63000 | 62000 / 79000 | 66000 / 74000 | 66000 / 76000 |
+| Node provisioning | 64000 / 67000 | 64000 / 81000 | 68000 / 76000 | 68000 / 77000 |
+| Image pull (sum of pod pull durations) | 94352 / 99164 | 100631 / 114433 | 4829 / 8047 | 7701 / 50252 |
+| Node Ready to Ollama start | 106000 / 111000 | 112000 / 119000 | 11000 / 11000 | 12000 / 58000 |
+| Pod scheduled to Ollama start | 105000 / 111000 | 110000 / 119000 | 9000 / 11000 | 11000 / 56000 |
+| Ollama pull end to Ollama start | 0 / 1000 | 0 / 2000 | 0 / 1000 | 1000 / 1000 |
+| Model load (Ollama start to backend ready) | 15917 / 19867 | 7415 / 8822 | 29704 / 34383 | 13379 / 19124 |
+| Backend ready to first token | 2703 / 2733 | 2512 / 2869 | 4881 / 5415 | 9818 / 13022 |
+| First token to job finish | 693 / 699 | 696 / 748 | 1023 / 1212 | 1060 / 1200 |
+
+E2b-stock changed median enqueue-to-first-token by -79276 ms (-40.7%) versus E1. The maximum changed by -80307 ms.
+E2b-baked changed median enqueue-to-first-token by -74831 ms (-40.2%) versus E2a. The maximum changed by -60897 ms.
+E2b-stock median reported pull was 4829 ms versus 94352 ms for E1. Median Ollama start to backend readiness was 29704 ms versus 15917 ms.
+E2b-baked median reported pull was 7701 ms versus 100631 ms for E2a. Median Ollama start to backend readiness was 13379 ms versus 7415 ms.
+
+| Variant | Attempts | Passed | Failed or excluded |
+|---|---:|---:|---:|
+| E1 | 5 | 5 | 0 |
+| E2a | 5 | 5 | 0 |
+| E2b-stock | 6 | 5 | 1 |
+| E2b-baked | 5 | 5 | 0 |
+
+Reported image pull sums Kubernetes Pulled durations for the worker pod. Image streaming can defer reads into container startup and inference. The scheduling-to-start interval includes the Ollama image pull and work before the container starts. Enqueue-to-first-token captures these effects together. The pod creation and activation timestamps can differ in precision. A negative difference reflects the recorded timestamps.
+
+The stock image was restored, with zero desired replicas, ready replicas, worker pods, and worker nodes. [Final capacity](../results/gke/e2/streaming-baked/20261130T000044Z-8072e39a/final-capacity.json)
+
 ## E3 worker failures
 
 The gateway and Redis loopback forwards were healthy and the worker replicas and node count started at zero. [preflight.txt](../results/gke/e3/kill/20261129T213512Z-e316b3d2/preflight.txt)

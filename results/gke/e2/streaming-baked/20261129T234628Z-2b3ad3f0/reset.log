@@ -1,0 +1,6 @@
+scaledobject.keda.sh/worker annotated
+deployment.apps/worker condition met
+Resizing s2z-gke...
+.............................................................................................................................................................................................................................................................................................................................................................................................done.
+Updated [https://container.googleapis.com/v1/projects/project-906be6f7-8479-464b-a26/zones/us-central1-a/clusters/s2z-gke].
+scaledobject.keda.sh/worker annotated

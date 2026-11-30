@@ -113,7 +113,7 @@ Exit: all GKE results captured; dashboards recorded.
 | T5.5 | `terraform plan` (only if credentials already work) and RUN_ME.md apply steps | P6.3 | plan output saved or gate noted | [GATE] | G1 |
 | T5.6 | Owner: apply, push images, install KEDA + prom, deploy, smoke from 0 nodes | P6.4-6 | results/gke/smoke/<run_id>/ | [x] | Smoke passed 2026-11-29: `results/gke/smoke/20261129T194847Z-8b70283c/` (enqueue to first token 184366 ms, node provisioning 62000 ms, image pull 91424 ms, model load 18495 ms). Worker node gone 440 s after job finish (126 s after pods gone), see `scale-down-summary.json`. Image digests: `results/gke/images/93de1c8d6449-20261129193412/images.json`. Run `20261129T194741Z-7187afc3` is INVALID (127.0.0.1:18080 was the local kind gateway, not GKE); kept as evidence, not counted. |
 | T5.7 | E1 baseline, 5 cold starts | P7.1 | results/gke/e1/ | [x] | 5 of 5 passed 2026-11-29 (20:19Z to 20:41Z), stock Ollama image, each from 0 replicas and 0 worker nodes with node-pool autoscaling enabled. Median total 194981 ms (max 197584), median node provisioning 64000, image pull 94352, model load 15917. Reset between runs: KEDA `paused-replicas=0`, then `gcloud container clusters resize --num-nodes 0` (accepted on the autoscaled pool, 65 to 72 s to 0 nodes), recorded in each `settings.json`. Run 1 started from the autoscaler's earlier scale-down. |
-| T5.8 | E2 variants (baked model, smaller image/streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | [ ] | E2a baked model done: `results/gke/e2/baked/`, 5 of 5 passed 2026-11-29 (20:42Z to 21:04Z), same reset method. Median total 186156 ms (max 211441), model load 7415, image pull 100631. Comparison with E1: `results/gke/e2/summary.md`. E2b (smaller image) and E2c (cron warm) not run. |
+| T5.8 | E2 variants (baked model, image streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | [ ] | E2a and both E2b streaming series are recorded in [the GKE cold-start comparison](results/gke/e2/summary.md). E2b-stock accepted five of six attempts, with one regular pull during image import. E2b-baked accepted all five attempts. E2c (cron warm) is pending. |
 | T5.9 | E3 on GKE incl. node deletion | P7.3 | results/gke/e3/ | [x] | GKE outcomes and actions below. See [GKE numbers](docs/numbers.md#e3-worker-failures). |
 | T5.10 | E5 burst-idle-burst warm vs cold | P7.4 | results/gke/e5/ | [x] | `results/gke/e5/20261129T222421Z-021af08b/summary.json` records warm and cold latency. Worker pool reset and final check in `results/gke/e5/20261129T222421Z-021af08b/final-capacity.csv`. |
 
@@ -165,6 +165,7 @@ Exit: all GKE results captured; dashboards recorded.
 | 2026-11-28 | Gateway uses redis ConnectionManager | auto-reconnect needed for the Redis restart chaos scenario (E3c) |
 | 2026-11-28 | attempts = number of starts (HINCRBY at claim); reclaimer dead-letters when attempts >= MAX_ATTEMPTS | gives exactly MAX_ATTEMPTS tries, tested |
 | 2026-11-28 | Worker always sends its configured MODEL; client `model` is ignored | one worker pool serves one model |
+| 2026-11-29 | Enabled GKE Image streaming on `s2z-gke` pool `workers` for E2b | Live `gcfsConfig.enabled` is `true`. This is config drift from Terraform. `terraform destroy` still removes the managed pool. [Pool config](results/gke/e2/streaming-stock/20261129T232426Z-88201867/pool-config.json) |
 
 ## Open issues
 

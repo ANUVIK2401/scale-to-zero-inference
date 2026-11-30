@@ -1,0 +1,2 @@
+NAME                               STATUS   ROLES    AGE    VERSION               POOL
+gke-s2z-gke-system-5ae6ea00-mndb   Ready    <none>   5h1m   v1.36.4-gke.2377000   system

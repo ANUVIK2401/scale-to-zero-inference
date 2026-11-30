@@ -1,0 +1,15 @@
+{
+  "autoscaling": {
+    "enabled": true,
+    "locationPolicy": "BALANCED",
+    "maxNodeCount": 2
+  },
+  "config": {
+    "gcfsConfig": {
+      "enabled": true
+    },
+    "imageType": "COS_CONTAINERD"
+  },
+  "status": "RECONCILING",
+  "version": "1.36.4-gke.2377000"
+}

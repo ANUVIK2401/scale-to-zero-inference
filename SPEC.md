@@ -28,3 +28,11 @@ Work from the repository root and keep each run in a new directory.
 | `chaos.py scaledown --environment gke --kubeconfig PATH --context CONTEXT` | Set `autoscaling.keda.sh/paused-replicas` to `0` for 30 seconds and remove it in cleanup. Reject an existing pause. The pod grace period can extend beyond the annotation window. |
 | `chaos.py node-delete --environment gke --kubeconfig PATH --context CONTEXT` | Submit the burst and print the exact deletion command for a ready worker's node with both worker-pool labels and an identity matching the selected GKE context. With `--confirm-node-delete`, invoke that same command. A missing or mismatched identity prevents deletion. |
 | Redis job hashes show `done`, `failed`, `dead`, a missing hash, and a job still running at the deadline | Report one of each terminal outcome including `lost`, plus one `unresolved`. Sum per-job duplicate completions through the loopback Redis forward on port 26379 after the worker drain. A failed fault, failed drain, missing status, or timeout yields a failure exit code. |
+
+## GKE Image streaming
+
+| Example | Expected result |
+|---|---|
+| The stock Ollama job completes from an idle worker pool and its node reports an `ImageStreaming` event for the stock image | Count the attempt toward the stock series. Save its profiler timings, streaming event and zero-capacity checks in a new run directory. |
+| The baked Ollama job completes but its node has no streaming event for that image | Keep the attempt and its timings. Report missing streaming evidence and exclude it from the streaming comparison. |
+| Both streaming series finish | Compare the median and maximum phase timings and enqueue-to-first-token latency against the corresponding baselines. Restore the stock image and verify zero worker nodes. |

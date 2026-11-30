@@ -1,0 +1,9 @@
+{
+  "ordinal": 1,
+  "profile_exit": 0,
+  "image": "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama:93de1c8d6449-20261129193412",
+  "streaming_event_count": 0,
+  "streaming_node_label": true,
+  "accepted": false,
+  "exclusion_reason": "GKE reported ERROR_IMAGE_LAYERS_NOT_AVAILABLE while the image import was in progress; the pod completed with a regular image pull."
+}

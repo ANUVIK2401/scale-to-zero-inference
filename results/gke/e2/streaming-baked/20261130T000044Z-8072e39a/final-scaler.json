@@ -1,0 +1,7 @@
+{
+  "triggers": [
+    "redis-streams",
+    "redis-streams"
+  ],
+  "pause": null
+}

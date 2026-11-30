@@ -1,0 +1,572 @@
+{
+  "apiVersion": "v1",
+  "kind": "Node",
+  "metadata": {
+    "annotations": {
+      "container.googleapis.com/instance_id": "1741784076808947716",
+      "csi.volume.kubernetes.io/nodeid": "{\"filestore.csi.storage.gke.io\":\"gke-s2z-gke-workers-b172c17f-2jzs\",\"pd.csi.storage.gke.io\":\"projects/project-906be6f7-8479-464b-a26/zones/us-central1-a/instances/gke-s2z-gke-workers-b172c17f-2jzs\"}",
+      "node.alpha.kubernetes.io/ttl": "0",
+      "node.gke.io/last-applied-node-labels": "addon.gke.io/node-local-dns-ds-ready=true,cloud.google.com/gke-boot-disk=pd-standard,cloud.google.com/gke-container-runtime=containerd,cloud.google.com/gke-cpu-scaling-level=4,cloud.google.com/gke-gcfs=true,cloud.google.com/gke-image-streaming=true,cloud.google.com/gke-logging-variant=DEFAULT,cloud.google.com/gke-max-pods-per-node=110,cloud.google.com/gke-memory-gb-scaling-level=16,cloud.google.com/gke-nodepool=workers,cloud.google.com/gke-os-distribution=cos,cloud.google.com/gke-provisioning=standard,cloud.google.com/gke-stack-type=IPV4,cloud.google.com/machine-family=e2,cloud.google.com/private-node=false,disk-type.gke.io/pd-balanced=true,disk-type.gke.io/pd-extreme=true,disk-type.gke.io/pd-ssd=true,disk-type.gke.io/pd-standard=true,pool=workers",
+      "node.gke.io/last-applied-node-taints": "workload=llm:NoSchedule",
+      "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    },
+    "creationTimestamp": "2026-11-29T23:37:15Z",
+    "labels": {
+      "addon.gke.io/node-local-dns-ds-ready": "true",
+      "beta.kubernetes.io/arch": "amd64",
+      "beta.kubernetes.io/instance-type": "e2-standard-4",
+      "beta.kubernetes.io/os": "linux",
+      "cloud.google.com/gke-boot-disk": "pd-standard",
+      "cloud.google.com/gke-container-runtime": "containerd",
+      "cloud.google.com/gke-cpu-scaling-level": "4",
+      "cloud.google.com/gke-gcfs": "true",
+      "cloud.google.com/gke-image-streaming": "true",
+      "cloud.google.com/gke-logging-variant": "DEFAULT",
+      "cloud.google.com/gke-max-pods-per-node": "110",
+      "cloud.google.com/gke-memory-gb-scaling-level": "16",
+      "cloud.google.com/gke-nodepool": "workers",
+      "cloud.google.com/gke-os-distribution": "cos",
+      "cloud.google.com/gke-provisioning": "standard",
+      "cloud.google.com/gke-stack-type": "IPV4",
+      "cloud.google.com/machine-family": "e2",
+      "cloud.google.com/private-node": "false",
+      "disk-type.gke.io/pd-balanced": "true",
+      "disk-type.gke.io/pd-extreme": "true",
+      "disk-type.gke.io/pd-ssd": "true",
+      "disk-type.gke.io/pd-standard": "true",
+      "failure-domain.beta.kubernetes.io/region": "us-central1",
+      "failure-domain.beta.kubernetes.io/zone": "us-central1-a",
+      "kubernetes.io/arch": "amd64",
+      "kubernetes.io/hostname": "gke-s2z-gke-workers-b172c17f-2jzs",
+      "kubernetes.io/os": "linux",
+      "node.kubernetes.io/instance-type": "e2-standard-4",
+      "pool": "workers",
+      "topology.gke.io/zone": "us-central1-a",
+      "topology.kubernetes.io/region": "us-central1",
+      "topology.kubernetes.io/zone": "us-central1-a"
+    },
+    "name": "gke-s2z-gke-workers-b172c17f-2jzs",
+    "resourceVersion": "1795995478657615002",
+    "uid": "2f81a615-d253-41d3-97cd-19ec66469955"
+  },
+  "spec": {
+    "podCIDR": "10.25.1.0/24",
+    "podCIDRs": [
+      "10.25.1.0/24"
+    ],
+    "providerID": "gce://project-906be6f7-8479-464b-a26/us-central1-a/gke-s2z-gke-workers-b172c17f-2jzs",
+    "taints": [
+      {
+        "effect": "NoSchedule",
+        "key": "workload",
+        "value": "llm"
+      }
+    ]
+  },
+  "status": {
+    "addresses": [
+      {
+        "address": "10.24.0.30",
+        "type": "InternalIP"
+      },
+      {
+        "address": "35.255.127.142",
+        "type": "ExternalIP"
+      },
+      {
+        "address": "gke-s2z-gke-workers-b172c17f-2jzs",
+        "type": "Hostname"
+      }
+    ],
+    "allocatable": {
+      "cpu": "3920m",
+      "ephemeral-storage": "8397760472",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "13485148Ki",
+      "pods": "110"
+    },
+    "capacity": {
+      "cpu": "4",
+      "ephemeral-storage": "26588420Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "16379996Ki",
+      "pods": "110"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "kernel has no deadlock",
+        "reason": "KernelHasNoDeadlock",
+        "status": "False",
+        "type": "KernelDeadlock"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not pull any schema v1 images",
+        "reason": "DeprecatedPullingSchemaV1ImageDetected",
+        "status": "False",
+        "type": "DeprecatedPullingSchemaV1Image"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "node is functioning properly",
+        "reason": "NoFrequentUnregisterNetDevice",
+        "status": "False",
+        "type": "FrequentUnregisterNetDevice"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No unsupported EBPF programs detected",
+        "reason": "UnsupportedEBPFProgramsNotDetected",
+        "status": "False",
+        "type": "UnsupportedEBPFPrograms"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Root filesystem is not read only",
+        "reason": "ReadOnlyRootFileSystemNotDetected",
+        "status": "False",
+        "type": "ReadOnlyRootFileSystem"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Gcfsd on the node is functioning properly",
+        "reason": "GcfsdIsHealthy",
+        "status": "False",
+        "type": "GcfsdUnhealthy"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "containerd is functioning properly",
+        "reason": "NoFrequentContainerdRestart",
+        "status": "False",
+        "type": "FrequentContainerdRestart"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Gcfsd is functioning properly",
+        "reason": "NoFrequentGcfsdRestart",
+        "status": "False",
+        "type": "FrequentGcfsdRestart"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not use v1alpha2 CRI",
+        "reason": "DeprecatedUsingV1Alpha2CriNotDetected",
+        "status": "False",
+        "type": "DeprecatedUsingV1Alpha2Cri"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Secondary boot disk has no missing layer",
+        "reason": "SecondaryBootDiskNoMissingLayer",
+        "status": "False",
+        "type": "SecondaryBootDiskMissingLayer"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "System resources are within normal range.",
+        "reason": "ResourcesOK",
+        "status": "False",
+        "type": "ResourceExhausted"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "GCFS Snapshotter has no missing layer",
+        "reason": "GcfsSnapshotterHasNoMissingLayer",
+        "status": "False",
+        "type": "GcfsSnapshotterMissingLayer"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "docker overlay2 is functioning properly",
+        "reason": "NoCorruptDockerOverlay2",
+        "status": "False",
+        "type": "CorruptDockerOverlay2"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "UEFI CPER has no fatal error",
+        "reason": "CperHardwareHasNoFatalError",
+        "status": "False",
+        "type": "CperHardwareErrorFatal"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "kubelet is functioning properly",
+        "reason": "NoFrequentKubeletRestart",
+        "status": "False",
+        "type": "FrequentKubeletRestart"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "docker is functioning properly",
+        "reason": "NoFrequentDockerRestart",
+        "status": "False",
+        "type": "FrequentDockerRestart"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not find any deprecated 'auths' field in containerd's config",
+        "reason": "DeprecatedAuthsFieldInContainerdConfigurationNotDetected",
+        "status": "False",
+        "type": "DeprecatedAuthsFieldInContainerdConfiguration"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "GcfsSnapshotter is functioning properly",
+        "reason": "NoFrequentGcfsSnapshotterRestart",
+        "status": "False",
+        "type": "FrequentGcfsSnapshotterRestart"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Swap is not active",
+        "reason": "SwapNotDetected",
+        "status": "False",
+        "type": "Swap"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Root filesystem has no storage pressure",
+        "reason": "StoragePressureRootFileSystemNotDetected",
+        "status": "False",
+        "type": "StoragePressureRootFileSystem"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "XFS has not shutdown",
+        "reason": "XfsHasNotShutDown",
+        "status": "False",
+        "type": "XfsShutdown"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No unsupported CNI detected for DPv2 migration",
+        "reason": "DPv2MigrationUnsupportedCNINotDetected",
+        "status": "False",
+        "type": "DPv2MigrationUnsupportedCNI"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "GcfsSnapshotter on the node is functioning properly",
+        "reason": "GcfsSnapshotterIsHealthy",
+        "status": "False",
+        "type": "GcfsSnapshotterUnhealthy"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not find any deprecated 'configs' field in containerd's config",
+        "reason": "DeprecatedConfigsFieldInContainerdConfigurationNotDetected",
+        "status": "False",
+        "type": "DeprecatedConfigsFieldInContainerdConfiguration"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not find any deprecations other than 3 configs fields (auths/configs/mirrors), pulling schema v1 images and using v1alpha2 CRI.",
+        "reason": "DeprecatedOtherContainerdFeaturesNotDetected",
+        "status": "False",
+        "type": "DeprecatedOtherContainerdFeatures"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "Default sysctls are in effect, no unexpected sysctl changes",
+        "reason": "SysctlNotChanged",
+        "status": "False",
+        "type": "SysctlChanged"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:18Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "No deprecation risk: did not find any deprecated 'mirrors' field in containerd's config",
+        "reason": "DeprecatedMirrorsFieldInContainerdConfigurationNotDetected",
+        "status": "False",
+        "type": "DeprecatedMirrorsFieldInContainerdConfiguration"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:17Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "NodeController create implicit route",
+        "reason": "RouteCreated",
+        "status": "False",
+        "type": "NetworkUnavailable"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:46Z",
+        "lastTransitionTime": "2026-11-29T23:37:15Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:46Z",
+        "lastTransitionTime": "2026-11-29T23:37:15Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:46Z",
+        "lastTransitionTime": "2026-11-29T23:37:15Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-11-29T23:37:46Z",
+        "lastTransitionTime": "2026-11-29T23:37:17Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "daemonEndpoints": {
+      "kubeletEndpoint": {
+        "Port": 10250
+      }
+    },
+    "declaredFeatures": [
+      "ExtendWebSocketsToKubelet",
+      "InPlacePodLevelResourcesVerticalScaling",
+      "InPlacePodVerticalScalingInitContainers",
+      "RestartAllContainersOnContainerExits"
+    ],
+    "features": {
+      "supplementalGroupsPolicy": true
+    },
+    "images": [
+      {
+        "names": [
+          "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama@sha256:7e34298362fef435045f930b681e4d6397ab6ba331e43b98f9b1bdfd9d34e794",
+          "us-central1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-gke/ollama:93de1c8d6449-20261129193412"
+        ],
+        "sizeBytes": 3392773076
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/cilium/cilium@sha256:8fe1bef641e5c1ccabb3ebbf2155f88bc3413079e2383e81a41846352435e91b",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/cilium/cilium@sha256:8fe1bef641e5c1ccabb3ebbf2155f88bc3413079e2383e81a41846352435e91b"
+        ],
+        "sizeBytes": 238212964
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gcp-compute-persistent-disk-csi-driver@sha256:a6377e5095bd4a3a7a5fed2c8a17a5283637066d57a10bc2f78128c4a80fc5c4"
+        ],
+        "sizeBytes": 134096320
+      },
+      {
+        "names": [
+          "gke.gcr.io/kube-proxy-amd64:v1.36.4-gke.400",
+          "gke.gcr.io/kube-proxy:v1.36.4-gke.2377000",
+          "gke.gcr.io/kube-proxy:v1.36.4-gke.400",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/kube-proxy:v1.36.4-gke.2377000"
+        ],
+        "sizeBytes": 124565882
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gcp-filestore-csi-driver@sha256:b9e42774d0d4957958a7063f4f77f800a69b18be376982154677af0eb946b547"
+        ],
+        "sizeBytes": 90249282
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache@sha256:3fab05ccac52d8d9d12704fe2f327bdcb596db95a89d21fef8a09f9c9451fe42"
+        ],
+        "sizeBytes": 55824371
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/autoscaling-metrics-exporter@sha256:fe52a49b54eaf235e9fed5beb4d17f172e0724404f92503110c9a6b46627678e",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/autoscaling-metrics-exporter@sha256:fe52a49b54eaf235e9fed5beb4d17f172e0724404f92503110c9a6b46627678e"
+        ],
+        "sizeBytes": 50081448
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/cilium/slim-daemon/anet-agent@sha256:233bc492721c819a55ad634c351a68bce49a5373bf80c04e4eb1d66db6d8222f",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/cilium/slim-daemon/anet-agent@sha256:233bc492721c819a55ad634c351a68bce49a5373bf80c04e4eb1d66db6d8222f"
+        ],
+        "sizeBytes": 40507557
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/nvidia-gpu-device-plugin@sha256:ff42e5b6e5c59634fdc26c03a060841f4a0fc97ecb297c4594b80e4fa906d48b",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/nvidia-gpu-device-plugin@sha256:ff42e5b6e5c59634fdc26c03a060841f4a0fc97ecb297c4594b80e4fa906d48b"
+        ],
+        "sizeBytes": 40379616
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/cilium/certgen@sha256:51354607a99873816d1914a3da2ad96a197250067e9b08783e3a29f6e8824446",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/cilium/certgen@sha256:51354607a99873816d1914a3da2ad96a197250067e9b08783e3a29f6e8824446"
+        ],
+        "sizeBytes": 38997053
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-collector@sha256:1a7bfbec2ab65f12cce1825a7038c10bde0a6e7c61ef197658f7edef020d9129",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector@sha256:1a7bfbec2ab65f12cce1825a7038c10bde0a6e7c61ef197658f7edef020d9129"
+        ],
+        "sizeBytes": 37817300
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-collector@sha256:22c4903be5202ac7d00591683c25dfea826afd51fefd0bede1421c669522241b",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector@sha256:22c4903be5202ac7d00591683c25dfea826afd51fefd0bede1421c669522241b"
+        ],
+        "sizeBytes": 37401645
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-agent@sha256:a8eb639c4553f9910f0d7b99da97b40294c97c710665b117005d26cd1a7a49b6",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-agent@sha256:a8eb639c4553f9910f0d7b99da97b40294c97c710665b117005d26cd1a7a49b6"
+        ],
+        "sizeBytes": 31394696
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/anet/cni-writer@sha256:c7b285beabacb2e7cfe79f13fbd74dbd4226a7e3328699de4a211a96e9c917ff",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/anet/cni-writer@sha256:c7b285beabacb2e7cfe79f13fbd74dbd4226a7e3328699de4a211a96e9c917ff"
+        ],
+        "sizeBytes": 28178231
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-collector@sha256:4421b70be83f7e46c144aad82f065896d2a7975791d6f73566b29f7d41a811e2",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector@sha256:4421b70be83f7e46c144aad82f065896d2a7975791d6f73566b29f7d41a811e2"
+        ],
+        "sizeBytes": 26492253
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/netd@sha256:317aa377a6a032c431482e195ed9af5caa9ad210ad1a5e4f1add745b6ca8b46e",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/netd@sha256:317aa377a6a032c431482e195ed9af5caa9ad210ad1a5e4f1add745b6ca8b46e"
+        ],
+        "sizeBytes": 26324913
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-collector@sha256:f3ae56b3050cec25b87f55c85966cb6728430ee590130425008dd50b6e0cc9ab",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector@sha256:f3ae56b3050cec25b87f55c85966cb6728430ee590130425008dd50b6e0cc9ab"
+        ],
+        "sizeBytes": 26293969
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/gke-metrics-collector@sha256:2ed689dcefc423f4a175d3e427346f85b383fbe946caa2bb5441d2dc43c3211e",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector@sha256:2ed689dcefc423f4a175d3e427346f85b383fbe946caa2bb5441d2dc43c3211e"
+        ],
+        "sizeBytes": 26291993
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/cilium/hubble-relay@sha256:ea566b13fe4745b98df014da8ea1365ab45a9aaae9c781c0fdd67bf117885863",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/cilium/hubble-relay@sha256:ea566b13fe4745b98df014da8ea1365ab45a9aaae9c781c0fdd67bf117885863"
+        ],
+        "sizeBytes": 23164099
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/nvidia-partition-gpu@sha256:32aa6ad0b8faf2dbbd4ba0e12b37fdabc2e2a39136c5d3058679c04b2e54f98e",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/nvidia-partition-gpu@sha256:32aa6ad0b8faf2dbbd4ba0e12b37fdabc2e2a39136c5d3058679c04b2e54f98e"
+        ],
+        "sizeBytes": 21392849
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/ip-masq-agent@sha256:11cf68731522f1a5cc6e48ac88094dc02374b5d6598dfae24eef2201aa67d1db",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/ip-masq-agent@sha256:11cf68731522f1a5cc6e48ac88094dc02374b5d6598dfae24eef2201aa67d1db"
+        ],
+        "sizeBytes": 19315330
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/gke-distroless/bash@sha256:6932cae5fba1e02cd6b8e8ed699f32633f9ddff3641d1b6da6b5e952d0fa04ec"
+        ],
+        "sizeBytes": 18866468
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/egress-nat-controller@sha256:5a6c0ad88e00196259d45cbe00ae936560505900b007d1ffa55f8d153d29394b",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/egress-nat-controller@sha256:5a6c0ad88e00196259d45cbe00ae936560505900b007d1ffa55f8d153d29394b"
+        ],
+        "sizeBytes": 16766993
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release-staging/gke-release-staging/netd-init@sha256:3e7115501e35f566926bed9d66bd6bfe113a653fb9119af2539efb50efe99a52",
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/netd-init@sha256:3e7115501e35f566926bed9d66bd6bfe113a653fb9119af2539efb50efe99a52"
+        ],
+        "sizeBytes": 16683024
+      },
+      {
+        "names": [
+          "us-central1-artifactregistry.gcr.io/gke-release/gke-release/csi-node-driver-registrar@sha256:5ce3855f8fd3bb8a3a0709dbb43fe2ba3ca578972f01f4b1104072b8b8b7a2ff"
+        ],
+        "sizeBytes": 15759803
+      }
+    ],
+    "nodeInfo": {
+      "architecture": "amd64",
+      "bootID": "a017f7ae-74c7-4114-b92d-b44090484cce",
+      "containerRuntimeVersion": "containerd://2.2.7",
+      "kernelVersion": "6.12.110+",
+      "kubeProxyVersion": "",
+      "kubeletVersion": "v1.36.4-gke.2377000",
+      "machineID": "d9c95ed35e0e0b3ff4d1c3a911d00fb7",
+      "operatingSystem": "linux",
+      "osImage": "Container-Optimized OS from Google",
+      "systemUUID": "d9c95ed3-5e0e-0b3f-f4d1-c3a911d00fb7"
+    },
+    "runtimeHandlers": [
+      {
+        "features": {
+          "recursiveReadOnlyMounts": true,
+          "userNamespaces": true
+        },
+        "name": ""
+      },
+      {
+        "features": {
+          "recursiveReadOnlyMounts": true,
+          "userNamespaces": true
+        },
+        "name": "runc"
+      }
+    ]
+  }
+}
