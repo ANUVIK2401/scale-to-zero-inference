@@ -30,3 +30,35 @@ cd ~/Documents/Projects/scale-to-zero-inference && git push -u origin main
 ```
 
 Then say "continue"; Claude checks CI (T0.9).
+
+## G1 / Cloud Run GPU: owner-only create and delete commands
+
+The repo's `.claude/settings.json` denies `gcloud * create *` and `gcloud * delete *`, so these run by hand.
+Project `project-906be6f7-8479-464b-a26`, region `europe-west1`.
+
+### Teardown (run when the Cloud Run GPU work is finished)
+
+```bash
+P=project-906be6f7-8479-464b-a26
+gcloud run services delete s2z-vllm --region=europe-west1 --project=$P --quiet
+# Only if E2a/E2b below were run:
+gcloud storage rm -r gs://s2z-weights-${P: -12} --project=$P
+gcloud artifacts repositories delete s2z-cloudrun --location=europe-west1 --project=$P --quiet
+# Proof: only cloud-run-source-deploy (us-central1) may remain.
+gcloud run services list --project=$P
+gcloud storage buckets list --project=$P --format="value(name)"
+gcloud artifacts repositories list --project=$P
+```
+
+Until then the service is left at manual scaling 0 (`--scaling=0`), which runs no instances and bills no GPU time.
+
+### Optional: enable E2a (weights on a Cloud Storage volume) and E2b (weights baked into the image)
+
+```bash
+P=project-906be6f7-8479-464b-a26; B=s2z-weights-${P: -12}
+gcloud storage buckets create gs://$B --location=europe-west1 --uniform-bucket-level-access --project=$P
+gcloud artifacts repositories create s2z-cloudrun --repository-format=docker --location=europe-west1 --project=$P
+```
+
+Then Claude can run `deploy/cloudrun/gcs.cloudbuild.yaml` and `deploy/cloudrun/baked.cloudbuild.yaml` and
+`tools/cloudrun_bench.py cold --experiment e2a --variant gcs` / `--experiment e2b --variant baked`.
