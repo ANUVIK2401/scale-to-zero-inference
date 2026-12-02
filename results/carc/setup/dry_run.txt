@@ -1,0 +1,46 @@
+
+[carc/config.sh]
+module load apptainer/1.5.5
+vLLM docker://vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6 -> /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif
+Redis docker://redis@sha256:4912adf5f3be2530b117c7d7729330e457da2f5cfb1d99d38743141735ca1e9d -> /scratch1/athota/s2z-carc-w3/images/redis-7.4.6-alpine.sif
+Model Qwen/Qwen3-8B-AWQ@4da05a8edb55c6046cce958586c33b61da07bb79 (Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79)
+Project /project2/xiangren_1987/athota/s2z-carc-w3
+Scratch /scratch1/athota/s2z-carc-w3
+
+[carc/job_common.sh]
+module load apptainer/1.5.5
+nvidia-smi -i SLURM_JOB_GPUS --query-gpu=uuid --format=csv\,noheader
+apptainer run --nv --cleanenv --no-mount home --bind /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:/project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:ro\,/tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX --env CUDA_VISIBLE_DEVICES=slurm-gpu --env HF_HUB_OFFLINE=1\,TRANSFORMERS_OFFLINE=1\,VLLM_NO_USAGE_STATS=1 --env HF_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/hf\,VLLM_CACHE_ROOT=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/vllm\,XDG_CACHE_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif --model /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79 --served-model-name Qwen/Qwen3-8B-AWQ --host 127.0.0.1 --port PORT --max-model-len 2048 --enforce-eager --max-num-seqs 16 --gpu-memory-utilization 0.82 --dtype half --disable-log-requests
+
+[carc/setup_login_node.sh]
+module load apptainer/1.5.5
+mkdir -p /scratch1/athota/s2z-carc-w3/images /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79 /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79
+env APPTAINER_CACHEDIR=/scratch1/athota/s2z-carc-w3/apptainer-cache APPTAINER_TMPDIR=/scratch1/athota/s2z-carc-w3/apptainer-tmp
+apptainer pull /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif docker://vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6
+apptainer pull /scratch1/athota/s2z-carc-w3/images/redis-7.4.6-alpine.sif docker://redis@sha256:4912adf5f3be2530b117c7d7729330e457da2f5cfb1d99d38743141735ca1e9d
+curl --fail --location https://huggingface.co/Qwen/Qwen3-8B-AWQ/resolve/4da05a8edb55c6046cce958586c33b61da07bb79/\{model-file\}
+sha256sum config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json model.safetensors.index.json model-00001-of-00002.safetensors model-00002-of-00002.safetensors
+cp /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79/\{model-file\} /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79/
+sha256sum --check SHA256SUMS
+
+[carc/model_load.sbatch]
+module load apptainer/1.5.5
+mkdir -p /scratch1/athota/s2z-carc-w3/results/carc/e1c/JOBID /scratch1/athota/s2z-carc-w3/results/carc/e2c/JOBID /tmp/s2z-carc-JOBID.XXXXXXXX/model
+cp -R /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79/. /tmp/s2z-carc-JOBID.XXXXXXXX/model/
+Measure copy wall time, then run three fresh processes per tier.
+python3 carc/measure_start.py --port PORT --model Qwen/Qwen3-8B-AWQ --log vllm.log -- apptainer run --nv --cleanenv --no-mount home --bind /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:/project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:ro\,/tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX --env CUDA_VISIBLE_DEVICES=slurm-gpu --env HF_HUB_OFFLINE=1\,TRANSFORMERS_OFFLINE=1\,VLLM_NO_USAGE_STATS=1 --env HF_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/hf\,VLLM_CACHE_ROOT=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/vllm\,XDG_CACHE_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif --model /project2/xiangren_1987/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79 --served-model-name Qwen/Qwen3-8B-AWQ --host 127.0.0.1 --port PORT --max-model-len 2048 --enforce-eager --max-num-seqs 16 --gpu-memory-utilization 0.82 --dtype half --disable-log-requests
+python3 carc/measure_start.py --port PORT --model Qwen/Qwen3-8B-AWQ --log vllm.log -- apptainer run --nv --cleanenv --no-mount home --bind /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:/scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:ro\,/tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX --env CUDA_VISIBLE_DEVICES=slurm-gpu --env HF_HUB_OFFLINE=1\,TRANSFORMERS_OFFLINE=1\,VLLM_NO_USAGE_STATS=1 --env HF_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/hf\,VLLM_CACHE_ROOT=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/vllm\,XDG_CACHE_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif --model /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79 --served-model-name Qwen/Qwen3-8B-AWQ --host 127.0.0.1 --port PORT --max-model-len 2048 --enforce-eager --max-num-seqs 16 --gpu-memory-utilization 0.82 --dtype half --disable-log-requests
+python3 carc/measure_start.py --port PORT --model Qwen/Qwen3-8B-AWQ --log vllm.log -- apptainer run --nv --cleanenv --no-mount home --bind /tmp/s2z-carc-JOBID.XXXXXXXX/model:/tmp/s2z-carc-JOBID.XXXXXXXX/model:ro\,/tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX --env CUDA_VISIBLE_DEVICES=slurm-gpu --env HF_HUB_OFFLINE=1\,TRANSFORMERS_OFFLINE=1\,VLLM_NO_USAGE_STATS=1 --env HF_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/hf\,VLLM_CACHE_ROOT=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/vllm\,XDG_CACHE_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif --model /tmp/s2z-carc-JOBID.XXXXXXXX/model --served-model-name Qwen/Qwen3-8B-AWQ --host 127.0.0.1 --port PORT --max-model-len 2048 --enforce-eager --max-num-seqs 16 --gpu-memory-utilization 0.82 --dtype half --disable-log-requests
+Write /scratch1/athota/s2z-carc-w3/results/carc/e1c/JOBID/timings.csv and /scratch1/athota/s2z-carc-w3/results/carc/e2c/JOBID/{copy.csv,timings.csv}
+
+[carc/vllm_e2e.sbatch]
+module load apptainer/1.5.5
+mkdir -p /scratch1/athota/s2z-carc-w3/results/carc/e5/JOBID /tmp/s2z-carc-JOBID.XXXXXXXX/redis
+setsid apptainer exec --cleanenv --no-mount home --bind /tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX /scratch1/athota/s2z-carc-w3/images/redis-7.4.6-alpine.sif redis-server --bind 127.0.0.1 --port REDIS_PORT --dir /tmp/s2z-carc-JOBID.XXXXXXXX/redis --appendonly yes --save ''
+setsid env REDIS_URL=redis://127.0.0.1:REDIS_PORT LISTEN_ADDR=127.0.0.1:GATEWAY_PORT MAX_QUEUE=256 /scratch1/athota/s2z-carc-w3/bin/gateway
+nvidia-smi -i GPU_UUID --query-gpu=timestamp\,utilization.gpu --format=csv --loop-ms=1000
+setsid apptainer run --nv --cleanenv --no-mount home --bind /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:/scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79:ro\,/tmp/s2z-carc-JOBID.XXXXXXXX:/tmp/s2z-carc-JOBID.XXXXXXXX --env CUDA_VISIBLE_DEVICES=slurm-gpu --env HF_HUB_OFFLINE=1\,TRANSFORMERS_OFFLINE=1\,VLLM_NO_USAGE_STATS=1 --env HF_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/hf\,VLLM_CACHE_ROOT=/tmp/s2z-carc-JOBID.XXXXXXXX/cache/vllm\,XDG_CACHE_HOME=/tmp/s2z-carc-JOBID.XXXXXXXX/cache /scratch1/athota/s2z-carc-w3/images/vllm-v0.10.2.sif --model /scratch1/athota/s2z-carc-w3/models/Qwen3-8B-AWQ-4da05a8edb55c6046cce958586c33b61da07bb79 --served-model-name Qwen/Qwen3-8B-AWQ --host 127.0.0.1 --port VLLM_PORT --max-model-len 2048 --enforce-eager --max-num-seqs 16 --gpu-memory-utilization 0.82 --dtype half --disable-log-requests
+setsid env REDIS_URL=redis://127.0.0.1:REDIS_PORT LISTEN_ADDR=127.0.0.1:WORKER_PORT BACKEND_URL=http://127.0.0.1:VLLM_PORT BACKEND_HEALTH_PATH=/health BACKEND_KIND=vllm WORKER_ENV=carc MODEL=Qwen/Qwen3-8B-AWQ WORKER_ID=carc-JOBID WORKER_CONCURRENCY=8 WORKER_PREFETCH=8 /scratch1/athota/s2z-carc-w3/bin/worker
+python3 carc/load_test.py --url http://127.0.0.1:GATEWAY_PORT --backend-health http://127.0.0.1:VLLM_PORT/health --burst 200 --seed 42 --idle-seconds 10 --out /scratch1/athota/s2z-carc-w3/results/carc/e5/JOBID
+python3 carc/gpu_busy.py /scratch1/athota/s2z-carc-w3/results/carc/e5/JOBID/gpu_samples.csv
+Capture gateway and worker metrics, then stop all services.

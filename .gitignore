@@ -31,3 +31,4 @@ results/**/*.tmp
 .env
 .env.*
 .DS_Store
+carc/.w3-tools/

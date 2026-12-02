@@ -1,0 +1,5 @@
+2026-11-28T22:38:37-08:00
+a100 00:20:00 sbatch: Job 15082362 to start at 2026-12-07T12:37:32 a using 8 processors on nodes b05-12 in partition gpu
+a100 01:00:00 sbatch: Job 15082363 to start at 2026-12-07T12:37:32 a using 8 processors on nodes b05-12 in partition gpu
+a40 00:20:00 sbatch: Job 15082364 to start at 2026-12-07T12:32:51 a using 8 processors on nodes a02-06 in partition gpu
+a40 01:00:00 sbatch: Job 15082365 to start at 2026-12-07T12:32:51 a using 8 processors on nodes a02-06 in partition gpu

@@ -88,6 +88,19 @@ Exit: dashboards live; profiler prints phases on kind.
 ## Phase 4: CARC GPU (Dec 7 to 10)
 Exit: results/carc/ filled.
 
+Status (2026-12-02): scripts, static binaries, collector and runbook are on branch prep/carc. CARC job history (from docs/carc_report.md and the owner's Nov 29 notes):
+
+| Job ID | Name | Partition | Submitted / moved | Last known state | Reason |
+|---|---|---|---|---|---|
+| 15093487 | model_load | debug (gpu:a40:1) | submitted 2026-11-29 10:42 PST | PENDING | ReqNodeNotAvail, UnavailableNodes:d05-[41-42] |
+| 15093488 | vllm_e2e | debug (gpu:a40:1) | submitted 2026-11-29 10:42 PST | PENDING | Dependency (afterany:15093487) |
+| 15107186 | model_load | gpu (A40) | moved from debug 2026-11-29 17:47 | not verified | owner-reported resubmission |
+| 15107187 | vllm_e2e | gpu (A40) | moved from debug 2026-11-29 17:47 | not verified | owner-reported resubmission |
+
+2026-12-01: `carc` alias failed to resolve and `carc-xfer` needed Duo (see docs/carc_report.md). 2026-12-02: `sacct` check not run (ssh not permitted in this session), so CARC was recorded as unreachable. No job was cancelled.
+
+CARC state: runbook ready, not yet run. No benchmark results exist under results/carc/ (only setup/ evidence). The project is finished on GKE results; CARC GPU runs are optional.
+
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
 | T4.1 | carc/run_on_carc.md (VPN, noderes, GPU choice, apptainer module, account) | P8.1 | file exists, commands checked against CARC docs | [ ] | |
@@ -169,7 +182,7 @@ Exit: all GKE results captured; dashboards recorded.
 
 ## Open issues
 
-- None yet.
+- 2026-12-02 CARC GPU runs not completed; E4 deferred. Jobs 15093487/15093488 (debug) were moved to gpu A40 as 15107186/15107187 on 2026-11-29; state unverified. Collect with carc/collect_results.sh if they complete.
 - 2026-11-29 GKE smoke: local kind (`s2z-local-control-plane`) publishes 127.0.0.1:18080, so `kubectl port-forward 18080` bound only [::1] and the profiler reached the kind gateway. Use `--address 127.0.0.1 ... 28080:8080` and `BASE_URL=http://127.0.0.1:28080` for GKE, and update `tools/gke_run.md` before E1.
 - 2026-11-29 E1 vs E2a: the baked image cut model load by 8502 ms at the median but added 6279 ms of image pull (3.78 GB versus 3.39 GB compressed), so the median total fell only 8825 ms (4.5%), inside E1's own 183216 to 197584 ms spread. E2a run `20261129T210019Z-b067301c` was slow in node provisioning (81000 ms) and image pull (114433 ms), which sets the E2a max. n=5 per arm, so no significance claim. `tools/analyze.py` reads warm/cold burst CSVs, not phase tables, so `tools/summarize_cold_start.py` produced the per-phase comparison. Runs were driven by `tools/gke_trials.sh`. The worker Deployment was set back to the stock Ollama image after E2a and the worker pool is at 0 nodes.
 - 2026-11-29 GKE: trial credit not checked this session (billing console is owner-only); add a row to the Trial credit log.
