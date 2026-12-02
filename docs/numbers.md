@@ -120,3 +120,69 @@ The primer finished 1 job. The measured run used seed 42 and paused for 600 seco
 The observation window began after the primer and covered both bursts and the idle interval. Its 172 capacity samples produced 642.787 ready replica-seconds and 1266.118 node-seconds. [summary.json](../results/gke/e5/20261129T222421Z-021af08b/summary.json) · [metrics.csv](../results/gke/e5/20261129T222421Z-021af08b/metrics.csv)
 
 After the reset, the worker pool had 0 Kubernetes nodes and 0 worker VMs. The deployment had 0 desired replicas, 0 ready replicas, and 0 worker pods. [reset.log](../results/gke/e5/20261129T222421Z-021af08b/reset.log) · [final-capacity.csv](../results/gke/e5/20261129T222421Z-021af08b/final-capacity.csv) · [final-managed-group.json](../results/gke/e5/20261129T222421Z-021af08b/final-managed-group.json) · [final-managed-instances.json](../results/gke/e5/20261129T222421Z-021af08b/final-managed-instances.json)
+
+## Write-up number index
+
+Every number in README.md, docs/results.md and docs/blog.md, with its source. Check is empty when the value appears literally in the source; otherwise it names how the value is derived. Rows marked "not a result" are configuration defaults, API status codes or job IDs.
+
+| Value | Meaning | Source | Check |
+|---|---|---|---|
+| 0 | lost, duplicates, dead jobs in GKE E3 | `results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json` |  |
+| 1 | excluded E2b-stock attempt; 1 worker VM deleted | `results/gke/e2/summary.md` |  |
+| 2 | Phase 1 runs (2 folders) | `results/local/phase1` | `count_dirs` |
+| 3 | local E1 accepted runs (3 folders); GKE E3 scenarios; local smoke peak replicas | `results/local/e1` | `count_dirs` |
+| 3.39 | stock Ollama image size in GB | `results/gke/images/93de1c8d6449-20261129193412/images.json` | `3392767881/1e9` |
+| 4 | local E1 attempts (3 accepted + 1 rejected) | `results/local/e1-rejected` | `count_dirs+3` |
+| 4.5 | E2a vs E1 median change, percent | `results/gke/e2/summary.md` | `(194981-186156)/194981*100` |
+| 5 | accepted runs per GKE E1/E2 variant | `results/gke/e2/summary.md` |  |
+| 6 | E2b-stock attempts | `results/gke/e2/summary.md` |  |
+| 25 | worker pods force-deleted in GKE E3 kill | `results/gke/e3/kill/20261129T213512Z-e316b3d2/actions.json` | `len_json` |
+| 30 | SYNC_TIMEOUT default seconds (config, not a result) | `crates/common/src/config.rs` |  |
+| 32 | token cap in GKE E3 | `results/gke/e3/kill/20261129T213512Z-e316b3d2/settings.json` |  |
+| 42 | seed | `results/gke/e3/kill/20261129T213512Z-e316b3d2/settings.json` |  |
+| 42.9 | E2b-baked vs E1 median reduction, percent | `results/gke/e2/summary.md` | `(194981-111325)/194981*100` |
+| 50 | jobs per E5 burst; local smoke jobs | `results/gke/e5/20261129T222421Z-021af08b/settings.json` |  |
+| 100 | jobs per Phase 1 run | `results/local/phase1/20261129T063527Z-73bd799e/outcome.json` |  |
+| 200 | jobs per E3 scenario | `results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json` |  |
+| 202 | HTTP status for accepted job (API, not a result) | `crates/gateway/src` | `http:ACCEPTED` |
+| 429 | HTTP status for full queue (API, not a result) | `crates/gateway/src` | `http:TOO_MANY_REQUESTS` |
+| 600 | E5 idle seconds; also 3 x 200 E3 jobs | `results/gke/e5/20261129T222421Z-021af08b/settings.json` |  |
+| 1000 | MAX_QUEUE default (config, not a result) | `crates/common/src/config.rs` |  |
+| 2115 | local smoke KEDA activation ms | `results/local/smoke/20261129T064354Z-70dc6f24/outcome.json` |  |
+| 2512 | E2a backend ready to first token median ms | `results/gke/e2/summary.md` |  |
+| 2703 | E1 backend ready to first token median ms | `results/gke/e2/summary.md` |  |
+| 4829 | E2b-stock image pull median ms | `results/gke/e2/summary.md` |  |
+| 4881 | E2b-stock backend ready to first token median ms | `results/gke/e2/summary.md` |  |
+| 6120 | local E1 median ms | `results/local/e1/20261129T065502Z-01e18022/outcome.json` |  |
+| 6541 | local E1 max ms | `results/local/e1/20261129T065411Z-941968b0/outcome.json` |  |
+| 7415 | E2a model load median ms | `results/gke/e2/summary.md` |  |
+| 7701 | E2b-baked image pull median ms | `results/gke/e2/summary.md` |  |
+| 9818 | E2b-baked backend ready to first token median ms | `results/gke/e2/summary.md` |  |
+| 13379 | E2b-baked model load median ms | `results/gke/e2/summary.md` |  |
+| 15917 | E1 model load median ms | `results/gke/e2/summary.md` |  |
+| 29704 | E2b-stock model load median ms | `results/gke/e2/summary.md` |  |
+| 41806 | E5 warm TTFT p50 ms | `results/gke/e5/20261129T222421Z-021af08b/summary.json` |  |
+| 64000 | E1 and E2a node provisioning median ms | `results/gke/e2/summary.md` |  |
+| 68000 | E2b node provisioning median ms | `results/gke/e2/summary.md` |  |
+| 78051.45 | E5 warm TTFT p95 ms | `results/gke/e5/20261129T222421Z-021af08b/summary.json` |  |
+| 94352 | E1 image pull median ms | `results/gke/e2/summary.md` |  |
+| 100000 | STREAM_MAXLEN default (config, not a result) | `crates/common/src/config.rs` | `literal:100_000` |
+| 100631 | E2a image pull median ms | `results/gke/e2/summary.md` |  |
+| 111325 | E2b-baked enqueue to first token median ms | `results/gke/e2/summary.md` |  |
+| 115705 | E2b-stock enqueue to first token median ms | `results/gke/e2/summary.md` |  |
+| 117277 | E2b-stock enqueue to first token max ms | `results/gke/e2/summary.md` |  |
+| 150544 | E2b-baked enqueue to first token max ms | `results/gke/e2/summary.md` |  |
+| 186156 | E2a enqueue to first token median ms | `results/gke/e2/summary.md` |  |
+| 193067 | excluded E2b-stock attempt ms | `results/gke/e2/summary.md` |  |
+| 194981 | E1 enqueue to first token median ms | `results/gke/e2/summary.md` |  |
+| 197584 | E1 enqueue to first token max ms | `results/gke/e2/summary.md` |  |
+| 211441 | E2a enqueue to first token max ms | `results/gke/e2/summary.md` |  |
+| 242158 | E5 cold TTFT p50 ms | `results/gke/e5/20261129T222421Z-021af08b/summary.json` |  |
+| 271144.1 | E5 cold TTFT p95 ms | `results/gke/e5/20261129T222421Z-021af08b/summary.json` |  |
+| 15107186 | CARC job ID (not a result) | `docs/carc_report.md` |  |
+| 15107187 | CARC job ID (not a result) | `docs/carc_report.md` |  |
+| 30767287 | gateway image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+| 31410999 | worker image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+| 3392767881 | stock Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+| 3777858386 | baked Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+| 20261129193412 | GKE image tag suffix | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
