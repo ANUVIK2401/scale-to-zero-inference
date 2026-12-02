@@ -1,5 +1,20 @@
 # W3 CARC GPU report
 
+## Status
+
+CARC job history (from docs/carc_report.md and the owner's Nov 29 notes):
+
+| Job ID | Name | Partition | Submitted / moved | Last known state | Reason |
+|---|---|---|---|---|---|
+| 15093487 | model_load | debug (gpu:a40:1) | submitted 2026-11-29 10:42 PST | PENDING | ReqNodeNotAvail, UnavailableNodes:d05-[41-42] |
+| 15093488 | vllm_e2e | debug (gpu:a40:1) | submitted 2026-11-29 10:42 PST | PENDING | Dependency (afterany:15093487) |
+| 15107186 | model_load | gpu (A40) | moved from debug 2026-11-29 17:47 | not verified | owner-reported resubmission |
+| 15107187 | vllm_e2e | gpu (A40) | moved from debug 2026-11-29 17:47 | not verified | owner-reported resubmission |
+
+2026-12-01: `carc` alias failed to resolve and `carc-xfer` needed Duo (see docs/carc_report.md). 2026-12-02: `sacct` check not run (ssh not permitted in this session), so CARC was recorded as unreachable. No job was cancelled.
+
+CARC state: runbook ready, not yet run. No benchmark results exist under results/carc/ (only setup/ evidence). The project is finished on GKE results; CARC GPU runs are optional.
+
 ## Discovery and run plan
 
 | Item | Observed |
@@ -111,3 +126,11 @@ The collector uses `ssh carc-xfer` and places the output in `results/carc/e1c/15
 The CARC Python benchmark suite passed all 20 tests. Shell syntax, dry runs, and ShellCheck passed. A repeat mutation check on cached copies killed 33 of 46 mutations. Python line coverage matched the previous check. The first `sfk-test` run reproduced the missing SDK path in `.cargo/config.toml:5`. With `SDKROOT` set to the installed SDK and the cached test target reused, `sfk-test` exited 0. Its worker integration result was `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.04s`.
 
 The collector passed Bash syntax, ShellCheck, and seven fixture tests with mock SSH and real tar archives. The tests cover dry run, all output mappings, retry, local conflicts, interrupted SSH after a complete archive, a failed benchmark with only Slurm output, and invalid job IDs. The dry-run test caught a mutation that enabled the transfer. The final `sfk-test` run exited 0 with the installed SDK and reported `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.05s` for the worker integration suite.
+
+## December 1 scheduling check
+
+**BLOCKED.** At about 10:02 PST, the `carc` alias exited with status 255 because `discovery.usc.edu` did not resolve. The `carc-xfer` alias reached the SSH server, which advertised Duo and returned `Permission denied (publickey,password)` in batch mode. No live reservation, partition, accounting, or queue output was available. The connection-loss rule stopped this check before any new submission, cancellation, or change to a queued job.
+
+The last recorded jobs are the A40 debug jobs `15093487` and `15093488`. Their November 29 forecasts are in the queue handoff above. Their current state, any December 1 maintenance reservation, and all fresh 20-minute or debug forecasts remain unverified.
+
+The pinned workload uses Qwen3-8B-AWQ. The vLLM v0.10.2 hardware matrix excludes AWQ on Volta (V100, compute capability 7.0). The older vLLM v0.8.5 installation guide lists V100 for general CUDA use. That hardware listing does not establish support for this AWQ checkpoint. The image and model pins were preserved. [vLLM v0.10.2 quantization matrix](https://docs.vllm.ai/en/v0.10.2/features/quantization/) · [vLLM v0.8.5 CUDA requirements](https://docs.vllm.ai/en/v0.8.5/getting_started/installation/gpu.html)
