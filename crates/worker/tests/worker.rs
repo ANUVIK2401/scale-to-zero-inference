@@ -198,6 +198,49 @@ async fn server_error_is_reclaimed_and_retried() {
 }
 
 #[tokio::test]
+async fn scale_up_429_is_retried_in_place_without_new_attempt() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let backend = fake_backend(vec![
+        Mode::Status(429),
+        Mode::Status(429),
+        Mode::Ok { delay_ms: 0 },
+    ])
+    .await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.visibility_timeout = Duration::from_secs(30)
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "cold").await;
+    assert!(wait_status(&mut con, "cold", "done").await);
+    let attempts: u32 = con.hget(keys::job("cold"), "attempts").await.unwrap();
+    assert_eq!(
+        attempts, 1,
+        "429 while scaling up must not consume an attempt"
+    );
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn persistent_429_is_retryable_not_failed() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let backend = fake_backend(vec![Mode::Status(429)]).await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.request_timeout = Duration::from_millis(1500);
+        c.max_attempts = 2;
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "busy").await;
+    assert!(wait_status(&mut con, "busy", "dead").await);
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+}
+
+#[tokio::test]
 async fn persistent_errors_go_to_dlq_after_max_attempts() {
     let Some(mut con) = test_redis().await else {
         return;

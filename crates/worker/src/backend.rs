@@ -11,6 +11,8 @@ use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 const HEALTH_POLL: Duration = Duration::from_millis(500);
+/// Pause between retries while a scale-from-zero backend answers 429.
+const SCALE_UP_RETRY: Duration = Duration::from_secs(1);
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum BackendError {
@@ -115,12 +117,24 @@ pub async fn stream_chat(
         "{}/v1/chat/completions",
         cfg.backend_url.trim_end_matches('/')
     );
-    let resp = with_auth(http.post(url).json(&body), cfg)?
-        .send()
-        .await
-        .map_err(|e| BackendError::Retryable(e.to_string()))?;
+    // Cloud Run answers 429 ("waiting too long for an available instance") while a GPU
+    // instance boots; keep asking within REQUEST_TIMEOUT so the cold start does not cost an attempt.
+    let deadline = std::time::Instant::now() + cfg.request_timeout;
+    let resp = loop {
+        let resp = with_auth(http.post(&url).json(&body), cfg)?
+            .send()
+            .await
+            .map_err(|e| BackendError::Retryable(e.to_string()))?;
+        if resp.status() != reqwest::StatusCode::TOO_MANY_REQUESTS
+            || std::time::Instant::now() + SCALE_UP_RETRY >= deadline
+        {
+            break resp;
+        }
+        tracing::info!("backend 429, waiting for it to scale up");
+        tokio::time::sleep(SCALE_UP_RETRY).await;
+    };
     let status = resp.status();
-    if status.is_client_error() {
+    if status.is_client_error() && status != reqwest::StatusCode::TOO_MANY_REQUESTS {
         let text = resp.text().await.unwrap_or_default();
         return Err(BackendError::Client(
             status.as_u16(),
