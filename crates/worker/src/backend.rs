@@ -83,6 +83,20 @@ pub fn build_client(cfg: &WorkerConfig) -> reqwest::Result<reqwest::Client> {
         .build()
 }
 
+/// Attach `Authorization: Bearer` when BACKEND_BEARER_TOKEN(_FILE) is set.
+pub fn with_auth(
+    req: reqwest::RequestBuilder,
+    cfg: &WorkerConfig,
+) -> Result<reqwest::RequestBuilder, BackendError> {
+    match &cfg.backend_auth {
+        None => Ok(req),
+        Some(a) => a
+            .token()
+            .map(|t| req.bearer_auth(t))
+            .map_err(|e| BackendError::Retryable(format!("bearer token: {e}"))),
+    }
+}
+
 /// Stream one chat completion and collect the output.
 pub async fn stream_chat(
     http: &reqwest::Client,
@@ -101,9 +115,7 @@ pub async fn stream_chat(
         "{}/v1/chat/completions",
         cfg.backend_url.trim_end_matches('/')
     );
-    let resp = http
-        .post(url)
-        .json(&body)
+    let resp = with_auth(http.post(url).json(&body), cfg)?
         .send()
         .await
         .map_err(|e| BackendError::Retryable(e.to_string()))?;
@@ -135,7 +147,10 @@ pub async fn stream_chat(
 async fn is_ready(http: &reqwest::Client, cfg: &WorkerConfig) -> bool {
     let base = cfg.backend_url.trim_end_matches('/');
     let health = format!("{base}{}", cfg.backend_health_path);
-    let healthy = matches!(http.get(health).send().await, Ok(r) if r.status().is_success());
+    let Ok(req) = with_auth(http.get(health), cfg) else {
+        return false;
+    };
+    let healthy = matches!(req.send().await, Ok(r) if r.status().is_success());
     if !healthy || cfg.backend_kind != BackendKind::Ollama {
         return healthy;
     }
@@ -191,6 +206,28 @@ mod tests {
         assert_eq!(acc.output, "Hello");
         assert_eq!((acc.prompt_tokens, acc.completion_tokens), (31, 5));
         assert!(acc.first_token_at.is_some());
+    }
+
+    #[test]
+    fn with_auth_sets_bearer_header() {
+        let mut cfg = WorkerConfig::from_lookup(&|_| None).unwrap();
+        let http = reqwest::Client::new();
+        let req = with_auth(http.get("http://x/health"), &cfg)
+            .unwrap()
+            .build()
+            .unwrap();
+        assert!(req.headers().get("authorization").is_none());
+        cfg.backend_auth = Some(crate::config::BackendAuth::Token("tok".into()));
+        let req = with_auth(http.get("http://x/health"), &cfg)
+            .unwrap()
+            .build()
+            .unwrap();
+        assert_eq!(req.headers()["authorization"], "Bearer tok");
+        cfg.backend_auth = Some(crate::config::BackendAuth::File("/nonexistent/s2z".into()));
+        assert!(matches!(
+            with_auth(http.get("http://x/health"), &cfg),
+            Err(BackendError::Retryable(_))
+        ));
     }
 
     #[test]
