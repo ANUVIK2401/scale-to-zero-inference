@@ -1,0 +1,37 @@
+{
+  "args": [
+    "--model=Qwen/Qwen2.5-1.5B-Instruct",
+    "--dtype=float16",
+    "--max-model-len=4096",
+    "--served-model-name=qwen2.5-1.5b",
+    "--enforce-eager"
+  ],
+  "burst1": {
+    "done": 27,
+    "jobs": 50,
+    "p50_ms": 1143211,
+    "p95_ms": 1188391
+  },
+  "burst1_end_ms": 1796279327462,
+  "burst2": {
+    "done": 45,
+    "jobs": 50,
+    "p50_ms": 130837,
+    "p95_ms": 134831
+  },
+  "burst2_cold": true,
+  "deploy_done_ms": 1796278100048,
+  "deploy_started_ms": 1796277904484,
+  "image": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+  "image_digest": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+  "instance_start_times_ms": [
+    1796278126077,
+    1796279090038,
+    1796280527699,
+    1796281490049
+  ],
+  "revision": "s2z-vllm-b-e5-1203060504",
+  "window_end_ms": 1796281727567,
+  "window_start_ms": 1796278127416,
+  "zero_at_ms": 1796278107374
+}
