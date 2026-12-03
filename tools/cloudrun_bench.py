@@ -369,7 +369,8 @@ def cmd_e3(args: argparse.Namespace, tokens: TokenFile) -> Path:
     rows = collect_jobs(session, GATEWAY, ids, args.timeout, observe=observe)
     write_rows(run / "jobs.csv", rows)
     write_rows(run / "replacements.csv", replaced, list(replaced[0]) if replaced else ["at_done"])
-    counts = {s: sum(r["status"] == s for r in rows) for s in ("done", "failed", "dead", "lost", "unresolved")}
+    counts = {s: sum(r["status"] == s for r in rows) for s in ("done", "failed", "dead", "lost")}
+    counts["unresolved"] = len(rows) - sum(counts.values())  # queued or running when collection stopped
     summary = {"accepted": len(ids), "unique_ids": len(set(ids)), **counts,
                "redelivered": sum(int(r.get("attempts") or 0) > 1 for r in rows), "replacements": len(replaced)}
     write_json(run / "summary.json", summary)
@@ -411,8 +412,19 @@ def cmd_e7(args: argparse.Namespace, tokens: TokenFile) -> Path:
 
 def cmd_billing(args: argparse.Namespace, tokens: TokenFile) -> Path | None:
     token = sh("gcloud", "auth", "print-access-token").strip()
-    secs = billable_seconds(args.start_ms, args.end_ms or int(time.time() * 1000), token)
-    print(json.dumps({"billable_instance_seconds": secs, "gpu_hours": round(secs / 3600, 3)}), flush=True)
+    end_ms = args.end_ms or int(time.time() * 1000)
+    secs = billable_seconds(args.start_ms, end_ms, token)
+    wall = (end_ms - args.start_ms) / 1000
+    # E4: computed from list prices, not read from a bill. 8 vCPU + 32 GiB + 1 L4, prices fetched 2026-12-02.
+    per_s = 0.0001867 + 8 * 0.000018 + 32 * 0.000002
+    out = {"start_ms": args.start_ms, "end_ms": end_ms, "wall_seconds": wall, "billable_instance_seconds": secs,
+           "gpu_hours": round(secs / 3600, 3), "usd_per_instance_second": per_s,
+           "computed_usd_scale_to_zero": round(secs * per_s, 2), "computed_usd_always_on": round(wall * per_s, 2),
+           "label": "computed, not billed"}
+    run = new_run(RESULTS / "e4")
+    write_json(run / "billing.json", out)
+    write_json(run / "settings.json", settings(args, {"experiment": "e4"}))
+    print(json.dumps(out), flush=True)
     return None
 
 
