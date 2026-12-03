@@ -115,23 +115,17 @@ flowchart LR
   CR -.->|weights| HF[Hugging Face]
 ```
 
-Cold start, enqueue to first token, `qwen2.5-1.5b` fp16, over valid trials (ms):
-
-| Setup | Valid trials | Median | Min | Max | vLLM ready (median) |
-|---|---:|---:|---:|---:|---:|
-| E1 default (torch.compile + CUDA graphs) | 5 of 7 | 175764 | 157815 | 192122 | 173424 |
-| E2c `--enforce-eager` | 5 of 5 | 149935 | 131817 | 189861 | 147861 |
+The baked image in eager mode (E2b) had the lowest observed median enqueue-to-first-token latency at 68979 ms over 5 valid trials in europe-west1. Several other configurations had overlapping ranges. [Cloud Run cold-start comparison](docs/results.md#cloud-run-cold-starts)
 
 vLLM's own boot log (E1 medians): weight download 60.20 s, model load 62.33 s, torch.compile 30.7 s, CUDA graph capture 4.0 s, engine init 38.49 s. Eager mode removes compile and graph capture and cuts engine init to 2.0 s.
 
 Model size (E6, eager, 3 valid trials each, enqueue to first token median in ms): `qwen2.5-0.5b` 83755, `qwen2.5-1.5b` 128111, `qwen2.5-7b-awq` 200071. Weight download medians were 14.73 s, 56.36 s and 114.30 s, so download drives most of the growth.
 
-- E5 burst, idle, burst (50 jobs, 600 s idle, seed 42): burst 1 from zero p50 155269 ms, p95 159304 ms. Cloud Run kept the idle instance through the 600 s gap, so burst 2 was warm: p50 5222 ms, p95 9837 ms.
-- E3 (200 jobs, 2 revision replacements mid-burst): 200 accepted, 200 unique IDs, 196 done, 0 failed, 0 dead, 12 redelivered. 4 jobs were still running (claimed, no reply) when collection stopped.
-- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32.
-- E4 (computed, not billed): over the session window the instance was billable 21267 s (5.908 GPU-hours), $8.39 at list price, against $12.48 for an always-on instance over the same 31622 s.
-
-Not run: E2a (GCS volume) and E2b (baked image), because creating the bucket and registry repo is outside what the agent may run. The non-eager E7 run is invalid (see [docs/results.md](docs/results.md)).
+- E5 completed both 50-job bursts. The 600 s idle gap matched Cloud Run's documented maximum idle retention for GPU instances. The second burst was warm, with a p50 of 5222 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
+- E5b completed both 50-job bursts. The second burst started cold after a 1200 s gap and had a p50 of 135251 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
+- E3 completed 196 of 200 jobs in the original run, with four still running when collection stopped. The cause of those stalls is unproven. After the worker stream-timeout fix, the rerun completed 200 of 200 jobs with no lost jobs or duplicate completions. [Revision replacement results](docs/results.md#cloud-run-revision-replacement)
+- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32. The non-eager run failed the acceptance checks. [Exclusions](docs/results.md#cloud-run-exclusions)
+- E4 estimates costs from Cloud Monitoring and Cloud Run list prices, including a full development session and separate burst windows. [Cost comparison](docs/results.md#cloud-run-cost)
 
 ### CARC GPU
 
@@ -160,8 +154,7 @@ The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-
 ## Next steps
 
 1. Run the CARC GPU jobs and collect E1-C, E2-C and E5 with `carc/collect_results.sh`.
-2. Cloud Run: run E2a (GCS volume) and E2b (baked image) once the bucket and repo exist (commands in RUN_ME.md), and mirror weights off Hugging Face to avoid its rate limit.
-3. Close analyzer test gaps: `tools/analyze.py` reads burst CSVs but not phase tables, so the phase comparison used `tools/summarize_cold_start.py`.
+2. Close analyzer test gaps: `tools/analyze.py` reads burst CSVs, and `tools/summarize_cold_start.py` handles the phase comparison.
 
 ## Development
 

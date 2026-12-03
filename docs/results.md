@@ -9,27 +9,88 @@ All raw data is under `results/`. Every number here is indexed with its source f
 | local-compose | docker compose on a laptop | Ollama | qwen2.5:0.5b | Phase 1 (2 runs of 100 jobs) |
 | local-kind | kind cluster with KEDA | llm-d-inference-sim v1.2.0 (simulated tokens) | qwen2.5:0.5b (name only) | smoke, E1, E3, E5 |
 | gke | GKE Standard zonal cluster, us-central1; system pool 1x e2-standard-2; worker pool e2-standard-4, autoscaling 0 to 2 | Ollama 0.30.10 | qwen2.5:0.5b | smoke, E1, E2a, E2b, E3, E5 |
-| cloudrun-gpu | Cloud Run, europe-west1, 1x NVIDIA L4, 8 vCPU, 32 GiB, min 0, max 1; worker on a laptop | vLLM v0.10.2 | Qwen2.5 0.5B, 1.5B (fp16), 7B AWQ | E1, E2c, E3, E4, E5, E6, E7 |
+| cloudrun-gpu | Cloud Run, europe-west1, 1x NVIDIA L4, 8 vCPU, 32 GiB, min 0, max 1; worker on a laptop | vLLM v0.10.2 | Qwen2.5 0.5B, 1.5B (fp16), 7B AWQ | E1, E2a, E2b, E2c, E3, E4, E5, E5b, E6, E7 |
 | carc | USC CARC Discovery, A100 or A40 GPU | vLLM | Qwen3-8B-AWQ | runbook ready, not yet run |
 
 The GKE trial ran on CPU only. The only GPU results are from Cloud Run (L4).
 
 ## Cloud Run GPU method
 
-- Cold protocol: before each trial the driver sets manual scaling to 0, waits 15 s, switches back to `--scaling=auto` and submits the job at once. A trial is valid only when no instance existed before the job and the instance start is within 2 s of enqueue. Cloud Run sometimes starts an instance on its own after the switch; those trials are marked invalid and the driver runs until it has the target count.
-- Phases come from Cloud Run logs (instance start, container start, vLLM ready) and Redis timestamps (enqueue, first token). vLLM boot steps come from its own log lines.
-- Weights download from Hugging Face on every boot. Cloud Run's shared egress IP was rate limited by Hugging Face once (HTTP 429), which made vLLM exit; download time varies run to run.
-- E1 ran on a worker build that still pooled idle HTTP connections; the fix landed before E2c. Valid E1 trials are unaffected because each completed.
-- E4 multiplies Cloud Monitoring `billable_instance_time` by list prices (L4 $0.0001867/s, $0.000018 per vCPU-second, $0.000002 per GiB-second, fetched 2026-12-02). It is computed, not billed, and its window covers the whole session including development runs.
-- E3 summary in `summary.json` reports `unresolved: 0` because the driver did not count the `running` status; `jobs.csv` shows 4 jobs running at collection stop. The driver now counts every non-terminal job as unresolved.
-- Not run: E2a (GCS volume) and E2b (baked image). Creating the bucket and Artifact Registry repo is denied to the agent; commands are in RUN_ME.md.
+- For each cold trial, the driver sets manual scaling to zero, waits 15 s, returns to autoscaling, and submits a job immediately. A valid trial needs a completed job with a first token and an instance start within 2 s of enqueue. The driver also rejects starts before the return to autoscaling, using the same clock tolerance. The measured window starts on an already deployed revision, after image import and warmup.
+- Cloud Run logs record instance startup, container output and vLLM readiness. Redis records enqueue and first token. vLLM logs supply its own boot timings.
+- The Hugging Face variants fetch weights during startup. In one attempt Hugging Face returned HTTP 429 to Cloud Run's shared egress IP and vLLM exited.
+- E1 used a worker that pooled idle backend connections. The worker opened a fresh connection for each request before E2c.
 
-Cloud Run exclusions (kept under `results/cloudrun-gpu/*-rejected/` with a REJECTED.txt each):
+### Cloud Run cold starts
+
+Enqueue to first token for Qwen2.5-1.5B-Instruct in fp16. The median and range use valid trials.
+
+| Setup | Median (ms) | Range (ms) | Valid / attempted | Region |
+|---|---:|---:|---:|---|
+| [E1 · Hugging Face, default](../results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json) | 175764 | 157815 to 192122 | 5 of 7 | europe-west1 |
+| [E2a · GCS volume, default](../results/cloudrun-gpu/e2a/20261203T182425Z-4bb47f59/summary.json) | 165066 | 159001 to 173585 | 5 of 7 | europe-west1 |
+| [E2a · GCS volume, eager](../results/cloudrun-gpu/e2a/20261203T190301Z-699f8b80/summary.json) | 125579 | 123564 to 127333 | 5 of 7 | europe-west1 |
+| [E2b · Baked image, default](../results/cloudrun-gpu/e2b/20261203T183043Z-4bbb33e5/summary.json) | 106946 | 102855 to 143138 | 5 of 7 | europe-west1 |
+| [E2b · Baked image, eager](../results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json) | 68979 | 67135 to 69010 | 5 of 6 | europe-west1 |
+| [E2c · Hugging Face, eager](../results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json) | 149935 | 131817 to 189861 | 5 of 5 | europe-west1 |
+| [Best measured setup (E2b · Baked image, eager)](../results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json) | 68979 | 67135 to 69010 | 5 of 6 | europe-west1 |
+
+E1 and E2c overlap from 157815 to 189861 ms. The sample counts and overlapping ranges limit what the medians establish.
+
+The first E2a rollout stalled while loading the checkpoint from the default Cloud Storage FUSE mount. The measured E2a variants use a fresh 4 GiB in-memory FUSE file cache per instance with cache fills enabled for range reads. [Excluded rollout](../results/cloudrun-gpu/e2a/20261203T181604Z-3356c95f/REJECTED.txt) · [Volume cache settings](https://docs.cloud.google.com/run/docs/configuring/services/cloud-storage-volume-mounts#configure_caching_settings)
+
+E2a staged 3098955668 bytes in the regional GCS bucket. Download and upload took 83.156 s, including 61.071 s in the upload step. [Weight copy evidence](../results/cloudrun-gpu/setup/e2a-20261203T181552Z-85340256/artifact.json)
+
+E2b used a 16319122078-byte image with digest `sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa`. The eager arm reused the E5b service after its burst measurement. [Artifact Registry evidence](../results/cloudrun-gpu/setup/e2b-20261203T183035Z-9e8e02cb/registry-size.json)
+
+The baked eager range is below the other observed ranges. The default GCS range overlaps with both Hugging Face ranges, and the default baked range overlaps with GCS eager and Hugging Face eager. [Pairwise range intersections](../results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json)
+
+### Cloud Run revision replacement
+
+| E3 run | Accepted | Done | Unresolved | Lost | Failed / dead | Redelivered | Replacements | Duplicate completions |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Original](../results/cloudrun-gpu/e3/20261203T032737Z-d5307591/jobs.csv) | 200 | 196 | 4 | 0 | 0 / 0 | 12 | 2 | Unavailable |
+| [Rerun](../results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json) | 200 | 200 | 0 | 0 | 0 / 0 | 42 | 2 | [0](../results/cloudrun-gpu/e3/20261203T060500Z-febab646/duplicates.json) |
+
+Four jobs in the original run were still running at collection stop. The saved summary omitted running jobs from its unresolved count. The cause of those stalls is unproven. In `8830d85` the worker added a shared deadline across scale-up retries and a separate idle timeout for streaming responses. A stalled stream returns a retryable error and leaves the job pending for the Redis reclaimer. The rerun duplicate count came from all job hashes. The worker did not export a duplicate counter series.
+
+### Cloud Run bursts
+
+Burst latency is measured from job creation to completion.
+
+| Run | Idle gap (s) | Burst 1 done | Burst 1 p50 / p95 (ms) | Burst 2 done | Burst 2 p50 / p95 (ms) | Burst 2 |
+|---|---:|---:|---:|---:|---:|---|
+| [E5](../results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json) | 600 | 50 of 50 | 155269 / 159304 | 50 of 50 | 5222 / 9837 | Warm |
+| [E5b rerun](../results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/summary.json) | 1200 | 50 of 50 | 143655 / 147892 | 50 of 50 | 135251 / 140576 | Cold |
+
+E5 submitted the second burst after a 600 s gap. Cloud Run can retain idle GPU instances for up to 10 minutes, and the logs show that the second burst used the original instance. [Cloud Run autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling#idle-instances-and-minimizing-cold-starts)
+
+The first E5b attempt was excluded. The bursts finished 27 of 50 and 45 of 50 jobs, and the worker logged 47 missing-token-file errors. [First-attempt summary](../results/cloudrun-gpu/e5b/20261203T060504Z-c263bdcf/summary.json) · [Worker log](../results/cloudrun-gpu/e5b/20261203T060504Z-c263bdcf/worker.log)
+
+The rerun used E2c eager with the same seed of 42 and 50 jobs per burst as E5. The worker build included retries for transient token-file reads. Cloud Run logged a new instance start at the second burst after the longer idle. [Rerun settings](../results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/settings.json) · [Revision logs](../results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/logs.json)
+
+### Cloud Run cost
+
+List-price estimates use the Cloud Monitoring billable instance time metric. Each always-on comparison uses the same elapsed window as its scale-to-zero measurement. The full session includes development runs. [Cloud Run list price, fetched 2026-12-02](https://cloud.google.com/run/pricing)
+
+| E4 window | Wall seconds | Billable instance seconds | GPU hours | Scale to zero (USD) | Always on (USD) |
+|---|---:|---:|---:|---:|---:|
+| [Original development session](../results/cloudrun-gpu/e4/20261203T044702Z-22ee8895/billing.json) | 31622.304 | 21267.452 | 5.908 | 8.39 | 12.48 |
+| [E5](../results/cloudrun-gpu/e4/20261203T060523Z-99dd8252/billing.json) | 770.321 | 680.628 | 0.189 | 0.27 | 0.30 |
+| [E5b](../results/cloudrun-gpu/e4/20261203T184604Z-e796496d/billing.json) | 1489.833 | 822.915 | 0.229 | 0.32 | 0.59 |
+
+All costs in this table are computed estimates. For E5b the estimate prorates the monitoring samples that cross the burst window boundaries.
+
+### Cloud Run exclusions
+
+Within the reported E1 series, trial 2 had an instance start 2377 ms before enqueue. Trial 5 recorded output from the previous instance shutting down, with no fresh instance-start marker or first token before collection stopped. [E1 trial timings](../results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trials.csv) · [Trial 5 logs](../results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trial-5-logs.json)
+
+Earlier failed attempts are recorded under `results/cloudrun-gpu/*-rejected/` with a `REJECTED.txt` in each run.
 
 1. E1 `20261202T202826Z-5bbf64c1`, `20261202T203925Z-bfcc1649`: rollout pre-started the revision, so the job hit a warm backend.
 2. E1 `20261202T205131Z-059f7c6f`: Cloud Run 429 during boot was treated as a client error. The worker now retries 429 in place.
 3. E1 `20261202T210034Z-8043f6f0`, `20261202T211053Z-a0609bc8`: the worker's startup health poll or a leftover job started the instance before enqueue.
-4. E1 `20261202T213330Z-4874d037`, `20261202T214250Z-69929901`: spontaneous start after the scaling switch, then a 500 that aborted the run.
+4. E1 `20261202T213330Z-4874d037`, `20261202T214250Z-69929901`: the first attempt started an instance before enqueue after the scaling switch. The second stopped after an HTTP 500.
 5. E2c `20261202T230024Z-07404880`: slow Hugging Face download, then an expired identity token stalled the driver.
 6. E2c `20261203T010115Z-9cb151df`: jobs hung on a reused idle connection after scale to zero.
 7. E7 without eager, `20261203T040032Z-143e1a77`: at concurrency 1 only 21 of 32 jobs finished and the vLLM token counter went backwards (negative generated tokens), and concurrency 4 has a p95 of 990543 ms. The run is invalid and was not repeated.
