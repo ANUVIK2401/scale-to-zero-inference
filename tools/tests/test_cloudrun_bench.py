@@ -1,5 +1,6 @@
 import argparse
 import json
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -138,15 +139,17 @@ def test_token_refresh_failure_preserves_current_file(
 def test_compose_resets_only_active_lane(
     lane: int, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    compose = ["docker", "compose", "-p", f"s2z-lane{lane}"]
+    monkeypatch.setenv("S2Z_LANE", str(lane))
+    driver = runpy.run_path(bench.__file__)
+    reset = driver["reset_stack"]
+    compose = ["docker", "compose", "-f", str(bench.ROOT / "docker-compose.yml"),
+               "-f", str(bench.ROOT / "docker-compose.cloudrun.yml"), "-p", f"s2z-lane{lane}"]
     command = Mock()
-    monkeypatch.setattr(bench, "LANE", lane)
-    monkeypatch.setattr(bench, "COMPOSE", compose)
-    monkeypatch.setattr(bench, "subprocess", SimpleNamespace(run=command))
-    monkeypatch.setattr(bench, "os", SimpleNamespace(environ={"COMPOSE_DISABLE_ENV_FILE": "0"}))
+    monkeypatch.setitem(reset.__globals__, "subprocess", SimpleNamespace(run=command))
+    monkeypatch.setitem(reset.__globals__, "os", SimpleNamespace(environ={"COMPOSE_DISABLE_ENV_FILE": "0"}))
     url = "https://backend.example.invalid"
 
-    bench.reset_stack(url, tmp_path, "qwen2.5-1.5b")
+    reset(url, tmp_path, "qwen2.5-1.5b")
 
     down, up = command.call_args_list
     assert down.args[0] == [*compose, "down", "-v"]
@@ -219,6 +222,7 @@ def test_billable_seconds_sums_delta_pages(
     responses = [Mock(**{"json.return_value": page}) for page in pages]
     get = Mock(side_effect=responses)
     monkeypatch.setattr(bench, "requests", SimpleNamespace(get=get))
+    monkeypatch.setattr(bench, "SERVICE", "s2z-fixture-lane")
 
     assert bench.billable_seconds(0, 60000, "fixture") == total
 
@@ -226,6 +230,7 @@ def test_billable_seconds_sums_delta_pages(
     assert [item.get("pageToken") for item in params] == [None, "page-two"][:len(pages)]
     assert all(item["interval.startTime"] == "1970-01-01T00:00:00Z" for item in params)
     assert all(item["interval.endTime"] == "1970-01-01T00:01:00Z" for item in params)
+    assert all('resource.labels.service_name="s2z-fixture-lane"' in item["filter"] for item in params)
     for response in responses:
         response.raise_for_status.assert_called_once_with()
 
@@ -236,10 +241,12 @@ def test_billing_uses_same_window_for_always_on(
     args = argparse.Namespace(start_ms=0, end_ms=1200000, seed=42, variant="hf",
                               model="qwen2.5-1.5b", eager=True)
     monkeypatch.setattr(bench, "sh", Mock(return_value="fixture"))
-    monkeypatch.setattr(bench, "billable_seconds", Mock(return_value=600))
+    read_billable_seconds = Mock(return_value=600)
+    monkeypatch.setattr(bench, "billable_seconds", read_billable_seconds)
 
     bench.cmd_billing(args, Mock())
 
+    read_billable_seconds.assert_called_once_with(args.start_ms, args.end_ms, "fixture")
     bill = json.loads((experiment_run / "billing.json").read_text())
     assert bill["wall_seconds"] == 1200
     assert bill["gpu_hours"] == 0.167
