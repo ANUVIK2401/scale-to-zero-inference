@@ -125,9 +125,11 @@ pub async fn stream_chat(
     // instance boots; keep asking within REQUEST_TIMEOUT so the cold start does not cost an attempt.
     let deadline = std::time::Instant::now() + cfg.request_timeout;
     let resp = loop {
-        let resp = with_auth(http.post(&url).json(&body), cfg)?
-            .send()
+        // Each send gets reqwest's per-request timeout; cap the whole 429 loop at the same deadline.
+        let send = with_auth(http.post(&url).json(&body), cfg)?.send();
+        let resp = tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), send)
             .await
+            .map_err(|_| BackendError::Retryable("request timeout".into()))?
             .map_err(|e| BackendError::Retryable(e.to_string()))?;
         if resp.status() != reqwest::StatusCode::TOO_MANY_REQUESTS
             || std::time::Instant::now() + SCALE_UP_RETRY >= deadline
@@ -151,7 +153,15 @@ pub async fn stream_chat(
     let mut parser = SseParser::default();
     let mut acc = ChatResult::default();
     let mut stream = resp.bytes_stream();
-    while let Some(chunk) = stream.next().await {
+    // A stream that stops sending (backend instance replaced, NAT drop) must fail fast so the job
+    // stays unacked and the reclaimer retries it; reqwest's own timeout only bounds the total.
+    loop {
+        let next = tokio::time::timeout(cfg.idle_timeout, stream.next())
+            .await
+            .map_err(|_| {
+                BackendError::Retryable(format!("stream idle for {:?}", cfg.idle_timeout))
+            })?;
+        let Some(chunk) = next else { break };
         let chunk = chunk.map_err(|e| BackendError::Retryable(e.to_string()))?;
         for data in parser.feed(&chunk) {
             if apply_event(&data, &mut acc)? {

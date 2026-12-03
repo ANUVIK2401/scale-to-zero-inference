@@ -58,7 +58,10 @@ pub struct WorkerConfig {
     pub visibility_timeout: Duration,
     pub max_attempts: u32,
     pub drain_timeout: Duration,
+    /// Total budget for one backend call, including 429 waits and the whole stream.
     pub request_timeout: Duration,
+    /// Longest gap allowed between stream chunks once the response has started.
+    pub idle_timeout: Duration,
     pub reclaim_interval: Duration,
     pub env: String,
     pub backend_auth: Option<BackendAuth>,
@@ -113,7 +116,12 @@ impl WorkerConfig {
             )?),
             max_attempts: parse_or(l, "MAX_ATTEMPTS", 3)?,
             drain_timeout: Duration::from_secs(parse_or(l, "DRAIN_TIMEOUT", 300)?),
-            request_timeout: Duration::from_secs(parse_or(l, "REQUEST_TIMEOUT", 300)?),
+            // BACKEND_REQUEST_TIMEOUT wins; REQUEST_TIMEOUT is the older name.
+            request_timeout: Duration::from_secs(match l("BACKEND_REQUEST_TIMEOUT") {
+                Some(_) => parse_or(l, "BACKEND_REQUEST_TIMEOUT", 300)?,
+                None => parse_or(l, "REQUEST_TIMEOUT", 300)?,
+            }),
+            idle_timeout: Duration::from_secs(parse_or(l, "BACKEND_IDLE_TIMEOUT", 60)?),
             reclaim_interval: Duration::from_millis(parse_or(l, "RECLAIM_INTERVAL_MS", 15_000)?),
             env: parse_or(l, "WORKER_ENV", "local".to_string())?,
             backend_auth,
