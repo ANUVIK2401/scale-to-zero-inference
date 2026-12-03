@@ -1,0 +1,2 @@
+[2m2026-12-03T18:16:04.432948Z[0m [32m INFO[0m [2mworker[0m[2m:[0m worker starting [3mworker_id[0m[2m=[0mw-01a23d1ee44f70b2a7d5b4ef5c0afaea [3mversion[0m[2m=[0m"0.1.0" [3menv[0m[2m=[0mcloudrun
+[2m2026-12-03T18:18:54.487330Z[0m [32m INFO[0m [2mworker[0m[2m:[0m backend ready [3mseconds[0m[2m=[0m170.052174535

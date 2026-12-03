@@ -1,0 +1,13 @@
+{
+  "eager": false,
+  "experiment": "e2a",
+  "git_sha": "4e011a5",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "outcome": "stopped before a trial was submitted",
+  "phase": "rollout",
+  "region": "europe-west1",
+  "revision": "s2z-vllm-e2a-1203181606",
+  "seed": 42,
+  "service": "s2z-vllm",
+  "variant": "gcs"
+}
