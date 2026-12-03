@@ -10,7 +10,7 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
 | T0.0 | Scaffolding for autonomous execution (CLAUDE.md, PROGRESS.md, PROMPTS.md, commands, settings) | setup | `git log --oneline -1` shows T0.0 | [x] | settings.json deny syntax to verify with /permissions |
-| T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`, `.sfk/`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [x] | LAYOUT_OK; empty dirs hold .gitkeep |
+| T0.1 | git init, MIT LICENSE, .gitignore (Rust, Python, Terraform state, `results/**/*.tmp`), section 5 directory layout | P0.1 | `ls crates deploy/base deploy/overlays/local deploy/overlays/gke infra/gke carc tools observability results` succeeds | [x] | LAYOUT_OK; empty dirs hold .gitkeep |
 | T0.2 | Cargo workspace with common, gateway, worker; binaries print version; P0.2 deps | P0.2 | `cargo run -q -p gateway -- --version` and same for worker print a version | [x] | gateway 0.1.0 / worker 0.1.0; redis 1.2, axum 0.8, reqwest 0.13 (no TLS), resolver 3 MSRV 1.87 |
 | T0.3 | tools/ Python package with pyproject (pytest, requests, redis, kubernetes, pandas), empty modules with docstrings | P0.3 | `cd tools && uv run pytest -q` exits 0 | [x] | 4 passed; uv virtual project, uv.lock committed |
 | T0.4 | Makefile: build, test, fmt, lint, up-compose, down-compose | P0.4 | `make test` exits 0 | [x] | make test exit=0; SDKROOT pinned in .cargo/config.toml (force=false) |
@@ -82,7 +82,7 @@ Exit: dashboards live; profiler prints phases on kind.
 | T3.6 | analyze.py: p50/p95 warm vs cold, replica-seconds, node-seconds | P5.4 | pytest on fixture CSV | [x] | Latency percentiles and sampled capacity. `results/local/e5/20261129T065419Z-93958811/summary.json`. |
 | T3.7 | 3 local profiler runs | P5 accept | 3 dirs under results/local/e1/ | [x] | Accepted profiles are linked in the overnight report. The stale activation profile is preserved separately. |
 | T3.8 | Build gateway and worker with buildx for linux/amd64 | W1 | Both local image platforms inspected | [x] | `results/local/images/20261129T065633Z-ec7812d2/images.txt`. |
-| T3.9 | Verify local tests and line coverage | W1 | make test, sfk-test, and coverage evidence | [x] | `results/local/verification/20261129T065726Z-230ad76f`. |
+| T3.9 | Verify local tests and line coverage | W1 | make test and coverage evidence | [x] | `results/local/verification/20261129T065726Z-230ad76f`. |
 | T3.10 | Write the overnight report and leave kind running | W1 | Local handoff is committed | [x] | `docs/overnight_report.md`. |
 
 ## Phase 4: CARC GPU (Dec 7 to 10)

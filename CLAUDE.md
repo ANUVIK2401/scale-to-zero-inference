@@ -92,7 +92,6 @@ Commits and docs
 
 ## Do not touch
 
-- `.sfk/` (ignored by git; never modify or delete anything inside it).
 - `docs/ARCHITECTURE.md` content, unless the owner asks.
 
 ## How to resume

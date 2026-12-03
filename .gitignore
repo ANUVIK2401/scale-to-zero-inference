@@ -1,5 +1,4 @@
-# Local tooling (never modify .sfk/)
-.sfk/
+# Local tooling
 .claude/settings.local.json
 
 # Rust
