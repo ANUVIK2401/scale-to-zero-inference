@@ -18,6 +18,7 @@ def test_log_ms_truncates_nanoseconds() -> None:
 def test_log_phases_picks_first_of_each_kind() -> None:
     logs = [
         entry("1970-01-01T00:00:00.500Z", AUDIT, ""),
+        entry("1970-01-01T00:00:00.700Z", OUT, "old instance shutting down"),
         entry("1970-01-01T00:00:01Z", SYS, "Starting new instance. Reason: AUTOSCALING"),
         entry("1970-01-01T00:00:05Z", OUT, "vLLM API server version 0.10.2"),
         entry("1970-01-01T00:00:09Z", ERR, "INFO:     Application startup complete."),
@@ -50,6 +51,11 @@ def test_phase_row_relative_to_enqueue() -> None:
     row = phase_row(trial)
     assert (row["instance_start"], row["container_start"], row["vllm_ready"], row["first_token"], row["done"]) == \
         (500, None, 3000, 3200, 3300)
+    assert row["valid"] is True
+    assert phase_row({**trial, "instance_start_ms": 700})["valid"] is True, "within 2 s slack"
+    assert phase_row({**trial, "instance_start_ms": -1500})["valid"] is False, "started long before enqueue"
+    assert row["start_to_first_token"] == 2700
+    assert phase_row({**trial, "instances_before_job": 1})["valid"] is False
 
 
 def test_deploy_args_variants() -> None:

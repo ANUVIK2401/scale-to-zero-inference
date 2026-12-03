@@ -28,7 +28,7 @@ GATEWAY = "http://127.0.0.1:8080"
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "cloudrun-gpu"
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml"), "-f", str(ROOT / "docker-compose.cloudrun.yml")]
-TOKEN_REFRESH_S = 1800  # identity tokens live 3600 s
+TOKEN_REFRESH_S = 60  # gcloud reuses its cached identity token until expiry, so poll often
 VLLM_IMAGE = "docker.io/vllm/vllm-openai:v0.10.2"
 VLLM_VERSION = "0.10.2"
 BUCKET = f"s2z-weights-{PROJECT[-12:]}"
@@ -42,6 +42,9 @@ MODELS = {
 RESOURCES = ["--gpu=1", "--gpu-type=nvidia-l4", "--no-gpu-zonal-redundancy", "--cpu=8", "--memory=32Gi",
              "--no-cpu-throttling", "--min-instances=0", "--max-instances=1", "--concurrency=64",
              "--timeout=900", "--no-allow-unauthenticated", "--port=8000"]
+# Cloud Run may start the instance on the switch back to auto, a few hundred ms before the job's
+# request lands; a trial is valid when the serving instance started within this window of enqueue.
+START_SLACK_MS = 2000
 PROBE = "httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2"
 Row = dict[str, object]
 
@@ -78,13 +81,27 @@ def deploy(variant: str, model: str, eager: bool, suffix: str, health_check: boo
     """Deploy a new revision that takes all traffic. Without the deploy health check it has 0 instances."""
     started = time.time()
     gcloud("run", "deploy", SERVICE, f"--region={REGION}", f"--revision-suffix={suffix}",
-           "--deploy-health-check" if health_check else "--no-deploy-health-check",
+           "--deploy-health-check" if health_check else "--no-deploy-health-check", "--scaling=auto",
            *deploy_args(variant, model, eager))
     revision = f"{SERVICE}-{suffix}"
     desc = json.loads(gcloud("run", "revisions", "describe", revision, f"--region={REGION}", "--format=json"))
     return {"revision": revision, "deploy_started_ms": int(started * 1000), "deploy_done_ms": int(time.time() * 1000),
             "image": desc["spec"]["containers"][0]["image"], "image_digest": desc.get("status", {}).get("imageDigest"),
             "args": desc["spec"]["containers"][0].get("args", [])}
+
+
+def to_zero() -> tuple[int, int]:
+    """Stop every instance (manual scaling 0), then return to autoscaling (min 0).
+
+    Returns (zero_ms, auto_ms). Submit right after: about 28 s after the switch to auto,
+    Cloud Run may start one instance on its own. A new revision alone is not enough either:
+    rollout pre-starts instances to match the old revision.
+    """
+    gcloud("run", "services", "update", SERVICE, f"--region={REGION}", "--scaling=0")
+    zero_ms = int(time.time() * 1000)
+    time.sleep(15)
+    gcloud("run", "services", "update", SERVICE, f"--region={REGION}", "--scaling=auto")  # service-level only: no new revision
+    return zero_ms, int(time.time() * 1000)
 
 
 def service_url() -> str:
@@ -118,6 +135,13 @@ class TokenFile:
         return {"Authorization": f"Bearer {self.path.read_text().strip()}"}
 
 
+def reset_stack(url: str, token_dir: Path, model: str) -> None:
+    """Fresh Redis and worker: a job left by an aborted run would keep waking the backend."""
+    env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir)}
+    subprocess.run([*COMPOSE, "down", "-v"], check=True, env=env, capture_output=True, text=True)
+    worker_up(url, token_dir, model, 4)
+
+
 def worker_up(url: str, token_dir: Path, model: str, concurrency: int) -> None:
     env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir), "MODEL": model,
            "WORKER_CONCURRENCY": str(concurrency), "WORKER_PREFETCH": str(concurrency)}
@@ -126,7 +150,7 @@ def worker_up(url: str, token_dir: Path, model: str, concurrency: int) -> None:
 
 
 def read_logs(revision: str, since_ms: int) -> list[dict[str, object]]:
-    since = datetime.fromtimestamp(since_ms / 1000 - 60, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = datetime.fromtimestamp(since_ms / 1000, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     flt = (f'resource.type="cloud_run_revision" AND resource.labels.service_name="{SERVICE}" '
            f'AND resource.labels.revision_name="{revision}" AND timestamp>="{since}"')
     return json.loads(gcloud("logging", "read", flt, "--format=json", "--order=asc", "--limit=5000"))
@@ -155,11 +179,17 @@ def log_phases(entries: Sequence[dict[str, object]]) -> dict[str, int | None]:
     def system(e: dict[str, object]) -> bool:
         return str(e.get("logName", "")).endswith("varlog%2Fsystem")
 
+    start = first(lambda e: system(e) and "Starting new instance" in log_text(e))
+    after = start or 0  # ignore output from the previous instance shutting down
+
+    def later(pred: Callable[[dict[str, object]], bool]) -> int | None:
+        return first(lambda e: log_ms(e) >= after and pred(e))
+
     return {
-        "instance_start_ms": first(lambda e: system(e) and "Starting new instance" in log_text(e)),
-        "container_start_ms": first(lambda e: str(e.get("logName", "")).endswith(("stdout", "stderr"))),
-        "vllm_ready_ms": first(lambda e: "Application startup complete" in log_text(e)),
-        "probe_ok_ms": first(lambda e: system(e) and "probe succeeded" in log_text(e).lower()),
+        "instance_start_ms": start,
+        "container_start_ms": later(lambda e: str(e.get("logName", "")).endswith(("stdout", "stderr"))),
+        "vllm_ready_ms": later(lambda e: "Application startup complete" in log_text(e)),
+        "probe_ok_ms": later(lambda e: system(e) and "probe succeeded" in log_text(e).lower()),
     }
 
 
@@ -221,26 +251,43 @@ def suffix(tag: str) -> str:
 
 
 def cmd_cold(args: argparse.Namespace, tokens: TokenFile) -> Path:
-    """N cold starts: new revision (0 instances), confirm no instance started, submit 1 job."""
+    """Cold starts until args.runs valid trials (at most args.runs + 3 attempts).
+
+    Each trial: manual scaling 0 (no instances), back to auto, submit 1 job immediately.
+    """
     run = new_run(RESULTS / args.experiment)
     session, trials = local_session(), []
-    for i in range(args.runs):
-        rev = deploy(args.variant, args.model, args.eager, suffix(f"{args.experiment}{i}"))
-        time.sleep(20)
-        pre = read_logs(str(rev["revision"]), int(rev["deploy_started_ms"]))
-        before = instance_starts(pre)
-        job = one_job(session, f"{run.name}-{i}", args.seed + i, args.max_tokens, args.timeout)
+    url = service_url()
+    rev = deploy(args.variant, args.model, args.eager, suffix(args.experiment), health_check=True)
+    # Warm-up job: the worker must be past its startup /health wait before we scale to zero,
+    # otherwise its health poll, not the job, starts the instance.
+    one_job(session, f"{run.name}-warmup", args.seed, 8, args.timeout)
+    i = 0
+    while sum(bool(phase_row(t)["valid"]) for t in trials) < args.runs and i < args.runs + 3:
+        zero_ms, auto_ms = to_zero()
+        job = one_job(session, f"{run.name}-{i}", args.seed + i, args.max_tokens, args.trial_timeout)
         time.sleep(90)  # let logs land
-        entries = read_logs(str(rev["revision"]), int(rev["deploy_started_ms"]))
+        entries = read_logs(str(rev["revision"]), zero_ms)
         (run / f"trial-{i}-logs.json").write_text(json.dumps(entries))
-        trials.append({"trial": i, **rev, "instances_before_job": before, "instance_starts": instance_starts(entries),
+        before = sum(log_ms(e) < auto_ms - START_SLACK_MS for e in entries if "Starting new instance" in log_text(e))
+        trials.append({"trial": i, **rev, "zero_at_ms": zero_ms, "auto_at_ms": auto_ms, "instances_before_job": before,
                        **{k: job.get(k) for k in ("job_id", "status", "attempts", *TIMINGS)}, **log_phases(entries)})
         print(json.dumps(phase_row(trials[-1])), flush=True)
+        if job.get("status") != "done":  # clear the pending job so it cannot wake the next trial
+            logs = subprocess.run(["docker", "logs", "s2z-cloudrun-worker-1"], capture_output=True, text=True)
+            (run / f"trial-{i}-worker.log").write_text(logs.stdout + logs.stderr)
+            reset_stack(url, tokens.path.parent, args.model)
+            one_job(session, f"{run.name}-rewarm{i}", args.seed, 8, args.timeout)
+        i += 1
     write_rows(run / "trials.csv", trials, list(trials[0]))
     write_rows(run / "phases.csv", [phase_row(t) for t in trials], list(phase_row(trials[0])))
-    write_json(run / "settings.json", settings(args, {"experiment": args.experiment, "runs": args.runs,
-                                                       "image_digest": trials[0]["image_digest"],
-                                                       "vllm_args": trials[0]["args"], "max_tokens": args.max_tokens}))
+    write_json(run / "settings.json", settings(args, {"experiment": args.experiment, "target_valid_runs": args.runs,
+                                                       "image_digest": rev["image_digest"], "vllm_args": rev["args"],
+                                                       "max_tokens": args.max_tokens,
+                                                       "trial_timeout_s": args.trial_timeout,
+                                                       "protocol": "scaling=0 then scaling=auto, submit immediately; "
+                                                                   f"valid if serving instance started within "
+                                                                   f"{START_SLACK_MS} ms of enqueue"}))
     return run
 
 
@@ -252,8 +299,12 @@ def phase_row(t: Row) -> Row:
         v = t.get(key)
         return int(v) - int(base) if v is not None and base is not None else None
 
+    start, enq = t.get("instance_start_ms"), t.get("enqueued_at")
     return {"trial": t["trial"], "revision": t["revision"], "status": t["status"],
-            "instances_before_job": t["instances_before_job"], "instance_start": rel("instance_start_ms"),
+            "instances_before_job": t["instances_before_job"],
+            "valid": t["instances_before_job"] == 0 and start is not None and enq is not None
+            and abs(int(start) - int(enq)) <= START_SLACK_MS,
+            "start_to_first_token": (int(t["first_token_at"]) - int(start)) if start and t.get("first_token_at") else None, "instance_start": rel("instance_start_ms"),
             "container_start": rel("container_start_ms"), "vllm_ready": rel("vllm_ready_ms"),
             "first_token": rel("first_token_at"), "done": rel("finished_at")}
 
@@ -276,8 +327,9 @@ def cmd_e5(args: argparse.Namespace, tokens: TokenFile) -> Path:
     """Burst-idle-burst, same shape and seed as GKE E5 (50 jobs, 32 tokens, 600 s idle)."""
     run = new_run(RESULTS / "e5")
     session = local_session()
-    rev = deploy(args.variant, args.model, args.eager, suffix("e5"))
-    time.sleep(20)
+    rev = deploy(args.variant, args.model, args.eager, suffix("e5"), health_check=True)
+    one_job(session, f"{run.name}-warmup", args.seed, 8, args.timeout)
+    zero_ms, _ = to_zero()
     t0 = int(time.time() * 1000)
     first = burst(session, run, "burst1", args.burst, args.seed, args.max_tokens, args.timeout)
     t1 = int(time.time() * 1000)
@@ -285,11 +337,11 @@ def cmd_e5(args: argparse.Namespace, tokens: TokenFile) -> Path:
     second = burst(session, run, "burst2", args.burst, args.seed + 1, args.max_tokens, args.timeout)
     t2 = int(time.time() * 1000)
     time.sleep(90)
-    entries = read_logs(str(rev["revision"]), int(rev["deploy_started_ms"]))
+    entries = read_logs(str(rev["revision"]), zero_ms)
     (run / "logs.json").write_text(json.dumps(entries))
     starts = sorted(log_ms(e) for e in entries if "Starting new instance" in log_text(e))
     summary = {"burst1": stats(first), "burst2": stats(second), "window_start_ms": t0, "burst1_end_ms": t1,
-               "window_end_ms": t2, "instance_start_times_ms": starts,
+               "window_end_ms": t2, "zero_at_ms": zero_ms, "instance_start_times_ms": starts,
                "burst2_cold": any(t1 + int(args.idle * 1000) - 5000 <= s <= t2 for s in starts), **rev}
     write_json(run / "summary.json", summary)
     write_json(run / "settings.json", settings(args, {"experiment": "e5", "burst": args.burst, "idle_seconds": args.idle,
@@ -312,7 +364,7 @@ def cmd_e3(args: argparse.Namespace, tokens: TokenFile) -> Path:
         for threshold in (args.burst // 4, args.burst // 2):
             if done >= threshold and len(replaced) < (1 if threshold == args.burst // 4 else 2):
                 replaced.append({"at_done": done, **deploy(args.variant, args.model, args.eager,
-                                                           suffix(f"e3r{len(replaced)}"))})
+                                                           suffix(f"e3r{len(replaced)}"), health_check=True)})
 
     rows = collect_jobs(session, GATEWAY, ids, args.timeout, observe=observe)
     write_rows(run / "jobs.csv", rows)
@@ -377,6 +429,7 @@ def main() -> int:
     p.add_argument("--burst", type=int, default=50)
     p.add_argument("--idle", type=float, default=600)
     p.add_argument("--timeout", type=float, default=1200)
+    p.add_argument("--trial-timeout", type=float, default=420)
     p.add_argument("--concurrency", type=int, nargs="+", default=[1, 4, 16, 32])
     p.add_argument("--start-ms", type=int)
     p.add_argument("--end-ms", type=int)
@@ -387,6 +440,8 @@ def main() -> int:
     if args.command == "worker":
         worker_up(service_url(), args.token_dir, args.model, 4)
         return 0
+    if args.command != "billing":
+        reset_stack(service_url(), args.token_dir, args.model)
     started = int(time.time() * 1000)
     run = {"cold": cmd_cold, "e5": cmd_e5, "e3": cmd_e3, "e7": cmd_e7, "billing": cmd_billing}[args.command](args, tokens)
     if run is not None:
