@@ -102,9 +102,40 @@ Each scenario sent a 200-job burst (seed 42, 32-token cap).
 | Warm | 50 | 41806 | 78051.45 |
 | Cold | 50 | 242158 | 271144.1 |
 
+### GPU scale-from-zero on Cloud Run (L4)
+
+The same gateway, Redis Streams queue and Rust worker drive a vLLM v0.10.2 backend on Cloud Run with 1x NVIDIA L4 in europe-west1, min instances 0, max 1. The worker runs on a laptop and calls the private service with a Google identity token that it re-reads from a file on every request.
+
+```mermaid
+flowchart LR
+  C[client] -->|POST /v1/jobs| G[Rust gateway]
+  G -->|XADD| R[(Redis Streams)]
+  W[Rust worker] -->|XREADGROUP, claim| R
+  W -->|HTTPS + identity token| CR[Cloud Run service<br/>vLLM v0.10.2<br/>1x L4, min 0, max 1]
+  CR -.->|weights| HF[Hugging Face]
+```
+
+Cold start, enqueue to first token, `qwen2.5-1.5b` fp16, over valid trials (ms):
+
+| Setup | Valid trials | Median | Min | Max | vLLM ready (median) |
+|---|---:|---:|---:|---:|---:|
+| E1 default (torch.compile + CUDA graphs) | 5 of 7 | 175764 | 157815 | 192122 | 173424 |
+| E2c `--enforce-eager` | 5 of 5 | 149935 | 131817 | 189861 | 147861 |
+
+vLLM's own boot log (E1 medians): weight download 60.20 s, model load 62.33 s, torch.compile 30.7 s, CUDA graph capture 4.0 s, engine init 38.49 s. Eager mode removes compile and graph capture and cuts engine init to 2.0 s.
+
+Model size (E6, eager, 3 valid trials each, enqueue to first token median in ms): `qwen2.5-0.5b` 83755, `qwen2.5-1.5b` 128111, `qwen2.5-7b-awq` 200071. Weight download medians were 14.73 s, 56.36 s and 114.30 s, so download drives most of the growth.
+
+- E5 burst, idle, burst (50 jobs, 600 s idle, seed 42): burst 1 from zero p50 155269 ms, p95 159304 ms. Cloud Run kept the idle instance through the 600 s gap, so burst 2 was warm: p50 5222 ms, p95 9837 ms.
+- E3 (200 jobs, 2 revision replacements mid-burst): 200 accepted, 200 unique IDs, 196 done, 0 failed, 0 dead, 12 redelivered. 4 jobs were still running (claimed, no reply) when collection stopped.
+- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32.
+- E4 (computed, not billed): over the session window the instance was billable 21267 s (5.908 GPU-hours), $8.39 at list price, against $12.48 for an always-on instance over the same 31622 s.
+
+Not run: E2a (GCS volume) and E2b (baked image), because creating the bucket and registry repo is outside what the agent may run. The non-eager E7 run is invalid (see [docs/results.md](docs/results.md)).
+
 ### CARC GPU
 
-CARC runbook ready, not yet run. Scripts, static binaries and a result collector are in [carc/](carc/) with status in [docs/carc_report.md](docs/carc_report.md). There are no GPU results in this repo.
+CARC runbook ready, not yet run. Scripts, static binaries and a result collector are in [carc/](carc/) with status in [docs/carc_report.md](docs/carc_report.md). There are no CARC results in this repo.
 
 ## Tradeoffs
 
@@ -114,7 +145,7 @@ CARC runbook ready, not yet run. Scripts, static binaries and a result collector
 
 ## Honest framing
 
-The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-standard-4 workers). It makes no claim about GPUs. The CARC GPU path (vLLM, Slurm) is a separate runbook that has not run yet.
+The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-standard-4 workers). The only GPU claim is GPU scale-from-zero on Cloud Run (L4). There are no GKE GPU or CARC GPU results. The CARC GPU path (vLLM, Slurm) is a separate runbook that has not run yet.
 
 ## Known limits
 
@@ -129,7 +160,7 @@ The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-
 ## Next steps
 
 1. Run the CARC GPU jobs and collect E1-C, E2-C and E5 with `carc/collect_results.sh`.
-2. E4: compute GPU cost from those runs (deferred until CARC results exist).
+2. Cloud Run: run E2a (GCS volume) and E2b (baked image) once the bucket and repo exist (commands in RUN_ME.md), and mirror weights off Hugging Face to avoid its rate limit.
 3. Close analyzer test gaps: `tools/analyze.py` reads burst CSVs but not phase tables, so the phase comparison used `tools/summarize_cold_start.py`.
 
 ## Development

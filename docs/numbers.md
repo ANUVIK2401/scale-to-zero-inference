@@ -186,3 +186,30 @@ Every number in README.md, docs/results.md and docs/blog.md, with its source. Ch
 | 3392767881 | stock Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
 | 3777858386 | baked Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
 | 20261129193412 | GKE image tag suffix | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+
+## Cloud Run GPU (L4)
+
+Every Cloud Run number in README.md, docs/results.md and docs/blog.md. Paths are under `results/cloudrun-gpu/`. Check is empty when the value appears literally in the source; "truncated" means the doc shows a prefix of the stored value.
+
+| Value | Meaning | Source | Check |
+|---|---|---|---|
+| 175764 / 157815 / 192122 | E1 enqueue to first token median / min / max (ms) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 173424 | E1 vLLM ready median (ms) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 5 of 7 | E1 valid of total trials | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 60.20 / 62.33 / 30.7 / 4.0 / 38.49 | E1 vLLM download, model load, torch.compile, graph capture, engine init (s) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` | truncated |
+| 149935 / 131817 / 189861 | E2c first token median / min / max (ms) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 147861 | E2c vLLM ready median (ms) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 2.0 | E2c engine init median (s) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 83755 / 14.73 | E6 qwen2.5-0.5b first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json` | truncated |
+| 128111 / 56.36 | E6 qwen2.5-1.5b first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json` | truncated |
+| 200071 / 114.30 | E6 qwen2.5-7b-awq first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json` | 114.307136 truncated |
+| 155269 / 159304 | E5 burst 1 p50 / p95 (ms) | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json` |  |
+| 5222 / 9837 | E5 burst 2 p50 / p95 (ms) | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json` |  |
+| 50 / 600 / 42 | E5 burst size, idle seconds, seed | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/settings.json` |  |
+| 200 / 200 / 196 / 0 / 0 / 12 / 2 | E3 accepted, unique IDs, done, failed, dead, redelivered, replacements | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/summary.json` |  |
+| 4 | E3 jobs still running at collection stop | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/jobs.csv` | count of status `running` |
+| 49.5 / 169.6 / 574.4 / 934.2 | E7 eager tokens/s at concurrency 1 / 4 / 16 / 32 | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` |  |
+| 21 of 32 / 990543 | invalid non-eager E7: done at concurrency 1, p95 at concurrency 4 (ms) | `results/cloudrun-gpu/e7/20261203T040032Z-143e1a77/throughput.csv` |  |
+| 21267 / 5.908 / 8.39 / 12.48 / 31622 | E4 billable s, GPU-hours, computed USD scale-to-zero, computed USD always-on, wall s | `results/cloudrun-gpu/e4/20261203T044702Z-22ee8895/billing.json` | truncated; computed, not billed |
+| 0.0001867 / 0.000018 / 0.000002 | list prices: L4 per s, per vCPU-second, per GiB-second | cloud.google.com/run/pricing, fetched 2026-12-02 | not a result |
+| 1x L4, 8 vCPU, 32 GiB, min 0, max 1, 15 s, 2 s, 128 tokens | service and protocol settings | `tools/cloudrun_bench.py` | not a result |

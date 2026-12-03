@@ -26,6 +26,10 @@ This is why scale-to-zero is the wrong choice for chat with a tight time-to-firs
 
 ## What this does not show
 
-Everything above ran on CPU nodes with a small model. It shows that CPU scale-to-zero works and where its cold start goes. It does not show anything about GPUs. A GPU path on USC CARC with vLLM is written as a runbook, but those jobs have not run, so there are no GPU numbers here. Each GKE variant also has only 5 accepted runs, which is enough to see a 42.9 percent shift but not to claim significance for small differences.
+Everything above ran on CPU nodes with a small model. It shows that CPU scale-to-zero works and where its cold start goes. A GPU path on USC CARC with vLLM is written as a runbook, but those jobs have not run.
+
+## Update: GPU scale-from-zero on Cloud Run (L4)
+
+The same gateway, queue and worker now also drive vLLM on Cloud Run with one L4 and min instances 0. From zero, a `qwen2.5-1.5b` job waited a median 175764 ms for its first token. vLLM's log says why: 60.20 s downloading weights, 62.33 s loading them, 30.7 s in torch.compile. Turning on `--enforce-eager` dropped the median to 149935 ms. Weight download grows with model size (14.73 s for 0.5B, 114.30 s for 7B AWQ), so the next win is getting weights closer to the GPU, not tuning vLLM. One surprise: Cloud Run kept an idle instance through a 600 s gap, so the second burst was warm (p50 5222 ms), and you pay for that idle time. Each GKE variant also has only 5 accepted runs, which is enough to see a 42.9 percent shift but not to claim significance for small differences.
 
 The code, raw results and a source file for every number are in the repo.

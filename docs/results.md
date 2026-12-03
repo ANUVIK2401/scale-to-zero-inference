@@ -9,9 +9,30 @@ All raw data is under `results/`. Every number here is indexed with its source f
 | local-compose | docker compose on a laptop | Ollama | qwen2.5:0.5b | Phase 1 (2 runs of 100 jobs) |
 | local-kind | kind cluster with KEDA | llm-d-inference-sim v1.2.0 (simulated tokens) | qwen2.5:0.5b (name only) | smoke, E1, E3, E5 |
 | gke | GKE Standard zonal cluster, us-central1; system pool 1x e2-standard-2; worker pool e2-standard-4, autoscaling 0 to 2 | Ollama 0.30.10 | qwen2.5:0.5b | smoke, E1, E2a, E2b, E3, E5 |
+| cloudrun-gpu | Cloud Run, europe-west1, 1x NVIDIA L4, 8 vCPU, 32 GiB, min 0, max 1; worker on a laptop | vLLM v0.10.2 | Qwen2.5 0.5B, 1.5B (fp16), 7B AWQ | E1, E2c, E3, E4, E5, E6, E7 |
 | carc | USC CARC Discovery, A100 or A40 GPU | vLLM | Qwen3-8B-AWQ | runbook ready, not yet run |
 
-The GKE trial ran on CPU only. No GPU result exists in this repo.
+The GKE trial ran on CPU only. The only GPU results are from Cloud Run (L4).
+
+## Cloud Run GPU method
+
+- Cold protocol: before each trial the driver sets manual scaling to 0, waits 15 s, switches back to `--scaling=auto` and submits the job at once. A trial is valid only when no instance existed before the job and the instance start is within 2 s of enqueue. Cloud Run sometimes starts an instance on its own after the switch; those trials are marked invalid and the driver runs until it has the target count.
+- Phases come from Cloud Run logs (instance start, container start, vLLM ready) and Redis timestamps (enqueue, first token). vLLM boot steps come from its own log lines.
+- Weights download from Hugging Face on every boot. Cloud Run's shared egress IP was rate limited by Hugging Face once (HTTP 429), which made vLLM exit; download time varies run to run.
+- E1 ran on a worker build that still pooled idle HTTP connections; the fix landed before E2c. Valid E1 trials are unaffected because each completed.
+- E4 multiplies Cloud Monitoring `billable_instance_time` by list prices (L4 $0.0001867/s, $0.000018 per vCPU-second, $0.000002 per GiB-second, fetched 2026-12-02). It is computed, not billed, and its window covers the whole session including development runs.
+- E3 summary in `summary.json` reports `unresolved: 0` because the driver did not count the `running` status; `jobs.csv` shows 4 jobs running at collection stop. The driver now counts every non-terminal job as unresolved.
+- Not run: E2a (GCS volume) and E2b (baked image). Creating the bucket and Artifact Registry repo is denied to the agent; commands are in RUN_ME.md.
+
+Cloud Run exclusions (kept under `results/cloudrun-gpu/*-rejected/` with a REJECTED.txt each):
+
+1. E1 `20261202T202826Z-5bbf64c1`, `20261202T203925Z-bfcc1649`: rollout pre-started the revision, so the job hit a warm backend.
+2. E1 `20261202T205131Z-059f7c6f`: Cloud Run 429 during boot was treated as a client error. The worker now retries 429 in place.
+3. E1 `20261202T210034Z-8043f6f0`, `20261202T211053Z-a0609bc8`: the worker's startup health poll or a leftover job started the instance before enqueue.
+4. E1 `20261202T213330Z-4874d037`, `20261202T214250Z-69929901`: spontaneous start after the scaling switch, then a 500 that aborted the run.
+5. E2c `20261202T230024Z-07404880`: slow Hugging Face download, then an expired identity token stalled the driver.
+6. E2c `20261203T010115Z-9cb151df`: jobs hung on a reused idle connection after scale to zero.
+7. E7 without eager, `20261203T040032Z-143e1a77`: at concurrency 1 only 21 of 32 jobs finished and the vLLM token counter went backwards (negative generated tokens), and concurrency 4 has a p95 of 990543 ms. The run is invalid and was not repeated.
 
 ## GKE images
 
