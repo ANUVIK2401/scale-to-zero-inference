@@ -75,7 +75,11 @@ def deploy_args(variant: str, model: str, eager: bool) -> list[str]:
     out = [f"--image={image}", *RESOURCES, f"--startup-probe={PROBE}", f"--args={','.join(vargs)}",
            "--clear-volumes", "--clear-volume-mounts"]
     if variant == "gcs":
-        out += [f"--add-volume=name=weights,type=cloud-storage,bucket={BUCKET},readonly=true",
+        # vLLM's mmap loader makes range reads. Keep its cache local to each cold instance.
+        cache = "cache-dir=cr-volume:weights-cache;file-cache-max-size-mb=4096;file-cache-cache-file-for-range-read=true"
+        out += ["--add-volume=name=weights-cache,type=in-memory,size-limit=4Gi",
+                "--add-volume-mount=volume=weights-cache,mount-path=/mnt/weights-cache",
+                f"--add-volume=name=weights,type=cloud-storage,bucket={BUCKET},readonly=true,mount-options={cache}",
                 "--add-volume-mount=volume=weights,mount-path=/weights"]
     return out
 
@@ -90,7 +94,8 @@ def deploy(variant: str, model: str, eager: bool, suffix: str, health_check: boo
     desc = json.loads(gcloud("run", "revisions", "describe", revision, f"--region={REGION}", "--format=json"))
     return {"revision": revision, "deploy_started_ms": int(started * 1000), "deploy_done_ms": int(time.time() * 1000),
             "image": desc["spec"]["containers"][0]["image"], "image_digest": desc.get("status", {}).get("imageDigest"),
-            "args": desc["spec"]["containers"][0].get("args", [])}
+            "args": desc["spec"]["containers"][0].get("args", []),
+            "volumes": desc["spec"].get("volumes", [])}
 
 
 def to_zero() -> tuple[int, int]:
@@ -301,6 +306,7 @@ def cmd_cold(args: argparse.Namespace, tokens: TokenFile) -> Path:
     write_json(run / "settings.json", settings(args, {"experiment": args.experiment, "target_valid_runs": args.runs,
                                                        "image_digest": rev["image_digest"], "vllm_args": rev["args"],
                                                        "max_tokens": args.max_tokens,
+                                                       "volumes": rev["volumes"],
                                                        "trial_timeout_s": args.trial_timeout,
                                                        "protocol": "scaling=0 then scaling=auto, submit immediately; "
                                                                    "valid if the job completed with a first token "

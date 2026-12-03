@@ -84,3 +84,11 @@ def test_deploy_args_variants() -> None:
     assert any("--model=/weights/Qwen2.5-7B-Instruct-AWQ,--dtype=auto" in a and a.endswith("--enforce-eager")
                for a in gcs)
     assert any(a.startswith("--add-volume=name=weights,type=cloud-storage") for a in gcs)
+
+
+def test_deploy_args_gcs_uses_instance_local_file_cache() -> None:
+    gcs = deploy_args("gcs", "qwen2.5-1.5b", eager=False)
+    assert "--add-volume=name=weights-cache,type=in-memory,size-limit=4Gi" in gcs
+    assert "--add-volume-mount=volume=weights-cache,mount-path=/mnt/weights-cache" in gcs
+    assert any("cache-dir=cr-volume:weights-cache" in arg and
+               "file-cache-cache-file-for-range-read=true" in arg for arg in gcs)
