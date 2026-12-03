@@ -1,0 +1,1 @@
+Rejected: --scaling=auto was combined with --min-instances=0, which created a new revision that rollout pre-started, so the job hit a warm backend (first token 1864 ms, no AUTOSCALING start). Protocol fixed to --scaling=auto alone.

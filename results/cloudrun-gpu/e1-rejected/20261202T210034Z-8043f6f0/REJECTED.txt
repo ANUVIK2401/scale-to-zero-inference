@@ -1,0 +1,1 @@
+Rejected: the worker had just been recreated and its startup /health poll (still in wait_ready) started the instance 11550 ms before the job was enqueued (instances_before_job=1). Fixed by sending a warm-up job after deploy so the worker is ready before scaling to zero.

@@ -1,0 +1,1 @@
+Rejected: the trial revision was pre-started by DEPLOYMENT_ROLLOUT because the previous revision still had an instance, so the job hit a warm backend (instance started 272775 ms before enqueue). Kept for evidence; protocol changed to manual scaling 0 then auto before each trial.

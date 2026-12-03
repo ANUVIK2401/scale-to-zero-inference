@@ -1,0 +1,1 @@
+Rejected: aborted during trial 3 (Cloud Run returned 500 to the job request right after the switch to auto; the worker left it for reclaim). Trials 0 to 2 logs kept. Rerun with per-trial timeout and a run-until-5-valid loop.

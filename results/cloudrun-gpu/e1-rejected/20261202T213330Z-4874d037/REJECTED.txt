@@ -1,0 +1,1 @@
+Rejected: about 28 s after switching manual scaling back to auto, Cloud Run started an instance with no request (instance start 5394 ms before enqueue). Protocol changed to submit immediately after the switch and to mark trials valid only when the instance starts after enqueue.
