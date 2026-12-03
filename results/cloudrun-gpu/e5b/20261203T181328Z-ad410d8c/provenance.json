@@ -1,0 +1,6 @@
+{
+  "driver_revision_at_launch": "3f6f7c51b37158f7bbcfa428f191b0ae64651ebd",
+  "note": "The driver records settings.git_sha at collection. The benchmark and its worker were launched before later branch commits.",
+  "settings_git_sha_at_collection": "ed542e71bf9b165878844b0abb2b5f3abf437027",
+  "worker_token_fix_revision": "11edd119e9e165cb5c49c21d4aee748ec9aa0e98"
+}
