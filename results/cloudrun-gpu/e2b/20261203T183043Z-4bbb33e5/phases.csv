@@ -1,0 +1,8 @@
+trial,revision,status,instances_before_job,valid,start_to_first_token,instance_start,container_start,vllm_ready,first_token,done
+0,s2z-vllm-c-e2b-1203183044,done,0,True,142996,142,8005,141129,143138,143695
+1,s2z-vllm-c-e2b-1203183044,done,0,True,102695,160,3016,101855,102855,102996
+2,s2z-vllm-c-e2b-1203183044,done,0,True,106790,156,2818,104470,106946,107366
+3,s2z-vllm-c-e2b-1203183044,done,0,True,104699,121,2811,102690,104820,105279
+4,s2z-vllm-c-e2b-1203183044,running,0,False,,,-12982,,,
+5,s2z-vllm-c-e2b-1203183044,running,0,False,,122,,,,
+6,s2z-vllm-c-e2b-1203183044,done,0,True,108749,120,2835,106669,108869,109324

@@ -1,0 +1,3 @@
+worker-1  | [2m2026-12-03T18:30:43.404591Z[0m [32m INFO[0m [2mworker[0m[2m:[0m worker starting [3mworker_id[0m[2m=[0mw-01a23d2c4dcb75b3bb5af0127498757d [3mversion[0m[2m=[0m"0.1.0" [3menv[0m[2m=[0mcloudrun
+worker-1  | [2m2026-12-03T18:34:52.773627Z[0m [32m INFO[0m [2mworker[0m[2m:[0m backend ready [3mseconds[0m[2m=[0m249.360439156
+worker-1  | [2m2026-12-03T18:53:26.659226Z[0m [33m WARN[0m [2mworker::jobs[0m[2m:[0m retryable backend error; left pending [3mjob_id[0m[2m=[0m"01a23d41-19d3-70ae-a83b-184cfa9d1df7" [3merror[0m[2m=[0mstatus 500 Internal Server Error

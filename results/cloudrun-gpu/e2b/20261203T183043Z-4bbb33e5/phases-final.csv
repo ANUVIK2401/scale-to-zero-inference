@@ -1,0 +1,8 @@
+trial,revision,status,instances_before_job,valid,start_to_first_token,instance_start,container_start,vllm_ready,first_token,done,download_s,model_load_s,torch_compile_s,graph_capture_s,init_engine_s
+0,s2z-vllm-c-e2b-1203183044,done,0,True,142996,142,8005,141129,143138,143695,,5.593637,35.63,5.0,45.03
+1,s2z-vllm-c-e2b-1203183044,done,0,True,102695,160,3016,101855,102855,102996,,2.960237,29.15,4.0,36.74
+2,s2z-vllm-c-e2b-1203183044,done,0,True,106790,156,2818,104470,106946,107366,,3.421882,29.65,4.0,37.44
+3,s2z-vllm-c-e2b-1203183044,done,0,True,104699,121,2811,102690,104820,105279,,2.925075,29.72,4.0,37.47
+4,s2z-vllm-c-e2b-1203183044,running,0,False,,,-12982,,,,,,,,
+5,s2z-vllm-c-e2b-1203183044,running,0,False,,122,,,,,,,,,
+6,s2z-vllm-c-e2b-1203183044,done,0,True,108749,120,2835,106669,108869,109324,,2.905872,30.57,5.0,39.23
