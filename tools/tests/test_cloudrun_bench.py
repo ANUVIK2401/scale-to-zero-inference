@@ -1,3 +1,5 @@
+import pytest
+
 from cloudrun_bench import deploy_args, latencies, log_ms, log_phases, percentile, phase_row
 
 SYS = "projects/p/logs/run.googleapis.com%2Fvarlog%2Fsystem"
@@ -56,6 +58,21 @@ def test_phase_row_relative_to_enqueue() -> None:
     assert phase_row({**trial, "instance_start_ms": -1500})["valid"] is False, "started long before enqueue"
     assert row["start_to_first_token"] == 2700
     assert phase_row({**trial, "instances_before_job": 1})["valid"] is False
+
+
+@pytest.mark.parametrize("invalid_trial", [{"status": "running"}, {"first_token_at": None}])
+def test_phase_row_requires_completion_with_first_token(invalid_trial: dict[str, object]) -> None:
+    trial = {"trial": 0, "revision": "r", "status": "done", "instances_before_job": 0,
+             "enqueued_at": 1000, "instance_start_ms": 1500, "first_token_at": 4200,
+             "finished_at": 4300}
+    assert phase_row(trial)["valid"] is True
+    assert phase_row({**trial, **invalid_trial})["valid"] is False
+
+
+def test_deploy_args_baked_uses_prefixed_registry_package() -> None:
+    baked = deploy_args("baked", "qwen2.5-1.5b", eager=False)
+    assert baked[0] == ("--image=europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/"
+                        "s2z-cloudrun/s2z-vllm-qwen2.5-1.5b:v0.10.2")
 
 
 def test_deploy_args_variants() -> None:

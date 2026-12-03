@@ -67,7 +67,7 @@ def model_source(variant: str, model: str) -> str:
 
 
 def deploy_args(variant: str, model: str, eager: bool) -> list[str]:
-    image = f"{AR_REPO}/vllm-{model}:v{VLLM_VERSION}" if variant == "baked" else VLLM_IMAGE
+    image = f"{AR_REPO}/s2z-vllm-{model}:v{VLLM_VERSION}" if variant == "baked" else VLLM_IMAGE
     vargs = [f"--model={model_source(variant, model)}", "--dtype=float16" if "awq" not in model else "--dtype=auto",
              "--max-model-len=4096", f"--served-model-name={model}"]
     if eager:
@@ -142,18 +142,29 @@ def lane_ports() -> dict[str, str]:
     return {"GATEWAY_PORT": str(8080 + LANE), "WORKER_METRICS_PORT": str(9090 + LANE)}
 
 
+def compose_env(url: str, token_dir: Path) -> dict[str, str]:
+    return {**os.environ, "COMPOSE_DISABLE_ENV_FILE": "1", "BACKEND_URL": url,
+            "TOKEN_DIR": str(token_dir), **lane_ports()}
+
+
 def reset_stack(url: str, token_dir: Path, model: str) -> None:
     """Fresh Redis and worker: a job left by an aborted run would keep waking the backend."""
-    env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir), **lane_ports()}
-    subprocess.run([*COMPOSE, "down", "-v"], check=True, env=env, capture_output=True, text=True)
+    subprocess.run([*COMPOSE, "down", "-v"], check=True, env=compose_env(url, token_dir),
+                   capture_output=True, text=True)
     worker_up(url, token_dir, model, 4)
 
 
 def worker_up(url: str, token_dir: Path, model: str, concurrency: int) -> None:
-    env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir), "MODEL": model,
-           "WORKER_CONCURRENCY": str(concurrency), "WORKER_PREFETCH": str(concurrency), **lane_ports()}
+    env = {**compose_env(url, token_dir), "MODEL": model,
+           "WORKER_CONCURRENCY": str(concurrency), "WORKER_PREFETCH": str(concurrency)}
     subprocess.run([*COMPOSE, "up", "-d", "--force-recreate", "--no-build", "redis", "gateway", "worker"],
                    check=True, env=env, capture_output=True, text=True)
+
+
+def worker_logs(token_dir: Path) -> str:
+    logs = subprocess.run([*COMPOSE, "logs", "--no-color", "worker"],
+                          env=compose_env("x", token_dir), capture_output=True, text=True)
+    return logs.stdout + logs.stderr
 
 
 def read_logs(revision: str, since_ms: int) -> list[dict[str, object]]:
@@ -281,8 +292,7 @@ def cmd_cold(args: argparse.Namespace, tokens: TokenFile) -> Path:
                        **{k: job.get(k) for k in ("job_id", "status", "attempts", *TIMINGS)}, **log_phases(entries)})
         print(json.dumps(phase_row(trials[-1])), flush=True)
         if job.get("status") != "done":  # clear the pending job so it cannot wake the next trial
-            logs = subprocess.run(["docker", "logs", "s2z-cloudrun-worker-1"], capture_output=True, text=True)
-            (run / f"trial-{i}-worker.log").write_text(logs.stdout + logs.stderr)
+            (run / f"trial-{i}-worker.log").write_text(worker_logs(tokens.path.parent))
             reset_stack(url, tokens.path.parent, args.model)
             one_job(session, f"{run.name}-rewarm{i}", args.seed, 8, args.timeout)
         i += 1
@@ -293,7 +303,9 @@ def cmd_cold(args: argparse.Namespace, tokens: TokenFile) -> Path:
                                                        "max_tokens": args.max_tokens,
                                                        "trial_timeout_s": args.trial_timeout,
                                                        "protocol": "scaling=0 then scaling=auto, submit immediately; "
-                                                                   f"valid if serving instance started within "
+                                                                   "valid if the job completed with a first token "
+                                                                   "and no instance was present before the switch, "
+                                                                   f"with serving instance start within "
                                                                    f"{START_SLACK_MS} ms of enqueue"}))
     return run
 
@@ -309,7 +321,8 @@ def phase_row(t: Row) -> Row:
     start, enq = t.get("instance_start_ms"), t.get("enqueued_at")
     return {"trial": t["trial"], "revision": t["revision"], "status": t["status"],
             "instances_before_job": t["instances_before_job"],
-            "valid": t["instances_before_job"] == 0 and start is not None and enq is not None
+            "valid": t["status"] == "done" and t.get("first_token_at") is not None
+            and t["instances_before_job"] == 0 and start is not None and enq is not None
             and abs(int(start) - int(enq)) <= START_SLACK_MS,
             "start_to_first_token": (int(t["first_token_at"]) - int(start)) if start and t.get("first_token_at") else None, "instance_start": rel("instance_start_ms"),
             "container_start": rel("container_start_ms"), "vllm_ready": rel("vllm_ready_ms"),
@@ -464,15 +477,13 @@ def main() -> int:
     started = int(time.time() * 1000)
     run = {"cold": cmd_cold, "e5": cmd_e5, "e3": cmd_e3, "e7": cmd_e7, "billing": cmd_billing}[args.command](args, tokens)
     if run is not None:
+        (run / "worker.log").write_text(worker_logs(args.token_dir))
         time.sleep(120)  # monitoring lag
         token = sh("gcloud", "auth", "print-access-token").strip()
         secs = billable_seconds(started - 60_000, int(time.time() * 1000), token)
         write_json(run / "billable.json", {"window_start_ms": started - 60_000, "window_end_ms": int(time.time() * 1000),
                                            "billable_instance_seconds": secs,
                                            "metric": "run.googleapis.com/container/billable_instance_time"})
-        logs = subprocess.run([*COMPOSE, "logs", "--no-color", "worker"], capture_output=True, text=True,
-                              env={**os.environ, "BACKEND_URL": "x", "TOKEN_DIR": str(args.token_dir), **lane_ports()})
-        (run / "worker.log").write_text(logs.stdout)
         print(f"RUN {run.relative_to(ROOT)} billable_s={secs:.0f}", flush=True)
     return 0
 
