@@ -1,7 +1,11 @@
 //! Worker configuration from environment variables (ARCHITECTURE P2.1).
 
 use common::config::{env_lookup, parse_or, ConfigError};
+use std::io;
 use std::time::Duration;
+
+const TOKEN_READ_RETRIES: usize = 4;
+const TOKEN_READ_DELAY: Duration = Duration::from_millis(50);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BackendKind {
@@ -30,16 +34,32 @@ impl std::fmt::Debug for BackendAuth {
 }
 
 impl BackendAuth {
-    /// The current token, trimmed. Empty or unreadable files are errors.
-    pub fn token(&self) -> std::io::Result<String> {
-        let t = match self {
-            Self::Token(t) => t.trim().to_string(),
-            Self::File(p) => std::fs::read_to_string(p)?.trim().to_string(),
-        };
-        if t.is_empty() {
-            return Err(std::io::Error::other("empty bearer token"));
+    /// Read the current token, allowing a brief gap while a mounted file rotates.
+    pub async fn token(&self) -> io::Result<String> {
+        match self {
+            Self::Token(token) if token.trim().is_empty() => {
+                Err(io::Error::other("empty bearer token"))
+            }
+            Self::Token(token) => Ok(token.trim().to_owned()),
+            Self::File(path) => Self::read_token_file(path).await,
         }
-        Ok(t)
+    }
+
+    async fn read_token_file(path: &str) -> io::Result<String> {
+        let mut retries = TOKEN_READ_RETRIES;
+        loop {
+            let error = match std::fs::read_to_string(path) {
+                Ok(token) if !token.trim().is_empty() => return Ok(token.trim().to_owned()),
+                Ok(_) => io::Error::other("empty bearer token"),
+                Err(error) if error.kind() == io::ErrorKind::NotFound => error,
+                Err(error) => return Err(error),
+            };
+            if retries == 0 {
+                return Err(error);
+            }
+            retries -= 1;
+            tokio::time::sleep(TOKEN_READ_DELAY).await;
+        }
     }
 }
 
@@ -183,8 +203,8 @@ mod tests {
         assert!(WorkerConfig::from_lookup(&bad).is_err());
     }
 
-    #[test]
-    fn bearer_token_env_and_file() {
+    #[tokio::test]
+    async fn bearer_token_env_and_file() {
         assert_eq!(
             WorkerConfig::from_lookup(&|_| None).unwrap().backend_auth,
             None
@@ -194,7 +214,7 @@ mod tests {
             .unwrap()
             .backend_auth
             .unwrap();
-        assert_eq!(auth.token().unwrap(), "abc");
+        assert_eq!(auth.token().await.unwrap(), "abc");
         assert!(
             !format!("{auth:?}").contains("abc"),
             "token must be redacted"
@@ -208,18 +228,64 @@ mod tests {
             .unwrap()
             .backend_auth
             .unwrap();
-        assert_eq!(auth.token().unwrap(), "t1");
+        assert_eq!(auth.token().await.unwrap(), "t1");
         std::fs::write(&path, "t2").unwrap();
-        assert_eq!(auth.token().unwrap(), "t2", "file is re-read");
+        assert_eq!(auth.token().await.unwrap(), "t2", "file is re-read");
         std::fs::write(&path, "").unwrap();
-        assert!(auth.token().is_err());
+        assert!(auth.token().await.is_err());
         std::fs::remove_file(&path).unwrap();
-        assert!(auth.token().is_err());
+        assert!(auth.token().await.is_err());
 
         let both = |k: &str| {
             k.starts_with("BACKEND_BEARER_TOKEN")
                 .then(|| "x".to_string())
         };
         assert!(WorkerConfig::from_lookup(&both).is_err());
+    }
+    fn token_fixture() -> (std::path::PathBuf, BackendAuth) {
+        let path = std::env::temp_dir().join(format!("s2z-token-{}", uuid::Uuid::now_v7()));
+        let auth = BackendAuth::File(path.to_string_lossy().into_owned());
+        (path, auth)
+    }
+
+    #[tokio::test]
+    async fn token_file_reads_atomic_replacement() {
+        let (path, auth) = token_fixture();
+        let replacement = path.with_extension("tmp");
+        std::fs::write(&path, "fixture-before").unwrap();
+        assert_eq!(auth.token().await.unwrap(), "fixture-before");
+        std::fs::write(&replacement, "fixture-after\n").unwrap();
+        std::fs::rename(replacement, &path).unwrap();
+        let refreshed = auth.token().await;
+        std::fs::remove_file(path).unwrap();
+        assert_eq!(refreshed.unwrap(), "fixture-after");
+    }
+
+    #[tokio::test]
+    async fn token_file_recovers_after_transient_missing_or_empty_read() {
+        for initial in [None, Some(" \n")] {
+            let (path, auth) = token_fixture();
+            if let Some(contents) = initial {
+                std::fs::write(&path, contents).unwrap();
+            }
+            let mut read = std::pin::pin!(auth.token());
+            assert!(futures_util::poll!(read.as_mut()).is_pending());
+            std::fs::write(&path, "fixture-after").unwrap();
+            let refreshed = tokio::time::timeout(Duration::from_secs(1), read).await;
+            std::fs::remove_file(path).unwrap();
+            assert_eq!(refreshed.unwrap().unwrap(), "fixture-after");
+        }
+    }
+
+    #[tokio::test]
+    async fn token_file_returns_error_after_retry_budget() {
+        let (_, auth) = token_fixture();
+        let mut read = std::pin::pin!(auth.token());
+        assert!(futures_util::poll!(read.as_mut()).is_pending());
+        let error = tokio::time::timeout(Duration::from_secs(1), read)
+            .await
+            .expect("retry budget must fit inside a second")
+            .unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::NotFound);
     }
 }

@@ -90,7 +90,7 @@ pub fn build_client(cfg: &WorkerConfig) -> reqwest::Result<reqwest::Client> {
 }
 
 /// Attach `Authorization: Bearer` when BACKEND_BEARER_TOKEN(_FILE) is set.
-pub fn with_auth(
+async fn with_auth(
     req: reqwest::RequestBuilder,
     cfg: &WorkerConfig,
 ) -> Result<reqwest::RequestBuilder, BackendError> {
@@ -98,6 +98,7 @@ pub fn with_auth(
         None => Ok(req),
         Some(a) => a
             .token()
+            .await
             .map(|t| req.bearer_auth(t))
             .map_err(|e| BackendError::Retryable(format!("bearer token: {e}"))),
     }
@@ -125,12 +126,17 @@ pub async fn stream_chat(
     // instance boots; keep asking within REQUEST_TIMEOUT so the cold start does not cost an attempt.
     let deadline = std::time::Instant::now() + cfg.request_timeout;
     let resp = loop {
-        // Each send gets reqwest's per-request timeout; cap the whole 429 loop at the same deadline.
-        let send = with_auth(http.post(&url).json(&body), cfg)?.send();
+        // Authentication and every send share the deadline across 429 retries.
+        let send = async {
+            with_auth(http.post(&url).json(&body), cfg)
+                .await?
+                .send()
+                .await
+                .map_err(|e| BackendError::Retryable(e.to_string()))
+        };
         let resp = tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), send)
             .await
-            .map_err(|_| BackendError::Retryable("request timeout".into()))?
-            .map_err(|e| BackendError::Retryable(e.to_string()))?;
+            .map_err(|_| BackendError::Retryable("request timeout".into()))??;
         if resp.status() != reqwest::StatusCode::TOO_MANY_REQUESTS
             || std::time::Instant::now() + SCALE_UP_RETRY >= deadline
         {
@@ -175,7 +181,7 @@ pub async fn stream_chat(
 async fn is_ready(http: &reqwest::Client, cfg: &WorkerConfig) -> bool {
     let base = cfg.backend_url.trim_end_matches('/');
     let health = format!("{base}{}", cfg.backend_health_path);
-    let Ok(req) = with_auth(http.get(health), cfg) else {
+    let Ok(req) = with_auth(http.get(health), cfg).await else {
         return false;
     };
     let healthy = matches!(req.send().await, Ok(r) if r.status().is_success());
@@ -236,24 +242,26 @@ mod tests {
         assert!(acc.first_token_at.is_some());
     }
 
-    #[test]
-    fn with_auth_sets_bearer_header() {
+    #[tokio::test]
+    async fn with_auth_sets_bearer_header() {
         let mut cfg = WorkerConfig::from_lookup(&|_| None).unwrap();
         let http = reqwest::Client::new();
         let req = with_auth(http.get("http://x/health"), &cfg)
+            .await
             .unwrap()
             .build()
             .unwrap();
         assert!(req.headers().get("authorization").is_none());
         cfg.backend_auth = Some(crate::config::BackendAuth::Token("tok".into()));
         let req = with_auth(http.get("http://x/health"), &cfg)
+            .await
             .unwrap()
             .build()
             .unwrap();
         assert_eq!(req.headers()["authorization"], "Bearer tok");
         cfg.backend_auth = Some(crate::config::BackendAuth::File("/nonexistent/s2z".into()));
         assert!(matches!(
-            with_auth(http.get("http://x/health"), &cfg),
+            with_auth(http.get("http://x/health"), &cfg).await,
             Err(BackendError::Retryable(_))
         ));
     }
