@@ -82,6 +82,10 @@ pub fn build_client(cfg: &WorkerConfig) -> reqwest::Result<reqwest::Client> {
     reqwest::Client::builder()
         .timeout(cfg.request_timeout)
         .connect_timeout(Duration::from_secs(5))
+        // Never reuse an idle connection: after the backend scales to zero, a reused connection
+        // was observed to hang until request_timeout (Docker Desktop NAT to Cloud Run).
+        .pool_max_idle_per_host(0)
+        .tcp_keepalive(Duration::from_secs(30))
         .build()
 }
 
