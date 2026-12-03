@@ -1,0 +1,6 @@
+{
+  "image_digest": "sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa",
+  "image_size_bytes": 16319122078,
+  "source": "results/cloudrun-gpu/setup/e2b-20261203T183035Z-9e8e02cb/artifact.json",
+  "source_field": "artifact_registry_image.metadata.imageSizeBytes"
+}
