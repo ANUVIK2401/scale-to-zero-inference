@@ -1,0 +1,16 @@
+{
+  "duplicate_completion_log_events": 0,
+  "duplicate_completions": 0,
+  "job_hashes_expected": 200,
+  "job_hashes_found": 200,
+  "job_hashes_with_duplicate_field": 0,
+  "redis_container": "s2z-cloudrun-redis-1",
+  "redis_read": "Read-only EVAL_RO checked EXISTS and HGET duplicate_completions for each job:<job_id> in jobs.csv. The completion script creates the field only when a second completion loses.",
+  "run_id": "20261203T060500Z-febab646",
+  "source_job_ids": "jobs.csv",
+  "source_worker_log": "worker.log",
+  "worker_metric": "duplicate_completions_total",
+  "worker_metric_endpoint": "http://127.0.0.1:9090/metrics",
+  "worker_metric_exported": false,
+  "worker_metric_value": null
+}
