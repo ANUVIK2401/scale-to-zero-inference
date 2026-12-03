@@ -23,11 +23,14 @@ from load_test import TIMINGS, collect_jobs, git_sha, local_session, new_run, su
 
 PROJECT = "project-906be6f7-8479-464b-a26"
 REGION = "europe-west1"
-SERVICE = "s2z-vllm"
-GATEWAY = "http://127.0.0.1:8080"
+# One lane = one Cloud Run service + one local compose stack, so experiments can run in parallel.
+SERVICE = os.environ.get("S2Z_SERVICE", "s2z-vllm")
+LANE = int(os.environ.get("S2Z_LANE", "0"))
+GATEWAY = f"http://127.0.0.1:{8080 + LANE}"
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "cloudrun-gpu"
-COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml"), "-f", str(ROOT / "docker-compose.cloudrun.yml")]
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml"), "-f", str(ROOT / "docker-compose.cloudrun.yml"),
+           *(["-p", f"s2z-lane{LANE}"] if LANE else [])]
 TOKEN_REFRESH_S = 60  # gcloud reuses its cached identity token until expiry, so poll often
 VLLM_IMAGE = "docker.io/vllm/vllm-openai:v0.10.2"
 VLLM_VERSION = "0.10.2"
@@ -135,16 +138,20 @@ class TokenFile:
         return {"Authorization": f"Bearer {self.path.read_text().strip()}"}
 
 
+def lane_ports() -> dict[str, str]:
+    return {"GATEWAY_PORT": str(8080 + LANE), "WORKER_METRICS_PORT": str(9090 + LANE)}
+
+
 def reset_stack(url: str, token_dir: Path, model: str) -> None:
     """Fresh Redis and worker: a job left by an aborted run would keep waking the backend."""
-    env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir)}
+    env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir), **lane_ports()}
     subprocess.run([*COMPOSE, "down", "-v"], check=True, env=env, capture_output=True, text=True)
     worker_up(url, token_dir, model, 4)
 
 
 def worker_up(url: str, token_dir: Path, model: str, concurrency: int) -> None:
     env = {**os.environ, "BACKEND_URL": url, "TOKEN_DIR": str(token_dir), "MODEL": model,
-           "WORKER_CONCURRENCY": str(concurrency), "WORKER_PREFETCH": str(concurrency)}
+           "WORKER_CONCURRENCY": str(concurrency), "WORKER_PREFETCH": str(concurrency), **lane_ports()}
     subprocess.run([*COMPOSE, "up", "-d", "--force-recreate", "--no-build", "redis", "gateway", "worker"],
                    check=True, env=env, capture_output=True, text=True)
 
@@ -325,7 +332,7 @@ def stats(rows: Sequence[Row]) -> dict[str, object]:
 
 def cmd_e5(args: argparse.Namespace, tokens: TokenFile) -> Path:
     """Burst-idle-burst, same shape and seed as GKE E5 (50 jobs, 32 tokens, 600 s idle)."""
-    run = new_run(RESULTS / "e5")
+    run = new_run(RESULTS / (args.experiment if args.experiment.startswith("e5") else "e5"))
     session = local_session()
     rev = deploy(args.variant, args.model, args.eager, suffix("e5"), health_check=True)
     one_job(session, f"{run.name}-warmup", args.seed, 8, args.timeout)
@@ -344,7 +351,7 @@ def cmd_e5(args: argparse.Namespace, tokens: TokenFile) -> Path:
                "window_end_ms": t2, "zero_at_ms": zero_ms, "instance_start_times_ms": starts,
                "burst2_cold": any(t1 + int(args.idle * 1000) - 5000 <= s <= t2 for s in starts), **rev}
     write_json(run / "summary.json", summary)
-    write_json(run / "settings.json", settings(args, {"experiment": "e5", "burst": args.burst, "idle_seconds": args.idle,
+    write_json(run / "settings.json", settings(args, {"experiment": run.parent.name, "burst": args.burst, "idle_seconds": args.idle,
                                                        "max_tokens": args.max_tokens, "image_digest": rev["image_digest"],
                                                        "vllm_args": rev["args"]}))
     print(json.dumps({k: summary[k] for k in ("burst1", "burst2", "burst2_cold")}), flush=True)
@@ -463,6 +470,9 @@ def main() -> int:
         write_json(run / "billable.json", {"window_start_ms": started - 60_000, "window_end_ms": int(time.time() * 1000),
                                            "billable_instance_seconds": secs,
                                            "metric": "run.googleapis.com/container/billable_instance_time"})
+        logs = subprocess.run([*COMPOSE, "logs", "--no-color", "worker"], capture_output=True, text=True,
+                              env={**os.environ, "BACKEND_URL": "x", "TOKEN_DIR": str(args.token_dir), **lane_ports()})
+        (run / "worker.log").write_text(logs.stdout)
         print(f"RUN {run.relative_to(ROOT)} billable_s={secs:.0f}", flush=True)
     return 0
 
