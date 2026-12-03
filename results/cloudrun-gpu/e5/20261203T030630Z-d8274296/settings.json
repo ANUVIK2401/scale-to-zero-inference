@@ -1,0 +1,40 @@
+{
+  "burst": 50,
+  "eager": true,
+  "env": "cloudrun",
+  "experiment": "e5",
+  "git_sha": "93e8e82e2495a7e8ebd2f0501e2f84a1a8dcdd39",
+  "gpu": "nvidia-l4 x1 (no zonal redundancy)",
+  "hf_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "idle_seconds": 600.0,
+  "image_digest": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+  "max_tokens": 32,
+  "model": "qwen2.5-1.5b",
+  "region": "europe-west1",
+  "resources": [
+    "--gpu=1",
+    "--gpu-type=nvidia-l4",
+    "--no-gpu-zonal-redundancy",
+    "--cpu=8",
+    "--memory=32Gi",
+    "--no-cpu-throttling",
+    "--min-instances=0",
+    "--max-instances=1",
+    "--concurrency=64",
+    "--timeout=900",
+    "--no-allow-unauthenticated",
+    "--port=8000"
+  ],
+  "seed": 42,
+  "service": "s2z-vllm",
+  "started_at": "2026-12-03T03:25:28.613664+00:00",
+  "variant": "hf",
+  "vllm_args": [
+    "--model=Qwen/Qwen2.5-1.5B-Instruct",
+    "--dtype=float16",
+    "--max-model-len=4096",
+    "--served-model-name=qwen2.5-1.5b",
+    "--enforce-eager"
+  ],
+  "vllm_version": "0.10.2"
+}

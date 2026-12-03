@@ -1,0 +1,6 @@
+{
+  "billable_instance_seconds": 1421.3220561390708,
+  "metric": "run.googleapis.com/container/billable_instance_time",
+  "window_end_ms": 1796268449550,
+  "window_start_ms": 1796267130630
+}
