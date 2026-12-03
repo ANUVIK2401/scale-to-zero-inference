@@ -1,0 +1,336 @@
+{
+  "metric": "run.googleapis.com/container/billable_instance_time",
+  "point_aggregation": "sum delta values reported by Monitoring within the query interval",
+  "pricing_fetch_date": "2026-12-02",
+  "pricing_url": "https://cloud.google.com/run/pricing",
+  "query_end": "2026-12-03T19:43:00Z",
+  "query_start": "2026-11-27T00:00:00Z",
+  "rates": {
+    "gib": 32,
+    "gib_per_second": 2e-06,
+    "l4": 1,
+    "l4_per_second": 0.0001867,
+    "vcpu": 8,
+    "vcpu_per_second": 1.8e-05
+  },
+  "region": "europe-west1",
+  "services": [
+    {
+      "billable_instance_seconds": 28340.82776261156,
+      "region": "europe-west1",
+      "series": [
+        {
+          "billable_instance_seconds": 351.31790305367895,
+          "earliest_interval_start": "2026-12-02T20:44:00.001Z",
+          "latest_interval_end": "2026-12-02T20:56:00Z",
+          "metric_labels": {},
+          "points": 12,
+          "revision": "s2z-vllm-00006-jxt"
+        },
+        {
+          "billable_instance_seconds": 207.4040236927582,
+          "earliest_interval_start": "2026-12-02T20:39:00.001Z",
+          "latest_interval_end": "2026-12-02T20:50:00Z",
+          "metric_labels": {},
+          "points": 11,
+          "revision": "s2z-vllm-e1-1202203925"
+        },
+        {
+          "billable_instance_seconds": 334.122111665,
+          "earliest_interval_start": "2026-12-02T20:51:00.001Z",
+          "latest_interval_end": "2026-12-02T21:05:00Z",
+          "metric_labels": {},
+          "points": 14,
+          "revision": "s2z-vllm-e1-1202205131"
+        },
+        {
+          "billable_instance_seconds": 207.420640584,
+          "earliest_interval_start": "2026-12-02T21:00:00.001Z",
+          "latest_interval_end": "2026-12-02T21:11:00Z",
+          "metric_labels": {},
+          "points": 11,
+          "revision": "s2z-vllm-e1-1202210018"
+        },
+        {
+          "billable_instance_seconds": 719.4841207673505,
+          "earliest_interval_start": "2026-12-02T21:00:00.001Z",
+          "latest_interval_end": "2026-12-02T21:20:00Z",
+          "metric_labels": {},
+          "points": 20,
+          "revision": "s2z-vllm-e1-1202210034"
+        },
+        {
+          "billable_instance_seconds": 977.065461172,
+          "earliest_interval_start": "2026-12-02T21:10:00.001Z",
+          "latest_interval_end": "2026-12-02T21:43:00Z",
+          "metric_labels": {},
+          "points": 33,
+          "revision": "s2z-vllm-e1-1202211053"
+        },
+        {
+          "billable_instance_seconds": 614.670056316,
+          "earliest_interval_start": "2026-12-02T21:33:00.001Z",
+          "latest_interval_end": "2026-12-02T21:52:00Z",
+          "metric_labels": {},
+          "points": 19,
+          "revision": "s2z-vllm-e1-1202213330"
+        },
+        {
+          "billable_instance_seconds": 1138.6468587279999,
+          "earliest_interval_start": "2026-12-02T21:42:00.001Z",
+          "latest_interval_end": "2026-12-02T22:22:00Z",
+          "metric_labels": {},
+          "points": 35,
+          "revision": "s2z-vllm-e1-1202214250"
+        },
+        {
+          "billable_instance_seconds": 2260.429264170267,
+          "earliest_interval_start": "2026-12-02T22:12:00.001Z",
+          "latest_interval_end": "2026-12-02T23:11:00Z",
+          "metric_labels": {},
+          "points": 56,
+          "revision": "s2z-vllm-e1-1202221243"
+        },
+        {
+          "billable_instance_seconds": 910.788093493,
+          "earliest_interval_start": "2026-12-02T20:17:00.001Z",
+          "latest_interval_end": "2026-12-02T20:39:00Z",
+          "metric_labels": {},
+          "points": 22,
+          "revision": "s2z-vllm-e10-1202201659"
+        },
+        {
+          "billable_instance_seconds": 404.809054911,
+          "earliest_interval_start": "2026-12-02T20:28:00.001Z",
+          "latest_interval_end": "2026-12-02T20:41:00Z",
+          "metric_labels": {},
+          "points": 13,
+          "revision": "s2z-vllm-e10-1202202826"
+        },
+        {
+          "billable_instance_seconds": 187.18137498404394,
+          "earliest_interval_start": "2026-12-02T20:34:00.001Z",
+          "latest_interval_end": "2026-12-02T20:44:00Z",
+          "metric_labels": {},
+          "points": 10,
+          "revision": "s2z-vllm-e11-1202203439"
+        },
+        {
+          "billable_instance_seconds": 639.638265766,
+          "earliest_interval_start": "2026-12-03T18:16:00.001Z",
+          "latest_interval_end": "2026-12-03T18:34:00Z",
+          "metric_labels": {},
+          "points": 17,
+          "revision": "s2z-vllm-e2a-1203181606"
+        },
+        {
+          "billable_instance_seconds": 2053.396072977629,
+          "earliest_interval_start": "2026-12-03T18:24:00.001Z",
+          "latest_interval_end": "2026-12-03T19:12:00Z",
+          "metric_labels": {},
+          "points": 47,
+          "revision": "s2z-vllm-e2a-1203182427"
+        },
+        {
+          "billable_instance_seconds": 1871.9300796359998,
+          "earliest_interval_start": "2026-12-03T19:03:00.001Z",
+          "latest_interval_end": "2026-12-03T19:43:00Z",
+          "metric_labels": {},
+          "points": 40,
+          "revision": "s2z-vllm-e2a-1203190303"
+        },
+        {
+          "billable_instance_seconds": 888.832558573,
+          "earliest_interval_start": "2026-12-02T23:00:00.001Z",
+          "latest_interval_end": "2026-12-03T01:10:00Z",
+          "metric_labels": {},
+          "points": 42,
+          "revision": "s2z-vllm-e2c-1202230026"
+        },
+        {
+          "billable_instance_seconds": 689.4241842721704,
+          "earliest_interval_start": "2026-12-03T01:01:00.001Z",
+          "latest_interval_end": "2026-12-03T01:40:00Z",
+          "metric_labels": {},
+          "points": 34,
+          "revision": "s2z-vllm-e2c-1203010116"
+        },
+        {
+          "billable_instance_seconds": 1517.5219241002146,
+          "earliest_interval_start": "2026-12-03T01:31:00.001Z",
+          "latest_interval_end": "2026-12-03T02:07:00Z",
+          "metric_labels": {},
+          "points": 36,
+          "revision": "s2z-vllm-e2c-1203013118"
+        },
+        {
+          "billable_instance_seconds": 270.256152794,
+          "earliest_interval_start": "2026-12-03T03:31:00.001Z",
+          "latest_interval_end": "2026-12-03T03:42:00Z",
+          "metric_labels": {},
+          "points": 11,
+          "revision": "s2z-vllm-e3r0-1203033106"
+        },
+        {
+          "billable_instance_seconds": 255.531721589275,
+          "earliest_interval_start": "2026-12-03T06:08:00.001Z",
+          "latest_interval_end": "2026-12-03T06:19:00Z",
+          "metric_labels": {},
+          "points": 11,
+          "revision": "s2z-vllm-e3r0-1203060838"
+        },
+        {
+          "billable_instance_seconds": 816.755531166386,
+          "earliest_interval_start": "2026-12-03T03:33:00.001Z",
+          "latest_interval_end": "2026-12-03T04:01:00Z",
+          "metric_labels": {},
+          "points": 28,
+          "revision": "s2z-vllm-e3r1-1203033345"
+        },
+        {
+          "billable_instance_seconds": 1797.06731419,
+          "earliest_interval_start": "2026-12-03T06:11:00.001Z",
+          "latest_interval_end": "2026-12-03T18:33:00Z",
+          "metric_labels": {},
+          "points": 50,
+          "revision": "s2z-vllm-e3r1-1203061116"
+        },
+        {
+          "billable_instance_seconds": 314.81029779765805,
+          "earliest_interval_start": "2026-12-03T03:27:00.001Z",
+          "latest_interval_end": "2026-12-03T03:39:00Z",
+          "metric_labels": {},
+          "points": 12,
+          "revision": "s2z-vllm-e3w-1203032737"
+        },
+        {
+          "billable_instance_seconds": 327.52315737,
+          "earliest_interval_start": "2026-12-03T06:05:00.001Z",
+          "latest_interval_end": "2026-12-03T06:17:00Z",
+          "metric_labels": {},
+          "points": 12,
+          "revision": "s2z-vllm-e3w-1203060500"
+        },
+        {
+          "billable_instance_seconds": 1361.2264858510712,
+          "earliest_interval_start": "2026-12-03T03:06:00.001Z",
+          "latest_interval_end": "2026-12-03T03:37:00Z",
+          "metric_labels": {},
+          "points": 31,
+          "revision": "s2z-vllm-e5-1203030630"
+        },
+        {
+          "billable_instance_seconds": 902.0172592040001,
+          "earliest_interval_start": "2026-12-03T01:59:00.001Z",
+          "latest_interval_end": "2026-12-03T02:23:00Z",
+          "metric_labels": {},
+          "points": 24,
+          "revision": "s2z-vllm-e6-1203015904"
+        },
+        {
+          "billable_instance_seconds": 1571.462422355,
+          "earliest_interval_start": "2026-12-03T02:14:00.001Z",
+          "latest_interval_end": "2026-12-03T02:54:00Z",
+          "metric_labels": {},
+          "points": 40,
+          "revision": "s2z-vllm-e6-1203021432"
+        },
+        {
+          "billable_instance_seconds": 1366.480639893,
+          "earliest_interval_start": "2026-12-03T02:44:00.001Z",
+          "latest_interval_end": "2026-12-03T03:16:00Z",
+          "metric_labels": {},
+          "points": 32,
+          "revision": "s2z-vllm-e6-1203024433"
+        },
+        {
+          "billable_instance_seconds": 671.251035998,
+          "earliest_interval_start": "2026-12-03T03:53:00.001Z",
+          "latest_interval_end": "2026-12-03T04:10:00Z",
+          "metric_labels": {},
+          "points": 17,
+          "revision": "s2z-vllm-e7-1203035305"
+        },
+        {
+          "billable_instance_seconds": 2271.1655308926847,
+          "earliest_interval_start": "2026-12-03T04:00:00.001Z",
+          "latest_interval_end": "2026-12-03T06:14:00Z",
+          "metric_labels": {},
+          "points": 60,
+          "revision": "s2z-vllm-e7-1203040033"
+        },
+        {
+          "billable_instance_seconds": 441.19816464837265,
+          "earliest_interval_start": "2026-12-02T20:11:00.001Z",
+          "latest_interval_end": "2026-12-02T20:26:00Z",
+          "metric_labels": {},
+          "points": 15,
+          "revision": "s2z-vllm-init"
+        }
+      ],
+      "service": "s2z-vllm"
+    },
+    {
+      "billable_instance_seconds": 6297.004854071301,
+      "region": "europe-west1",
+      "series": [
+        {
+          "billable_instance_seconds": 423.216193436,
+          "earliest_interval_start": "2026-12-03T06:00:00.001Z",
+          "latest_interval_end": "2026-12-03T06:14:00Z",
+          "metric_labels": {},
+          "points": 14,
+          "revision": "s2z-vllm-b-b0"
+        },
+        {
+          "billable_instance_seconds": 1143.073565105,
+          "earliest_interval_start": "2026-12-03T18:49:00.001Z",
+          "latest_interval_end": "2026-12-03T19:19:00Z",
+          "metric_labels": {},
+          "points": 30,
+          "revision": "s2z-vllm-b-e2b-eager-1203184915"
+        },
+        {
+          "billable_instance_seconds": 3396.984882223696,
+          "earliest_interval_start": "2026-12-03T06:05:00.001Z",
+          "latest_interval_end": "2026-12-03T18:23:00Z",
+          "metric_labels": {},
+          "points": 93,
+          "revision": "s2z-vllm-b-e5-1203060504"
+        },
+        {
+          "billable_instance_seconds": 1333.7302133066053,
+          "earliest_interval_start": "2026-12-03T18:13:00.001Z",
+          "latest_interval_end": "2026-12-03T18:58:00Z",
+          "metric_labels": {},
+          "points": 41,
+          "revision": "s2z-vllm-b-e5-1203181328"
+        }
+      ],
+      "service": "s2z-vllm-b"
+    },
+    {
+      "billable_instance_seconds": 1597.4162815737318,
+      "region": "europe-west1",
+      "series": [
+        {
+          "billable_instance_seconds": 308.851102038,
+          "earliest_interval_start": "2026-12-03T18:31:00.001Z",
+          "latest_interval_end": "2026-12-03T18:42:00Z",
+          "metric_labels": {},
+          "points": 11,
+          "revision": "s2z-vllm-c-00001-vv4"
+        },
+        {
+          "billable_instance_seconds": 1288.5651795357319,
+          "earliest_interval_start": "2026-12-03T18:34:00.001Z",
+          "latest_interval_end": "2026-12-03T19:27:00Z",
+          "metric_labels": {},
+          "points": 49,
+          "revision": "s2z-vllm-c-e2b-1203183044"
+        }
+      ],
+      "service": "s2z-vllm-c"
+    }
+  ]
+}

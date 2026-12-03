@@ -81,6 +81,8 @@ List-price estimates use the Cloud Monitoring billable instance time metric. Eac
 
 All costs in this table are computed estimates. For E5b the estimate prorates the monitoring samples that cross the burst window boundaries.
 
+Across all Cloud Run GPU sessions, Monitoring reported 36235.249 billable instance seconds (10.065 GPU hours), for $14.30 in estimated Cloud Run charges. The final listings show zero prefixed services, buckets and repositories. [All-session calculation](../results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json) · [Teardown proof](../results/cloudrun-gpu/teardown/20261203T194207Z-373b5d40/proof.txt)
+
 ### Cloud Run exclusions
 
 Within the reported E1 series, trial 2 had an instance start 2377 ms before enqueue. Trial 5 recorded output from the previous instance shutting down, with no fresh instance-start marker or first token before collection stopped. [E1 trial timings](../results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trials.csv) · [Trial 5 logs](../results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trial-5-logs.json)
