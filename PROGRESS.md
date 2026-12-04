@@ -17,9 +17,9 @@ Exit: repo on GitHub, CI green, CARC GPU types noted.
 | T0.5 | docker-compose.yml: redis:7 with AOF, placeholder services | P0.5 | `docker compose config -q` exits 0 | [x] | COMPOSE_OK; gateway/worker services land in T1.18 instead of placeholders |
 | T0.6 | CI workflow: fmt, clippy -D warnings, cargo test, pytest, Redis 7 service | P0.6 | `.github/workflows/ci.yml` parses (`python3 -c "import yaml..."`) | [x] | CI_YAML_OK; REDIS_URL set for integration tests |
 | T0.7 | Container runtime available (Docker Desktop or Colima) | P0.8 | `docker info` succeeds | [x] | Docker Desktop 29.9.2 up: 10 CPU, 7.7 GiB VM; colima not needed |
-| T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [GATE] | repo created PUBLIC; push rejected: OAuth token lacks `workflow` scope (needed for .github/workflows/ci.yml). Owner: see RUN_ME.md |
-| T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [ ] | after T0.8 push |
-| T0.10 | CARC login check: `noderes -c -g`, `noderes -f -g`; note GPU types | P0 / phase 0 | GPU types recorded in Decisions | [GATE] | G2 |
+| T0.8 | Create public repo ANUVIK2401/scale-to-zero-inference, push | P0.9 | `gh repo view ANUVIK2401/scale-to-zero-inference` works | [x] | 2026-12-04: repo public, pushes and PRs #1 to #5 merged |
+| T0.9 | CI green on GitHub | P0 accept | `gh run list -L1` shows success | [x] | 2026-12-04: CI green on main after PR #5 (`gh run list`) |
+| T0.10 | CARC login check: `noderes -c -g`, `noderes -f -g`; note GPU types | P0 / phase 0 | GPU types recorded in Decisions | dropped | 2026-12-04: dropped: GPU results come from Cloud Run L4 |
 | T0.11 | Confirm GCP still on Free Trial; note remaining credit and expiry | P0 / phase 0 | Row in Trial credit log | [GATE] | G1 |
 | T0.12 | Switch to phase-by-phase execution (/next <phase>, one phase per session) | owner request | `/next` doc and CLAUDE.md session scope updated | [x] | next.md: no arg = 1 task, /next <phase> = that phase only; CLAUDE.md: one phase per session |
 
@@ -109,10 +109,10 @@ CARC state: runbook ready, not yet run. No benchmark results exist under results
 | T4.4 | carc/vllm_e2e.sbatch | P8.4 | shellcheck; `--dry-run` prints flow | [ ] | |
 | T4.5 | carc/model_load.sbatch (storage tiers, 3 cold starts each) | P8.5 | shellcheck; `--dry-run` prints flow | [ ] | |
 | T4.6 | Fail-fast checks and full dry run of all CARC scripts | P8.6 | dry run output saved in task notes | [ ] | |
-| T4.7 | Owner runs setup + sbatch on CARC, copies results back | P8 accept | results/carc/e1c, e2c, e5 exist | [GATE] | G2 |
-| T4.8 | Owner confirms CARC allows Redis/gateway in a CPU job reachable by GPU jobs | P8b pre | answer in Decisions | [GATE] | G2, optional |
-| T4.9 | crates/slurm-scaler + carc/gpu_worker.sbatch | P8b.1-2 | `make test` green | [ ] | after T4.8 |
-| T4.10 | Owner runs E7, 3 runs | P8b.3-4 | results/carc/e7/ | [GATE] | G2, optional |
+| T4.7 | Owner runs setup + sbatch on CARC, copies results back | P8 accept | results/carc/e1c, e2c, e5 exist | dropped | 2026-12-04: dropped: GPU results come from Cloud Run L4 |
+| T4.8 | Owner confirms CARC allows Redis/gateway in a CPU job reachable by GPU jobs | P8b pre | answer in Decisions | dropped | 2026-12-04: dropped: GPU results come from Cloud Run L4 |
+| T4.9 | crates/slurm-scaler + carc/gpu_worker.sbatch | P8b.1-2 | `make test` green | dropped | 2026-12-04: dropped: GPU results come from Cloud Run L4 |
+| T4.10 | Owner runs E7, 3 runs | P8b.3-4 | results/carc/e7/ | dropped | 2026-12-04: dropped: GPU results come from Cloud Run L4 |
 
 ## Phase 5: GKE trial, CPU only (Dec 8 to 14)
 Exit: all GKE results captured; dashboards recorded.
@@ -120,13 +120,13 @@ Exit: all GKE results captured; dashboards recorded.
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
 | T5.1 | Owner confirms Free Trial, credit, expiry, us-central1 CPU quotas | P6.1 | Trial credit log row; quotas in Decisions | [GATE] | G1 |
-| T5.2 | infra/gke Terraform (zonal cluster, system pool, worker pool 0..2 with label+taint, Artifact Registry; no GPU, no LB) | P6.2 | `terraform fmt -check` and `terraform validate` pass | [ ] | |
-| T5.3 | deploy/overlays/gke (nodeSelector, toleration, Ollama, preStop, grace 360) | P2.6 / P6.5 | `kubectl kustomize deploy/overlays/gke` renders | [ ] | |
-| T5.4 | Dockerfile for Ollama with qwen2.5:0.5b baked in; amd64 buildx targets in Makefile (no push) | P6.4 | `make images-amd64` builds locally | [ ] | |
-| T5.5 | `terraform plan` (only if credentials already work) and RUN_ME.md apply steps | P6.3 | plan output saved or gate noted | [GATE] | G1 |
+| T5.2 | infra/gke Terraform (zonal cluster, system pool, worker pool 0..2 with label+taint, Artifact Registry; no GPU, no LB) | P6.2 | `terraform fmt -check` and `terraform validate` pass | [x] | 2026-12-04: used by the T5.6 smoke and the E1 to E5 GKE runs |
+| T5.3 | deploy/overlays/gke (nodeSelector, toleration, Ollama, preStop, grace 360) | P2.6 / P6.5 | `kubectl kustomize deploy/overlays/gke` renders | [x] | 2026-12-04: used by the T5.6 smoke and the E1 to E5 GKE runs |
+| T5.4 | Dockerfile for Ollama with qwen2.5:0.5b baked in; amd64 buildx targets in Makefile (no push) | P6.4 | `make images-amd64` builds locally | [x] | 2026-12-04: used by the T5.6 smoke and the E1 to E5 GKE runs |
+| T5.5 | `terraform plan` (only if credentials already work) and RUN_ME.md apply steps | P6.3 | plan output saved or gate noted | [x] | 2026-12-04: used by the T5.6 smoke and the E1 to E5 GKE runs |
 | T5.6 | Owner: apply, push images, install KEDA + prom, deploy, smoke from 0 nodes | P6.4-6 | results/gke/smoke/<run_id>/ | [x] | Smoke passed 2026-11-29: `results/gke/smoke/20261129T194847Z-8b70283c/` (enqueue to first token 184366 ms, node provisioning 62000 ms, image pull 91424 ms, model load 18495 ms). Worker node gone 440 s after job finish (126 s after pods gone), see `scale-down-summary.json`. Image digests: `results/gke/images/93de1c8d6449-20261129193412/images.json`. Run `20261129T194741Z-7187afc3` is INVALID (127.0.0.1:18080 was the local kind gateway, not GKE); kept as evidence, not counted. |
 | T5.7 | E1 baseline, 5 cold starts | P7.1 | results/gke/e1/ | [x] | 5 of 5 passed 2026-11-29 (20:19Z to 20:41Z), stock Ollama image, each from 0 replicas and 0 worker nodes with node-pool autoscaling enabled. Median total 194981 ms (max 197584), median node provisioning 64000, image pull 94352, model load 15917. Reset between runs: KEDA `paused-replicas=0`, then `gcloud container clusters resize --num-nodes 0` (accepted on the autoscaled pool, 65 to 72 s to 0 nodes), recorded in each `settings.json`. Run 1 started from the autoscaler's earlier scale-down. |
-| T5.8 | E2 variants (baked model, image streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | [ ] | E2a and both E2b streaming series are recorded in [the GKE cold-start comparison](results/gke/e2/summary.md). E2b-stock accepted five of six attempts, with one regular pull during image import. E2b-baked accepted all five attempts. E2c (cron warm) is pending. |
+| T5.8 | E2 variants (baked model, image streaming, cron warm) | P7.2 | results/gke/e2/<variant>/ | dropped | 2026-12-04: E2a, E2b-stock and E2b-baked recorded in [the GKE cold-start comparison](results/gke/e2/summary.md). E2c (cron warm) dropped: GPU results come from Cloud Run L4 |
 | T5.9 | E3 on GKE incl. node deletion | P7.3 | results/gke/e3/ | [x] | GKE outcomes and actions below. See [GKE numbers](docs/numbers.md#e3-worker-failures). |
 | T5.10 | E5 burst-idle-burst warm vs cold | P7.4 | results/gke/e5/ | [x] | `results/gke/e5/20261129T222421Z-021af08b/summary.json` records warm and cold latency. Worker pool reset and final check in `results/gke/e5/20261129T222421Z-021af08b/final-capacity.csv`. |
 
@@ -134,17 +134,17 @@ Exit: all GKE results captured; dashboards recorded.
 
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
-| T6.1 | terraform destroy; delete leftover disks, images, firewall rules; console empty | P7.7 | owner confirms no resources | [GATE] | G1 |
+| T6.1 | terraform destroy; delete leftover disks, images, firewall rules; console empty | P7.7 | owner confirms no resources | [x] | 2026-12-04: GKE destroyed; `gcloud container clusters list`, `compute instances list` and `compute disks list` return nothing. Cloud Run teardown: [proof.txt](results/cloudrun-gpu/teardown/20261203T194207Z-373b5d40/proof.txt) |
 
 ## Phase 7: Write-up (Dec 16 to 20)
 
 | ID | Goal | Prompt | Acceptance check | Status | Notes |
 |---|---|---|---|---|---|
-| T7.1 | E4 computed GPU cost (cited L4 price, URL and date) | P9.1 | results/calc/e4/ | [ ] | needs T4.7, T5.10 |
-| T7.2 | README (diagram, 5-command local run, results tables, tradeoffs, limits) | P9.2 | every number traced in docs/numbers.md | [ ] | |
-| T7.3 | docs/results.md methodology | P9.3 | file exists | [ ] | |
-| T7.4 | docs/blog.md 600 words | P9.4 | `wc -w` about 600 | [ ] | |
-| T7.5 | Two resume bullets from measured values; print number list | P9.5-6 | numbers list printed with sources | [ ] | |
+| T7.1 | E4 computed GPU cost (cited L4 price, URL and date) | P9.1 | results/calc/e4/ | [x] | Cloud Run L4 E4, computed, not billed: [docs/results.md](docs/results.md#cloud-run-cost) |
+| T7.2 | README (diagram, 5-command local run, results tables, tradeoffs, limits) | P9.2 | every number traced in docs/numbers.md | [x] | 2026-12-04: README rewritten; numbers traced in docs/numbers.md |
+| T7.3 | docs/results.md methodology | P9.3 | file exists | [x] | [docs/results.md](docs/results.md) |
+| T7.4 | docs/blog.md 600 words | P9.4 | `wc -w` about 600 | [x] | [docs/blog.md](docs/blog.md) |
+| T7.5 | Two resume bullets from measured values; print number list | P9.5-6 | numbers list printed with sources | [x] | 2026-12-04: resume findings printed with sources in the final cleanup session |
 
 ## E3 outcomes (filled only from results/ files)
 
@@ -182,7 +182,10 @@ Exit: all GKE results captured; dashboards recorded.
 
 ## Open issues
 
-- 2026-12-02 CARC GPU runs not completed; E4 deferred. Jobs 15093487/15093488 (debug) were moved to gpu A40 as 15107186/15107187 on 2026-11-29; state unverified. Collect with carc/collect_results.sh if they complete.
-- 2026-11-29 GKE smoke: local kind (`s2z-local-control-plane`) publishes 127.0.0.1:18080, so `kubectl port-forward 18080` bound only [::1] and the profiler reached the kind gateway. Use `--address 127.0.0.1 ... 28080:8080` and `BASE_URL=http://127.0.0.1:28080` for GKE, and update `tools/gke_run.md` before E1.
-- 2026-11-29 E1 vs E2a: the baked image cut model load by 8502 ms at the median but added 6279 ms of image pull (3.78 GB versus 3.39 GB compressed), so the median total fell only 8825 ms (4.5%), inside E1's own 183216 to 197584 ms spread. E2a run `20261129T210019Z-b067301c` was slow in node provisioning (81000 ms) and image pull (114433 ms), which sets the E2a max. n=5 per arm, so no significance claim. `tools/analyze.py` reads warm/cold burst CSVs, not phase tables, so `tools/summarize_cold_start.py` produced the per-phase comparison. Runs were driven by `tools/gke_trials.sh`. The worker Deployment was set back to the stock Ollama image after E2a and the worker pool is at 0 nodes.
-- 2026-11-29 GKE: trial credit not checked this session (billing console is owner-only); add a row to the Trial credit log.
+- 2026-11-29 Trial credit: no Trial credit log row yet (billing console is owner-only). The owner adds the remaining credit from Billing > Overview.
+
+## Closed issues
+
+- 2026-12-02 CARC GPU runs not completed. Closed 2026-12-04: dropped, GPU results come from Cloud Run L4. E4 was computed for Cloud Run instead (computed, not billed).
+- 2026-11-29 GKE smoke port-forward collision with local kind on 18080. Closed: `tools/gke_run.md` uses `--address 127.0.0.1` and port 28080.
+- 2026-11-29 E1 vs E2a: the baked image cut model load by 8502 ms at the median but added 6279 ms of image pull (3.78 GB versus 3.39 GB compressed), so the median total fell only 8825 ms (4.5%), inside E1's own 183216 to 197584 ms spread. E2a run `20261129T210019Z-b067301c` was slow in node provisioning (81000 ms) and image pull (114433 ms), which sets the E2a max. n=5 per arm, so no significance claim. `tools/analyze.py` reads warm/cold burst CSVs, not phase tables, so `tools/summarize_cold_start.py` produced the per-phase comparison. Runs were driven by `tools/gke_trials.sh`. Closed: recorded in docs/results.md.
