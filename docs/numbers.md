@@ -253,3 +253,11 @@ Every Cloud Run number in README.md, docs/results.md and docs/blog.md. Paths are
 | 1489.833 / 822.915 / 0.229 / 0.32 / 0.59 | E4 E5b window wall seconds / billable seconds / GPU hours / scale to zero USD / always on USD | `results/cloudrun-gpu/e4/20261203T184604Z-e796496d/billing.json` | seconds rounded to milliseconds |
 | 36235.249 / 10.065 / 14.30 | All Cloud Run sessions, billable instance seconds / GPU hours / estimated USD | `results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json` | seconds rounded to milliseconds |
 | 0 / 0 / 0 | Prefixed services / buckets / repositories left after teardown | `results/cloudrun-gpu/teardown/20261203T194207Z-373b5d40/proof.txt` |  |
+| 183216 / 197584 | GKE E1 enqueue to first token min / max (ms) | `results/gke/e2/summary.md` | min and max of the 5 passed E1 rows |
+| 183527 / 211441 | GKE E2a enqueue to first token min / max (ms) | `results/gke/e2/summary.md` | min and max of the 5 passed E2a rows |
+| 108336 / 117277 / 5 of 6 | GKE E2b-stock enqueue to first token min / max (ms), passed of attempts | `results/gke/e2/summary.md` | min and max of the 5 passed E2b-stock rows |
+| 97214 / 150544 | GKE E2b-baked enqueue to first token min / max (ms) | `results/gke/e2/summary.md` | min and max of the 5 passed E2b-baked rows |
+| 60.8 | Cloud Run E1 to E2b eager median cut, percent | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json`, `results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json` | `(175764-68979)/175764*100` |
+| 800 | jobs lost-checked across GKE E3 (3 x 200) and the Cloud Run E3 rerun (200); 0 lost | `results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json`, `results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json`, `results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json`, `results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json` | `3*200+200` |
+| 16.3 | E2b baked Cloud Run image size, GB | `results/cloudrun-gpu/setup/e2b-20261203T183035Z-9e8e02cb/registry-size.json` | `16319122078/1e9` |
+| 8 / 8 | GKE KEDA lagCount / pendingEntriesCount targets | `results/gke/e3/kill/20261129T213512Z-e316b3d2/settings.json` | configuration, not a result |
