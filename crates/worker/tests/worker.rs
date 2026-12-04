@@ -8,6 +8,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use common::test_redis::test_redis;
 use common::{keys, now_ms};
+use futures_util::StreamExt;
 use redis::AsyncCommands;
 use serde_json::json;
 use std::collections::VecDeque;
@@ -18,8 +19,12 @@ use worker::config::WorkerConfig;
 
 #[derive(Clone, Copy, Debug)]
 enum Mode {
-    Ok { delay_ms: u64 },
+    Ok {
+        delay_ms: u64,
+    },
     Status(u16),
+    /// Send headers and one token, then never send another byte.
+    Stall,
 }
 
 /// Pops one mode per chat call; the last mode repeats.
@@ -40,6 +45,19 @@ impl Fake {
 async fn chat(State(f): State<Fake>) -> Response {
     match f.next() {
         Mode::Status(code) => (StatusCode::from_u16(code).unwrap(), "nope").into_response(),
+        Mode::Stall => {
+            let first = format!(
+                "data: {}\n\n",
+                json!({"choices":[{"delta":{"content":"po"}}]})
+            );
+            let body = futures_util::stream::once(async move { Ok::<_, std::io::Error>(first) })
+                .chain(futures_util::stream::pending());
+            (
+                [("content-type", "text/event-stream")],
+                axum::body::Body::from_stream(body),
+            )
+                .into_response()
+        }
         Mode::Ok { delay_ms } => {
             tokio::time::sleep(Duration::from_millis(delay_ms)).await;
             let chunk =
@@ -198,6 +216,49 @@ async fn server_error_is_reclaimed_and_retried() {
 }
 
 #[tokio::test]
+async fn scale_up_429_is_retried_in_place_without_new_attempt() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let backend = fake_backend(vec![
+        Mode::Status(429),
+        Mode::Status(429),
+        Mode::Ok { delay_ms: 0 },
+    ])
+    .await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.visibility_timeout = Duration::from_secs(30)
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "cold").await;
+    assert!(wait_status(&mut con, "cold", "done").await);
+    let attempts: u32 = con.hget(keys::job("cold"), "attempts").await.unwrap();
+    assert_eq!(
+        attempts, 1,
+        "429 while scaling up must not consume an attempt"
+    );
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn persistent_429_is_retryable_not_failed() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let backend = fake_backend(vec![Mode::Status(429)]).await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.request_timeout = Duration::from_millis(1500);
+        c.max_attempts = 2;
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "busy").await;
+    assert!(wait_status(&mut con, "busy", "dead").await);
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+}
+
+#[tokio::test]
 async fn persistent_errors_go_to_dlq_after_max_attempts() {
     let Some(mut con) = test_redis().await else {
         return;
@@ -244,4 +305,50 @@ async fn slow_job_reclaimed_mid_flight_counts_one_duplicate() {
     );
     let out: String = con.hget(keys::job("dup"), "output").await.unwrap();
     assert_eq!(out, "pong");
+}
+
+#[tokio::test]
+async fn stalled_stream_times_out_and_is_reclaimed_to_done() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    // First call sends one token then hangs; the idle timeout must end it so the reclaimer retries.
+    let backend = fake_backend(vec![Mode::Stall, Mode::Ok { delay_ms: 0 }]).await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.request_timeout = Duration::from_secs(60);
+        c.idle_timeout = Duration::from_millis(500);
+        c.visibility_timeout = Duration::from_millis(800);
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "hung").await;
+    assert!(
+        wait_status(&mut con, "hung", "done").await,
+        "hung attempt must be retried to done"
+    );
+    let attempts: u32 = con.hget(keys::job("hung"), "attempts").await.unwrap();
+    assert_eq!(attempts, 2);
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+    assert_eq!(pending(&mut con).await, 0);
+}
+
+#[tokio::test]
+async fn total_request_timeout_bounds_a_stalled_stream() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    // Idle timeout is longer than the total timeout, so only the total timeout can end the hang.
+    let backend = fake_backend(vec![Mode::Stall, Mode::Ok { delay_ms: 0 }]).await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.request_timeout = Duration::from_millis(600);
+        c.idle_timeout = Duration::from_secs(60);
+        c.visibility_timeout = Duration::from_millis(900);
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "slowhang").await;
+    assert!(wait_status(&mut con, "slowhang", "done").await);
+    let attempts: u32 = con.hget(keys::job("slowhang"), "attempts").await.unwrap();
+    assert_eq!(attempts, 2);
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
 }

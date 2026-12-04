@@ -147,6 +147,7 @@ Every number in README.md, docs/results.md and docs/blog.md, with its source. Ch
 | 202 | HTTP status for accepted job (API, not a result) | `crates/gateway/src` | `http:ACCEPTED` |
 | 429 | HTTP status for full queue (API, not a result) | `crates/gateway/src` | `http:TOO_MANY_REQUESTS` |
 | 600 | E5 idle seconds; also 3 x 200 E3 jobs | `results/gke/e5/20261129T222421Z-021af08b/settings.json` |  |
+| 6379 / 8080 | Local Redis and gateway default ports in the development example | `crates/common/src/config.rs` | Configuration defaults |
 | 1000 | MAX_QUEUE default (config, not a result) | `crates/common/src/config.rs` |  |
 | 2115 | local smoke KEDA activation ms | `results/local/smoke/20261129T064354Z-70dc6f24/outcome.json` |  |
 | 2512 | E2a backend ready to first token median ms | `results/gke/e2/summary.md` |  |
@@ -186,3 +187,69 @@ Every number in README.md, docs/results.md and docs/blog.md, with its source. Ch
 | 3392767881 | stock Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
 | 3777858386 | baked Ollama image compressed bytes | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
 | 20261129193412 | GKE image tag suffix | `results/gke/images/93de1c8d6449-20261129193412/images.json` |  |
+
+## Cloud Run GPU (L4)
+
+Every Cloud Run number in README.md, docs/results.md and docs/blog.md. Paths are under `results/cloudrun-gpu/`. Check is empty when the value appears literally in the source; "truncated" means the doc shows a prefix of the stored value.
+
+| Value | Meaning | Source | Check |
+|---|---|---|---|
+| 175764 / 157815 / 192122 | E1 enqueue to first token median / min / max (ms) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 173424 | E1 vLLM ready median (ms) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 5 of 7 | E1 valid of total trials | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 60.20 / 62.33 / 30.7 / 4.0 / 38.49 | E1 vLLM download, model load, torch.compile, graph capture, engine init (s) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` | truncated |
+| 149935 / 131817 / 189861 | E2c first token median / min / max (ms) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 147861 | E2c vLLM ready median (ms) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 2.0 | E2c engine init median (s) | `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 83755 / 14.73 | E6 qwen2.5-0.5b first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json` | truncated |
+| 128111 / 56.36 | E6 qwen2.5-1.5b first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json` | truncated |
+| 200071 / 114.30 | E6 qwen2.5-7b-awq first token median (ms) / download (s) | `results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json` | 114.307136 truncated |
+| 155269 / 159304 | E5 burst 1 p50 / p95 (ms) | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json` |  |
+| 5222 / 9837 | E5 burst 2 p50 / p95 (ms) | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json` |  |
+| 50 / 600 / 42 | E5 burst size, idle seconds, seed | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/settings.json` |  |
+| 200 / 200 / 196 / 0 / 0 / 12 / 2 | E3 accepted, unique IDs, done, failed, dead, redelivered, replacements | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/summary.json` |  |
+| 4 | E3 jobs still running at collection stop | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/jobs.csv` | count of status `running` |
+| 49.5 / 169.6 / 574.4 / 934.2 | E7 eager tokens/s at concurrency 1 / 4 / 16 / 32 | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` |  |
+| 83755 / 82082 / 110192 / 14.73 / 15.77 / 3 of 3 | E6 Qwen2.5-0.5B eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json` | seconds truncated |
+| 128111 / 120346 / 146073 / 56.36 / 59.03 / 3 of 6 | E6 Qwen2.5-1.5B eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json` | seconds truncated |
+| 200071 / 171724 / 216010 / 114.30 / 116.89 / 3 of 3 | E6 Qwen2.5-7B-AWQ eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json` | seconds truncated |
+| 1 / 32 / 32 / 21089 / 37337 / 1927 / 38.918 / 49.5 | E7 eager concurrency 1: jobs, done, p50, p95 (ms), generated tokens, wall s, tokens/s | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 1927.0 in source |
+| 4 / 32 / 32 / 6570 / 11358 / 1937 / 11.422 / 169.6 | E7 eager concurrency 4: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 1937.0 in source |
+| 16 / 64 / 64 / 3138 / 5223 / 3347 / 5.827 / 574.4 | E7 eager concurrency 16: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 3347.0 in source |
+| 32 / 128 / 128 / 3015 / 5289 / 6287 / 6.73 / 934.2 | E7 eager concurrency 32: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 6287.0 in source |
+| 128 | E7 max tokens per job | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/settings.json` |  |
+| 21 of 32 / 990543 | invalid non-eager E7: done at concurrency 1, p95 at concurrency 4 (ms) | `results/cloudrun-gpu/e7/20261203T040032Z-143e1a77/throughput.csv` |  |
+| 21267 / 5.908 / 8.39 / 12.48 / 31622 | E4 billable s, GPU-hours, computed USD scale-to-zero, computed USD always-on, wall s | `results/cloudrun-gpu/e4/20261203T044702Z-22ee8895/billing.json` | truncated; computed, not billed |
+| 0.0001867 / 0.000018 / 0.000002 | list prices: L4 per s, per vCPU-second, per GiB-second | [Cloud Run list price](https://cloud.google.com/run/pricing), fetched 2026-12-02 | not a result |
+| 1x L4, 8 vCPU, 32 GiB, min 0, max 1, 15 s, 2 s, 128 tokens | service and protocol settings | `tools/cloudrun_bench.py` | not a result |
+| 157815 to 189861 | E1/E2c range intersection (ms) | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json`, `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` | maximum of minima and minimum of maxima |
+| 2 / 2377 | E1 excluded trial ID / ms the instance started before enqueue | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trials.csv` | enqueue minus instance start for trial 2 |
+| 5 | E1 excluded trial ID with no fresh startup marker or first token | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trial-5-logs.json`, `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/trials.csv` | previous instance shutdown and still running at collection |
+| 200 / 200 / 0 / 0 / 0 / 0 / 42 / 2 | E3 rerun accepted / done / unresolved / lost / failed / dead / redelivered / replacements | `results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json` |  |
+| 200 / 0 | E3 rerun Redis job hashes found / duplicate completions | `results/cloudrun-gpu/e3/20261203T060500Z-febab646/duplicates.json` | no exported worker metric series |
+| 0 | E3 original missing job hashes | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/summary.json` | lost field |
+| 50 of 50 / 50 of 50 | E5 completions for the two bursts | `results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json` |  |
+| 10 minutes | Cloud Run maximum idle retention for GPU instances | [Cloud Run autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling#idle-instances-and-minimizing-cold-starts) | documented service behavior |
+| 27 of 50 / 45 of 50 | Excluded E5b attempt, completed jobs per burst | `results/cloudrun-gpu/e5b/20261203T060504Z-c263bdcf/summary.json` |  |
+| 47 | Excluded E5b attempt, missing-token-file errors | `results/cloudrun-gpu/e5b/20261203T060504Z-c263bdcf/worker.log` | count of `bearer token: No such file or directory` |
+| 31622.304 / 21267.452 | E4 full session wall seconds / billable instance seconds | `results/cloudrun-gpu/e4/20261203T044702Z-22ee8895/billing.json` | billable rounded to milliseconds |
+| 770.321 / 680.628 / 0.189 / 0.27 / 0.30 | E4 E5 window wall seconds / billable instance seconds / GPU hours / computed scale to zero USD / computed always on USD | `results/cloudrun-gpu/e4/20261203T060523Z-99dd8252/billing.json` | billable rounded to milliseconds |
+| v0.10.2 / Qwen2.5-1.5B-Instruct / fp16 | Cloud Run runtime and cold-start model | `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/settings.json` | dtype float16 in vLLM arguments |
+| 3 per size | E6 accepted trials for each measured model | `results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json`, `results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json`, `results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json` |  |
+| 429 | Hugging Face weight download and Cloud Run cold-start rejection status codes | `results/cloudrun-gpu/e1-rejected/20261202T202826Z-5bbf64c1/trial-0-logs.json`, `results/cloudrun-gpu/e1-rejected/20261202T205131Z-059f7c6f/REJECTED.txt` |  |
+| 500 | Cloud Run cold-start rejection after the scaling switch | `results/cloudrun-gpu/e1-rejected/20261202T214250Z-69929901/REJECTED.txt` |  |
+| 4 GiB | E2a per-instance in-memory file cache limit | `tools/cloudrun_bench.py` | configured as 4Gi |
+| 175764 / 157815 / 192122 / 5 of 7 / europe-west1 | E1 · Hugging Face, default median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json` |  |
+| 165066 / 159001 / 173585 / 5 of 7 / europe-west1 | E2a · GCS volume, default median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e2a/20261203T182425Z-4bb47f59/summary.json` |  |
+| 125579 / 123564 / 127333 / 5 of 7 / europe-west1 | E2a · GCS volume, eager median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e2a/20261203T190301Z-699f8b80/summary.json` |  |
+| 106946 / 102855 / 143138 / 5 of 7 / europe-west1 | E2b · Baked image, default median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e2b/20261203T183043Z-4bbb33e5/summary.json` |  |
+| 68979 / 67135 / 69010 / 5 of 6 / europe-west1 | E2b · Baked image, eager median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json` |  |
+| 149935 / 131817 / 189861 / 5 of 5 / europe-west1 | E2c · Hugging Face, eager median / min / max (ms) / valid trials / region | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json`, `results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json` |  |
+| 159001 to 173585 / 159001 to 173585 / 123564 to 127333 / 131817 to 143138 | Other overlapping cold-start ranges (ms) | `results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json` | See the paired setups in the source |
+| 3098955668 / 83.156 / 61.071 | E2a regional weight copy size (bytes) / download and upload elapsed (s) / upload step (s) | `results/cloudrun-gpu/setup/e2a-20261203T181552Z-85340256/artifact.json` | seconds rounded to milliseconds |
+| 16319122078 / sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa | E2b Artifact Registry image bytes / digest | `results/cloudrun-gpu/setup/e2b-20261203T183035Z-9e8e02cb/registry-size.json` |  |
+| 1200 / 42 / 50 / 32 | E5b idle seconds / seed / jobs per burst / max tokens | `results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/settings.json` |  |
+| 50 of 50 / 143655 / 147892 / 50 of 50 / 135251 / 140576 | E5b completed jobs and p50 / p95 (ms) for each burst | `results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/summary.json` |  |
+| 1489.833 / 822.915 / 0.229 / 0.32 / 0.59 | E4 E5b window wall seconds / billable seconds / GPU hours / scale to zero USD / always on USD | `results/cloudrun-gpu/e4/20261203T184604Z-e796496d/billing.json` | seconds rounded to milliseconds |
+| 36235.249 / 10.065 / 14.30 | All Cloud Run sessions, billable instance seconds / GPU hours / estimated USD | `results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json` | seconds rounded to milliseconds |
+| 0 / 0 / 0 | Prefixed services / buckets / repositories left after teardown | `results/cloudrun-gpu/teardown/20261203T194207Z-373b5d40/proof.txt` |  |

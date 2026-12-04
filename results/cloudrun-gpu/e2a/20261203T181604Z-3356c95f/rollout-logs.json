@@ -1,0 +1,1186 @@
+[
+  {
+    "insertId": "-2quzpde2zqmu",
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/project-906be6f7-8479-464b-a26/revisions/s2z-vllm-e2a-1203181606",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "1",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "594.0.1",
+            "run.googleapis.com/cpu-throttling": "false",
+            "run.googleapis.com/execution-environment": "gen2",
+            "run.googleapis.com/gpu-zonal-redundancy-disabled": "true",
+            "run.googleapis.com/operation-id": "3b00db4a-599d-4250-b2f1-94cb61ea7b4a",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "anuvikt@gmail.com"
+          },
+          "creationTimestamp": "2026-12-03T18:16:09.330755Z",
+          "generation": 1,
+          "labels": {
+            "cloud.googleapis.com/location": "europe-west1",
+            "run.googleapis.com/startupProbeType": "Custom",
+            "serving.knative.dev/configuration": "s2z-vllm",
+            "serving.knative.dev/configurationGeneration": "29",
+            "serving.knative.dev/service": "s2z-vllm",
+            "serving.knative.dev/serviceUid": "b95a1cc3-b12b-4a3b-b462-dd45e7f62a7b"
+          },
+          "name": "s2z-vllm-e2a-1203181606",
+          "namespace": "702453509491",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "s2z-vllm",
+              "uid": "b4033631-cbc3-49cd-8136-e7a1ddcec545"
+            }
+          ],
+          "resourceVersion": "AAZhvsEGSkg",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/702453509491/revisions/s2z-vllm-e2a-1203181606",
+          "uid": "7789d801-ac5d-4ea8-a78b-67cd700215e7"
+        },
+        "spec": {
+          "containerConcurrency": 64,
+          "containers": [
+            {
+              "args": [
+                "--model=/weights/Qwen2.5-1.5B-Instruct",
+                "--dtype=float16",
+                "--max-model-len=4096",
+                "--served-model-name=qwen2.5-1.5b"
+              ],
+              "image": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+              "name": "vllm-openai-1",
+              "ports": [
+                {
+                  "containerPort": 8000,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "8",
+                  "memory": "32Gi",
+                  "nvidia.com/gpu": "1"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 450,
+                "httpGet": {
+                  "path": "/health",
+                  "port": 8000
+                },
+                "periodSeconds": 2,
+                "timeoutSeconds": 2
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/weights",
+                  "name": "weights"
+                }
+              ]
+            }
+          ],
+          "nodeSelector": {
+            "run.googleapis.com/accelerator": "nvidia-l4"
+          },
+          "sandboxes": {},
+          "serviceAccountName": "702453509491-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 900,
+          "volumes": [
+            {
+              "csi": {
+                "driver": "gcsfuse.run.googleapis.com",
+                "readOnly": true,
+                "volumeAttributes": {
+                  "bucketName": "s2z-weights-479-464b-a26"
+                }
+              },
+              "name": "weights"
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-03T18:16:10.356759Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-12-03T18:16:10.306611Z",
+              "message": "Container image import completed.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-12-03T18:16:10.356759Z",
+              "message": "System will retry after 00:05 from lastTransitionTime for attempt 0.",
+              "reason": "WatchWaiting",
+              "severity": "Info",
+              "status": "True",
+              "type": "Retry"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+              "name": "vllm-openai-1"
+            }
+          ],
+          "imageDigest": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=project-906be6f7-8479-464b-a26&resource=cloud_run_revision/service_name/s2z-vllm/revision_name/s2z-vllm-e2a-1203181606&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22s2z-vllm%22%0Aresource.labels.revision_name%3D%22s2z-vllm-e2a-1203181606%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision s2z-vllm-e2a-1203181606."
+      }
+    },
+    "receiveTimestamp": "2026-12-03T18:16:10.893290860Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": ""
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-03T18:16:10.373355Z"
+  },
+  {
+    "insertId": "6b11b1eb000d955a75fa34a8",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:11.894844645Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-12-03T18:16:11.890202Z"
+  },
+  {
+    "insertId": "6b11b1ed000346158b0eec99",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.221885687Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "GCSFuse is mounted with bucket s2z-weights-479-464b-a26. Enable GCSFuse logging with mount options for more logs",
+    "timestamp": "2026-12-03T18:16:13.214549Z"
+  },
+  {
+    "insertId": "6b11b1ed00041d9b5e15510a",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.268240\" severity=INFO message=\"GCSFuse Config\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d \"CLI Flags\"=\"map[app-name:serverless dir-mode:777 file-mode:666 foreground:true gid:1000 ignore-interrupts:true implicit-dirs:true log-format:text o:[ro,allow_other] uid:1000]\"",
+    "timestamp": "2026-12-03T18:16:13.269723Z"
+  },
+  {
+    "insertId": "6b11b1ed0004201e89dd731e",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.268266\" severity=INFO message=\"GCSFuse Config\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d \"Full Config\"=\"&{AppName:serverless CacheDir: CloudProfiler:{AllocatedHeap:true Cpu:true Enabled:false Goroutines:false Heap:true Label:gcsfuse-0.0.0 Mutex:false ServiceName:gcsfuse} Debug:{ExitOnInvariantViolation:false Fuse:false Gcs:false LogMutex:false} DisableAutoconfig:false DummyIo:{Enable:false PerMbLatency:0s ReaderLatency:0s} EnableAtomicRenameObject:true EnableGoogleLibAuth:true EnableHns:true EnableNewReader:true EnableStandardSymlinks:true EnableTypeCacheDeprecation:true EnableUnsupportedPathSupport:true FileCache:{CacheFileForRangeRead:false DownloadChunkSizeMb:200 EnableCrc:false EnableExperimentalSharedChunkCache:false EnableODirect:false EnableParallelDownloads:false ExcludeRegex: ExperimentalDisableSizeCalculationFix:false ExperimentalEnableChunkCache:false ExperimentalParallelDownloadsDefaultOn:true IncludeRegex: MaxParallelDownloads:16 MaxSizeMb:-1 ParallelDownloadsPerFile:16 SharedCacheChunkSizeMb:8 WriteBufferSize:4194304} FileSystem:{CongestionThreshold:0 DirMode:511 DisableParallelDirops:false EnableKernelReader:false ExperimentalEnableDentryCache:false ExperimentalEnableReaddirplus:false ExperimentalODirect:false FileMode:438 FuseMaxRequestSizeKb:1024 FuseMaxWriteSizeKb:1024 FuseOptions:[ro allow_other] Gid:1000 IgnoreInterrupts:true InactiveMrdCacheSize:1000 KernelListCacheTtlSecs:0 KernelParamsFile: MaxBackground:0 MaxReadAheadKb:0 RenameDirLimit:0 StrongConsistencyOnOpen:false TempDir: Uid:1000} Foreground:true GcsAuth:{AnonymousAccess:false KeyFile: ReuseTokenFromUrl:true S2aAddress: S2aSpiffeId: TokenUrl:} GcsConnection:{BillingProject: ClientProtocol:http1 CustomEndpoint: EnableGrpcByDefault:false EnableHttpDnsCache:true ExperimentalEnableJsonRead:false ExperimentalLocalSocketAddress: GrpcConnPoolSize:1 GrpcPathStrategy:direct-path-with-fallback HttpClientTimeout:0s LimitBytesPerSec:-1 LimitOpsPerSec:-1 MaxConnsPerHost:0 MaxIdleConnsPerHost:100 SequentialReadSizeMb:200} GcsRetries:{ChunkRetryDeadlineSecs:120 ChunkTransferTimeoutSecs:10 EnableMountRetries:false MaxRetryAttempts:9223372036854775807 MaxRetrySleep:30s Multiplier:2 ReadStall:{Enable:true InitialReqTimeout:20s MaxReqTimeout:20m0s MinReqTimeout:1.5s ReqIncreaseRate:15 ReqTargetPercentile:0.99}} ImplicitDirs:true List:{EnableEmptyManagedFolders:false} Logging:{ExperimentalEnableOtelLogging:false ExperimentalOtelLoggingEndpoint:telemetry.googleapis.com ExperimentalOtelLoggingProjectId: FilePath: Format:text LogRotate:{BackupFileCount:10 Compress:true MaxFileSizeMb:512} Severity:INFO WireLog:} MachineType: MetadataCache:{DeprecatedStatCacheCapacity:20460 DeprecatedStatCacheTtl:1m0s DeprecatedTypeCacheTtl:1m0s EnableMetadataPrefetch:true EnableNonexistentTypeCache:false ExperimentalEnableOptimizedMetadataCache:false ExperimentalMetadataPrefetchOnMount:disabled MetadataPrefetchEntriesLimit:5000 MetadataPrefetchMaxWorkers:10 NegativeTtlSecs:5 StatCacheMaxSizeMb:34 TtlSecs:60 TypeCacheMaxSizeMb:4} Metrics:{BufferSize:256 CloudMetricsExportIntervalSecs:0 EnableNewMetricsSchema:true ExperimentalEnableGrpcMetrics:true ExperimentalEnableOtelMetrics:false ExperimentalOtelMetricsEndpoint: ExperimentalOtelMetricsProjectId: PrometheusPort:0 StackdriverExportInterval:0s Workers:3} MountId: Mrd:{PoolSize:4} OnlyDir: Profile: Read:{BlockSizeMb:16 EnableBufferedRead:false EnableGrpcReadChecksums:false GlobalMaxBlocks:40 InactiveStreamTimeout:10s MaxBlocksPerHandle:20 MinBlocksPerHandle:4 RandomSeekThreshold:3 StartBlocksPerHandle:1} Trace:{Exporters:[gcpexporter] ProjectId: SamplingRatio:0} WorkloadInsight:{ForwardMergeThresholdMb:0 OutputFile: Visualize:false} Write:{BlockSizeMb:32 CreateEmptyFile:false EnableRapidAppends:true EnableStreamingWrites:true FinalizeFileForRapid:false GlobalMaxBlocks:4 MaxBlocksPerFile:1 RapidWrite:disabled}}\"",
+    "timestamp": "2026-12-03T18:16:13.270366Z"
+  },
+  {
+    "insertId": "6b11b1ed0004279619bfd54f",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271196\" severity=INFO message=\"Creating Storage handle...\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.272278Z"
+  },
+  {
+    "insertId": "6b11b1ed000428f7eb5fe4cf",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271220\" severity=INFO message=\"UserAgent = gcsfuse/3.13.0 (Go version go1.27.2) (GPN:gcsfuse-serverless) (Cfg:0:0:0:1:0:0) (mount-id:s2z-weights-479-464b-a26-b9fa9e2d)\\n\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.272631Z"
+  },
+  {
+    "insertId": "6b11b1ed00042a38d28f51c0",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271261\" severity=INFO message=\"Bypassing UniverseDomain metadata server lookup on standard commercial GCP setup\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.272952Z"
+  },
+  {
+    "insertId": "6b11b1ed00042a3cc5ca8816",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271555\" severity=INFO message=\"Creating a new server...\\n\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.272956Z"
+  },
+  {
+    "insertId": "6b11b1ed00042b096561011f",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271582\" severity=INFO message=\"MRD cache (LRU-based) enabled with maxSize=1000 (pools closed-file MRDs)\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.273161Z"
+  },
+  {
+    "insertId": "6b11b1ed00042c32b422dee9",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271587\" severity=INFO message=\"Set up root directory for bucket s2z-weights-479-464b-a26\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.273458Z"
+  },
+  {
+    "insertId": "6b11b1ed00042d5438fb3129",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271601\" severity=INFO message=\"GetStorageLayout <- (s2z-weights-479-464b-a26, prefix: \\\"\\\")\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.273748Z"
+  },
+  {
+    "insertId": "6b11b1ed00042d598adc7a88",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.271635\" severity=INFO message=\"Calling GetStorageLayout for \\\"projects/_/buckets/s2z-weights-479-464b-a26/storageLayout\\\": InvocationID: cef2a501-d2d3-454e-a072-a385ad7ea350, Attempt: 1, with deadline=30s\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.273753Z"
+  },
+  {
+    "insertId": "6b11b1ed000555e3c6c6e215",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.348551\" severity=INFO message=\"GetStorageLayout -> (s2z-weights-479-464b-a26, prefix: \\\"\\\") 76 msec\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.349667Z"
+  },
+  {
+    "insertId": "6b11b1ed00055718f36d1013",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.348598\" severity=INFO message=\"Bypassing UniverseDomain metadata server lookup on standard commercial GCP setup\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.349976Z"
+  },
+  {
+    "insertId": "6b11b1ed00055a6d45f6a022",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.349750\" severity=INFO message=\"GCSFuse Config\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d \"Applied optimizations for bucket-type: \"=flat \"Full Config\"=\"map[file-system.congestion-threshold:{FinalValue:12 OptimizationReason:bucket-type \\\"flat\\\" Optimized:true} file-system.fuse-max-request-size-kb:{FinalValue:16384 OptimizationReason:bucket-type \\\"flat\\\" Optimized:true} file-system.max-background:{FinalValue:16 OptimizationReason:bucket-type \\\"flat\\\" Optimized:true} file-system.max-read-ahead-kb:{FinalValue:131072 OptimizationReason:bucket-type \\\"flat\\\" Optimized:true}]\"",
+    "timestamp": "2026-12-03T18:16:13.350829Z"
+  },
+  {
+    "insertId": "6b11b1ed00055b6a9c8b6747",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.350071\" severity=INFO message=\"Mounting file system \\\"s2z-weights-479-464b-a26\\\"...\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.351082Z"
+  },
+  {
+    "insertId": "6b11b1ed00055e8e9e050195",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2F%2Fvar%2Flog%2Fsystem",
+    "receiveTimestamp": "2026-12-03T18:16:13.553231931Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "time=\"03/12/2026 06:16:13.350645\" severity=INFO message=\"File system has been successfully mounted.\" mount-id=s2z-weights-479-464b-a26-b9fa9e2d",
+    "timestamp": "2026-12-03T18:16:13.351886Z"
+  },
+  {
+    "insertId": "6b11b1f0000d87d75ea52b8c",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:16:16.891967851Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.",
+    "timestamp": "2026-12-03T18:16:16.886743Z"
+  },
+  {
+    "insertId": "6b11b1f0000d87dd33516ed4",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:16:16.891967851Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "  import pynvml  # type: ignore[import]",
+    "timestamp": "2026-12-03T18:16:16.886749Z"
+  },
+  {
+    "insertId": "6b11b20800025b68327d5131",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:16:40.735193131Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO 12-03 10:16:40 [__init__.py:216] Automatically detected platform cuda.",
+    "timestamp": "2026-12-03T18:16:40.154472Z"
+  },
+  {
+    "insertId": "6b11b20f00086332542083de",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:16:47.818934927Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-03 10:16:47 [api_server.py:1896] vLLM API server version 0.10.2",
+    "timestamp": "2026-12-03T18:16:47.549682Z"
+  },
+  {
+    "insertId": "6b11b20f00086fde466096a5",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:16:47.818934927Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-03 10:16:47 [utils.py:328] non-default args: {'model': '/weights/Qwen2.5-1.5B-Instruct', 'dtype': 'float16', 'max_model_len': 4096, 'served_model_name': ['qwen2.5-1.5b']}",
+    "timestamp": "2026-12-03T18:16:47.552926Z"
+  },
+  {
+    "insertId": "6b11b20f0008709bc3e607f4",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:16:47.818934927Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m WARNING 12-03 10:16:47 [__init__.py:2815] Found ulimit of 25000 and failed to automatically increase with error current limit exceeds maximum limit. This can cause fd limit errors like `OSError: [Errno 24] Too many open files`. Consider increasing with ulimit -n",
+    "timestamp": "2026-12-03T18:16:47.553115Z"
+  },
+  {
+    "insertId": "6b11b2240008d5229f926c8b",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:08.585821228Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-03 10:17:08 [__init__.py:742] Resolved architecture: Qwen2ForCausalLM",
+    "timestamp": "2026-12-03T18:17:08.578850Z"
+  },
+  {
+    "insertId": "6b11b2240008d533bb2b8d87",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:08.582726077Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m `torch_dtype` is deprecated! Use `dtype` instead!",
+    "timestamp": "2026-12-03T18:17:08.578867Z"
+  },
+  {
+    "insertId": "6b11b2240008d5486ec3e53c",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:08.585821228Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m WARNING 12-03 10:17:08 [__init__.py:2767] Casting torch.bfloat16 to torch.float16.",
+    "timestamp": "2026-12-03T18:17:08.578888Z"
+  },
+  {
+    "insertId": "6b11b2240008d54b0db50be7",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:08.585821228Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-03 10:17:08 [__init__.py:1815] Using max model len 4096",
+    "timestamp": "2026-12-03T18:17:08.578891Z"
+  },
+  {
+    "insertId": "6b11b229000168d644e4e471",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:13.246672681Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-03 10:17:13 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=2048.",
+    "timestamp": "2026-12-03T18:17:13.092374Z"
+  },
+  {
+    "insertId": "6b11b22b000069eb6779dd93",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:15.246413204Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.",
+    "timestamp": "2026-12-03T18:17:15.027115Z"
+  },
+  {
+    "insertId": "6b11b22b000069f272917102",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:15.246413204Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "  import pynvml  # type: ignore[import]",
+    "timestamp": "2026-12-03T18:17:15.027122Z"
+  },
+  {
+    "insertId": "6b11b23100003a0ab162fd8b",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:21.241451452Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO 12-03 10:17:21 [__init__.py:216] Automatically detected platform cuda.",
+    "timestamp": "2026-12-03T18:17:21.014858Z"
+  },
+  {
+    "insertId": "6b11b23500069d3e164abc78",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:28.095989597Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:25 [core.py:654] Waiting for init message from front-end.",
+    "timestamp": "2026-12-03T18:17:25.433470Z"
+  },
+  {
+    "insertId": "6b11b2350006f119e7361546",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:28.095989597Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:25 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='/weights/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='/weights/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=qwen2.5-1.5b, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={\"level\":3,\"debug_dump_path\":\"\",\"cache_dir\":\"\",\"backend\":\"\",\"custom_ops\":[],\"splitting_ops\":[\"vllm.unified_attention\",\"vllm.unified_attention_with_output\",\"vllm.mamba_mixer2\",\"vllm.mamba_mixer\",\"vllm.short_conv\",\"vllm.linear_attention\",\"vllm.plamo2_mamba_mixer\",\"vllm.gdn_attention\"],\"use_inductor\":true,\"compile_sizes\":[],\"inductor_compile_config\":{\"enable_auto_functionalized_v2\":false},\"inductor_passes\":{},\"cudagraph_mode\":1,\"use_cudagraph\":true,\"cudagraph_num_of_warmups\":1,\"cudagraph_capture_sizes\":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],\"cudagraph_copy_inputs\":false,\"full_cuda_graph\":false,\"pass_config\":{},\"max_capture_size\":512,\"local_cache_dir\":null}",
+    "timestamp": "2026-12-03T18:17:25.454937Z"
+  },
+  {
+    "insertId": "6b11b2390000cc9cc1d9a135",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:29.059214192Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m W1203 10:17:29.051000 53 torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. ",
+    "timestamp": "2026-12-03T18:17:29.052380Z"
+  },
+  {
+    "insertId": "6b11b2390000cca30e7ccc25",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:29.059214192Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m W1203 10:17:29.051000 53 torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.",
+    "timestamp": "2026-12-03T18:17:29.052387Z"
+  },
+  {
+    "insertId": "6b11b23b00075a32e4d380d4",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:31.722133146Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[W1203 10:17:31.948125721 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3",
+    "timestamp": "2026-12-03T18:17:31.481842Z"
+  },
+  {
+    "insertId": "6b11b23b000774d657d2b664",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:31.722133146Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[W1203 10:17:31.954960356 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3",
+    "timestamp": "2026-12-03T18:17:31.488662Z"
+  },
+  {
+    "insertId": "6b11b23b000783e9d2023612",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:31.722133146Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[W1203 10:17:31.958907353 ProcessGroupNCCL.cpp:981] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())",
+    "timestamp": "2026-12-03T18:17:31.492521Z"
+  },
+  {
+    "insertId": "6b11b23b0007957fcb98cd76",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.497023Z"
+  },
+  {
+    "insertId": "6b11b23b0007dd0b70068bd5",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.515339Z"
+  },
+  {
+    "insertId": "6b11b23b0007dfd9d77b4b32",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.516057Z"
+  },
+  {
+    "insertId": "6b11b23b0007e85b27deffe8",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.518235Z"
+  },
+  {
+    "insertId": "6b11b23b0007eb4d02148cea",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.518989Z"
+  },
+  {
+    "insertId": "6b11b23b0007ee49a567ed41",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0",
+    "timestamp": "2026-12-03T18:17:31.519753Z"
+  },
+  {
+    "insertId": "6b11b23b0007ef318cc294dd",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:31 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0",
+    "timestamp": "2026-12-03T18:17:31.519985Z"
+  },
+  {
+    "insertId": "6b11b23b00080e0e3f7e536a",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.560860041Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:31 [topk_topp_sampler.py:58] Using FlashInfer for top-p & top-k sampling.",
+    "timestamp": "2026-12-03T18:17:31.527886Z"
+  },
+  {
+    "insertId": "6b11b23b00089a960c227fd5",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.897371343Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:31 [gpu_model_runner.py:2338] Starting to load model /weights/Qwen2.5-1.5B-Instruct...",
+    "timestamp": "2026-12-03T18:17:31.563862Z"
+  },
+  {
+    "insertId": "6b11b23b000bfcbb5113bc2d",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:31.897371343Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:31 [gpu_model_runner.py:2370] Loading model from scratch...",
+    "timestamp": "2026-12-03T18:17:31.785595Z"
+  },
+  {
+    "insertId": "6b11b23c00024070bcc6683b",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-03T18:17:32.233219113Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m INFO 12-03 10:17:32 [cuda.py:362] Using Flash Attention backend on V1 engine.",
+    "timestamp": "2026-12-03T18:17:32.147568Z"
+  },
+  {
+    "insertId": "6b11b23c0006bff19b988cb5",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:32.720597021Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "\u001b[1;36m(EngineCore_DP0 pid=53)\u001b[0;0m ",
+    "timestamp": "2026-12-03T18:17:32.442353Z"
+  },
+  {
+    "insertId": "6b11b23c0006bff8f4499463",
+    "labels": {
+      "instanceId": "00e8a408bd4a879cef7ace6707aa44a5f884950a81a8f45ab8d806c08c079f54bcf861a3faa347d133e526539445ce4dfd866aed2b84517662d13393d188806d5ec2e09da519cb73f646f1e165a8fbb3c874f2121defa6a7f085"
+    },
+    "logName": "projects/project-906be6f7-8479-464b-a26/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-03T18:17:32.720597021Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "s2z-vllm",
+        "location": "europe-west1",
+        "project_id": "project-906be6f7-8479-464b-a26",
+        "revision_name": "s2z-vllm-e2a-1203181606",
+        "service_name": "s2z-vllm"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]",
+    "timestamp": "2026-12-03T18:17:32.442360Z"
+  }
+]

@@ -1,0 +1,4 @@
+trial,revision,status,instances_before_job,valid,start_to_first_token,instance_start,container_start,vllm_ready,first_token,done,download_s,model_load_s,torch_compile_s,graph_capture_s,init_engine_s
+0,s2z-vllm-e6-1203015904,done,0,True,110052,140,8252,107575,110192,110618,15.0759,16.445621,,,2.0
+1,s2z-vllm-e6-1203015904,done,0,True,83607,-1525,1144,80110,82082,82588,14.730066,15.770333,,,1.35
+2,s2z-vllm-e6-1203015904,done,0,True,83633,122,2767,81570,83755,84299,14.687,15.754332,,,1.39

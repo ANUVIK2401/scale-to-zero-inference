@@ -1,0 +1,43 @@
+{
+  "artifact_registry_image": {
+    "createTime": "2026-12-03T18:30:21.018111Z",
+    "metadata": {
+      "buildTime": "2026-12-03T18:20:18.424926820Z",
+      "imageSizeBytes": "16319122078",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "name": "projects/project-906be6f7-8479-464b-a26/locations/europe-west1/repositories/s2z-cloudrun/dockerImages/s2z-vllm-qwen2.5-1.5b@sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa"
+    },
+    "package": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-cloudrun/s2z-vllm-qwen2.5-1.5b",
+    "tags": [
+      "v0.10.2"
+    ],
+    "updateTime": "2026-12-03T18:30:21.018111Z",
+    "version": "sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa"
+  },
+  "cloud_build_id": "48098354-e74d-4ee7-a889-109778711c34",
+  "cloud_build_status": "SUCCESS",
+  "cloud_build_step_timings": [
+    {
+      "name": "gcr.io/cloud-builders/docker",
+      "timing": {
+        "endTime": "2026-12-03T18:20:18.768937350Z",
+        "startTime": "2026-12-03T18:16:19.691189623Z"
+      }
+    }
+  ],
+  "cloud_build_timing": {
+    "BUILD": {
+      "endTime": "2026-12-03T18:20:18.893505445Z",
+      "startTime": "2026-12-03T18:16:19.097369756Z"
+    },
+    "PUSH": {
+      "endTime": "2026-12-03T18:30:21.351497369Z",
+      "startTime": "2026-12-03T18:20:18.897229898Z"
+    }
+  },
+  "image_digest": "sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa",
+  "image_size_bytes": null,
+  "image_tag": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-cloudrun/s2z-vllm-qwen2.5-1.5b:v0.10.2",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "region": "europe-west1"
+}

@@ -1,0 +1,71 @@
+{
+  "experiment": "e4",
+  "metric": "run.googleapis.com/container/billable_instance_time",
+  "metric_reference": "https://docs.cloud.google.com/monitoring/api/metrics_gcp_p_z#gcp-run",
+  "point_aggregation": "sum Monitoring delta seconds; prorate points spanning either window edge by interval overlap",
+  "pricing_fetch_date": "2026-12-02",
+  "pricing_url": "https://cloud.google.com/run/pricing",
+  "query_end": "2026-12-03T18:43:33.240Z",
+  "query_start": "2026-12-03T18:15:43.407Z",
+  "rates": {
+    "gib": 32,
+    "gib_per_second": 2e-06,
+    "l4": 1,
+    "l4_per_second": 0.0001867,
+    "vcpu": 8,
+    "vcpu_per_second": 1.8e-05
+  },
+  "raw_samples": "monitoring-points.json",
+  "region": "europe-west1",
+  "services": [
+    {
+      "billable_instance_seconds": 822.9154862457893,
+      "region": "europe-west1",
+      "series": [
+        {
+          "billable_instance_seconds": 0.0,
+          "boundary_points": [
+            {
+              "endTime": "2026-12-03T18:18:00Z",
+              "estimated_seconds_in_window": 0.0,
+              "point_seconds": 0.0,
+              "startTime": "2026-12-03T18:17:00.001Z"
+            }
+          ],
+          "earliest_interval_start": "2026-12-03T18:15:00.001Z",
+          "latest_interval_end": "2026-12-03T18:23:00Z",
+          "metric_labels": {},
+          "points": 8,
+          "revision": "s2z-vllm-b-e5-1203060504"
+        },
+        {
+          "billable_instance_seconds": 822.9154862457893,
+          "boundary_points": [
+            {
+              "endTime": "2026-12-03T18:43:00Z",
+              "estimated_seconds_in_window": 3.2400297130763853,
+              "point_seconds": 60.01807433000002,
+              "startTime": "2026-12-03T18:42:00.001Z"
+            },
+            {
+              "endTime": "2026-12-03T18:18:00Z",
+              "estimated_seconds_in_window": 3.555452138712843,
+              "point_seconds": 4.578446823999997,
+              "startTime": "2026-12-03T18:17:00.001Z"
+            }
+          ],
+          "earliest_interval_start": "2026-12-03T18:15:00.001Z",
+          "latest_interval_end": "2026-12-03T18:43:00Z",
+          "metric_labels": {},
+          "points": 24,
+          "revision": "s2z-vllm-b-e5-1203181328"
+        }
+      ],
+      "service": "s2z-vllm-b"
+    }
+  ],
+  "window": "E5b",
+  "window_end": "2026-12-03T18:42:03.240Z",
+  "window_source": "results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/summary.json",
+  "window_start": "2026-12-03T18:17:13.407Z"
+}

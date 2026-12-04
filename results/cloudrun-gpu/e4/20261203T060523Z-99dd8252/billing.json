@@ -1,0 +1,11 @@
+{
+  "billable_instance_seconds": 680.6283407220001,
+  "computed_usd_always_on": 0.3,
+  "computed_usd_scale_to_zero": 0.27,
+  "end_ms": 1796268237110,
+  "gpu_hours": 0.189,
+  "label": "computed, not billed",
+  "start_ms": 1796267466789,
+  "usd_per_instance_second": 0.0003947,
+  "wall_seconds": 770.321
+}

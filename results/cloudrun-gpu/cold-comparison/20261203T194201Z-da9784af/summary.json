@@ -1,0 +1,128 @@
+{
+  "best_setup": "E2b \u00b7 Baked image, eager",
+  "measurement": "enqueue to first token",
+  "overlaps": [
+    {
+      "left": "E1 \u00b7 Hugging Face, default",
+      "max_ms": 173585,
+      "min_ms": 159001,
+      "right": "E2a \u00b7 GCS volume, default"
+    },
+    {
+      "left": "E1 \u00b7 Hugging Face, default",
+      "max_ms": 189861,
+      "min_ms": 157815,
+      "right": "E2c \u00b7 Hugging Face, eager"
+    },
+    {
+      "left": "E2a \u00b7 GCS volume, default",
+      "max_ms": 173585,
+      "min_ms": 159001,
+      "right": "E2c \u00b7 Hugging Face, eager"
+    },
+    {
+      "left": "E2a \u00b7 GCS volume, eager",
+      "max_ms": 127333,
+      "min_ms": 123564,
+      "right": "E2b \u00b7 Baked image, default"
+    },
+    {
+      "left": "E2b \u00b7 Baked image, default",
+      "max_ms": 143138,
+      "min_ms": 131817,
+      "right": "E2c \u00b7 Hugging Face, eager"
+    }
+  ],
+  "rows": [
+    {
+      "attempts": 7,
+      "label": "E1 \u00b7 Hugging Face, default",
+      "max_ms": 192122,
+      "median_ms": 175764,
+      "min_ms": 157815,
+      "raw_samples": [
+        "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+      ],
+      "valid": 5
+    },
+    {
+      "attempts": 7,
+      "label": "E2a \u00b7 GCS volume, default",
+      "max_ms": 173585,
+      "median_ms": 165066,
+      "min_ms": 159001,
+      "raw_samples": [
+        "results/cloudrun-gpu/e2a/20261203T182425Z-4bb47f59/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e2a/20261203T182425Z-4bb47f59/summary.json"
+      ],
+      "valid": 5
+    },
+    {
+      "attempts": 7,
+      "label": "E2a \u00b7 GCS volume, eager",
+      "max_ms": 127333,
+      "median_ms": 125579,
+      "min_ms": 123564,
+      "raw_samples": [
+        "results/cloudrun-gpu/e2a/20261203T190301Z-699f8b80/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e2a/20261203T190301Z-699f8b80/summary.json"
+      ],
+      "valid": 5
+    },
+    {
+      "attempts": 7,
+      "label": "E2b \u00b7 Baked image, default",
+      "max_ms": 143138,
+      "median_ms": 106946,
+      "min_ms": 102855,
+      "raw_samples": [
+        "results/cloudrun-gpu/e2b/20261203T183043Z-4bbb33e5/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e2b/20261203T183043Z-4bbb33e5/summary.json"
+      ],
+      "valid": 5
+    },
+    {
+      "attempts": 6,
+      "label": "E2b \u00b7 Baked image, eager",
+      "max_ms": 69010,
+      "median_ms": 68979,
+      "min_ms": 67135,
+      "raw_samples": [
+        "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+      ],
+      "valid": 5
+    },
+    {
+      "attempts": 5,
+      "label": "E2c \u00b7 Hugging Face, eager",
+      "max_ms": 189861,
+      "median_ms": 149935,
+      "min_ms": 131817,
+      "raw_samples": [
+        "results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/phases-final.csv"
+      ],
+      "region": "europe-west1",
+      "sources": [
+        "results/cloudrun-gpu/e2c/20261203T013117Z-977fc07c/summary.json"
+      ],
+      "valid": 5
+    }
+  ]
+}

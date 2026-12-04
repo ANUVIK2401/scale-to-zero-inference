@@ -1,0 +1,1 @@
+Excluded during rollout. The default GCS volume reached safetensors checkpoint loading, then produced no readiness or first-token sample before the cold-trial time budget had elapsed. The rollout was stopped before collecting a trial.

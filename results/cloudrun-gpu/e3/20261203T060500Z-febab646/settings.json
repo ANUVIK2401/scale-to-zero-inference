@@ -1,0 +1,31 @@
+{
+  "burst": 200,
+  "eager": true,
+  "env": "cloudrun",
+  "experiment": "e3",
+  "git_sha": "6e93dd00505fe0efec8258657020430e1c30e567",
+  "gpu": "nvidia-l4 x1 (no zonal redundancy)",
+  "hf_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "max_tokens": 32,
+  "model": "qwen2.5-1.5b",
+  "region": "europe-west1",
+  "resources": [
+    "--gpu=1",
+    "--gpu-type=nvidia-l4",
+    "--no-gpu-zonal-redundancy",
+    "--cpu=8",
+    "--memory=32Gi",
+    "--no-cpu-throttling",
+    "--min-instances=0",
+    "--max-instances=1",
+    "--concurrency=64",
+    "--timeout=900",
+    "--no-allow-unauthenticated",
+    "--port=8000"
+  ],
+  "seed": 42,
+  "service": "s2z-vllm",
+  "started_at": "2026-12-03T06:30:27.096211+00:00",
+  "variant": "hf",
+  "vllm_version": "0.10.2"
+}

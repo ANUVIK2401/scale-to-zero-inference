@@ -1,0 +1,6 @@
+# vLLM v0.10.2 with one model's weights baked in at /models/<name> (E2b).
+FROM docker.io/vllm/vllm-openai:v0.10.2
+ARG HF_MODEL
+ENV HF_MODEL=${HF_MODEL}
+RUN python3 -c "import os; from huggingface_hub import snapshot_download; m=os.environ['HF_MODEL']; snapshot_download(m, local_dir='/models/'+m.split('/')[1], allow_patterns=['*.json','*.safetensors','*.txt','*.model','*.tiktoken'])"
+ENV HF_HUB_OFFLINE=1

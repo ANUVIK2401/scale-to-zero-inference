@@ -1,0 +1,35 @@
+{
+  "bucket_prefix": "gs://s2z-weights-479-464b-a26/Qwen2.5-1.5B-Instruct",
+  "cloud_build_id": "c941ee21-c86a-4b3b-8f91-021b2007de5d",
+  "cloud_build_status": "SUCCESS",
+  "cloud_build_step_timings": [
+    {
+      "id": "download",
+      "name": "python:3.12-slim",
+      "timing": {
+        "endTime": "2026-12-03T18:14:29.492245709Z",
+        "startTime": "2026-12-03T18:14:07.407209592Z"
+      }
+    },
+    {
+      "id": "upload",
+      "name": "gcr.io/google.com/cloudsdktool/cloud-sdk:slim",
+      "timing": {
+        "endTime": "2026-12-03T18:15:30.563514794Z",
+        "startTime": "2026-12-03T18:14:29.492447879Z"
+      }
+    }
+  ],
+  "cloud_build_timing": {
+    "BUILD": {
+      "endTime": "2026-12-03T18:15:30.563637814Z",
+      "startTime": "2026-12-03T18:14:06.872920439Z"
+    }
+  },
+  "download_and_upload_elapsed_seconds": 83.156305,
+  "gcloud_storage_du": "3098955668   gs://s2z-weights-479-464b-a26/Qwen2.5-1.5B-Instruct",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_bytes": 3098955668,
+  "region": "europe-west1",
+  "upload_seconds": 61.071067
+}

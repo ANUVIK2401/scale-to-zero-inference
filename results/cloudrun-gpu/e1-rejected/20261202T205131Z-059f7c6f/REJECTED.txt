@@ -1,0 +1,1 @@
+Rejected: Cloud Run returned 429 (request aborted after waiting too long for an available instance) during the cold start and the worker treated it as a client error, so the job failed at +20365 ms. Fixed in the worker (429 retried in place).

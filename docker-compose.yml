@@ -17,7 +17,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379
       LISTEN_ADDR: 0.0.0.0:8080
-    ports: ["8080:8080"]
+    ports: ["${GATEWAY_PORT:-8080}:8080"]
     depends_on: { redis: { condition: service_healthy } }
 
   worker:
@@ -31,7 +31,7 @@ services:
       MODEL: ${MODEL:-qwen2.5:0.5b}
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
       WORKER_ENV: local
-    ports: ["9090:9090"]
+    ports: ["${WORKER_METRICS_PORT:-9090}:9090"]
     depends_on: { redis: { condition: service_healthy } }
     stop_grace_period: 60s
 

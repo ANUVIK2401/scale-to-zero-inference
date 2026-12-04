@@ -11,6 +11,8 @@ use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 const HEALTH_POLL: Duration = Duration::from_millis(500);
+/// Pause between retries while a scale-from-zero backend answers 429.
+const SCALE_UP_RETRY: Duration = Duration::from_secs(1);
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum BackendError {
@@ -80,7 +82,26 @@ pub fn build_client(cfg: &WorkerConfig) -> reqwest::Result<reqwest::Client> {
     reqwest::Client::builder()
         .timeout(cfg.request_timeout)
         .connect_timeout(Duration::from_secs(5))
+        // Never reuse an idle connection: after the backend scales to zero, a reused connection
+        // was observed to hang until request_timeout (Docker Desktop NAT to Cloud Run).
+        .pool_max_idle_per_host(0)
+        .tcp_keepalive(Duration::from_secs(30))
         .build()
+}
+
+/// Attach `Authorization: Bearer` when BACKEND_BEARER_TOKEN(_FILE) is set.
+async fn with_auth(
+    req: reqwest::RequestBuilder,
+    cfg: &WorkerConfig,
+) -> Result<reqwest::RequestBuilder, BackendError> {
+    match &cfg.backend_auth {
+        None => Ok(req),
+        Some(a) => a
+            .token()
+            .await
+            .map(|t| req.bearer_auth(t))
+            .map_err(|e| BackendError::Retryable(format!("bearer token: {e}"))),
+    }
 }
 
 /// Stream one chat completion and collect the output.
@@ -101,14 +122,31 @@ pub async fn stream_chat(
         "{}/v1/chat/completions",
         cfg.backend_url.trim_end_matches('/')
     );
-    let resp = http
-        .post(url)
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| BackendError::Retryable(e.to_string()))?;
+    // Cloud Run answers 429 ("waiting too long for an available instance") while a GPU
+    // instance boots; keep asking within REQUEST_TIMEOUT so the cold start does not cost an attempt.
+    let deadline = std::time::Instant::now() + cfg.request_timeout;
+    let resp = loop {
+        // Authentication and every send share the deadline across 429 retries.
+        let send = async {
+            with_auth(http.post(&url).json(&body), cfg)
+                .await?
+                .send()
+                .await
+                .map_err(|e| BackendError::Retryable(e.to_string()))
+        };
+        let resp = tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), send)
+            .await
+            .map_err(|_| BackendError::Retryable("request timeout".into()))??;
+        if resp.status() != reqwest::StatusCode::TOO_MANY_REQUESTS
+            || std::time::Instant::now() + SCALE_UP_RETRY >= deadline
+        {
+            break resp;
+        }
+        tracing::info!("backend 429, waiting for it to scale up");
+        tokio::time::sleep(SCALE_UP_RETRY).await;
+    };
     let status = resp.status();
-    if status.is_client_error() {
+    if status.is_client_error() && status != reqwest::StatusCode::TOO_MANY_REQUESTS {
         let text = resp.text().await.unwrap_or_default();
         return Err(BackendError::Client(
             status.as_u16(),
@@ -121,7 +159,15 @@ pub async fn stream_chat(
     let mut parser = SseParser::default();
     let mut acc = ChatResult::default();
     let mut stream = resp.bytes_stream();
-    while let Some(chunk) = stream.next().await {
+    // A stream that stops sending (backend instance replaced, NAT drop) must fail fast so the job
+    // stays unacked and the reclaimer retries it; reqwest's own timeout only bounds the total.
+    loop {
+        let next = tokio::time::timeout(cfg.idle_timeout, stream.next())
+            .await
+            .map_err(|_| {
+                BackendError::Retryable(format!("stream idle for {:?}", cfg.idle_timeout))
+            })?;
+        let Some(chunk) = next else { break };
         let chunk = chunk.map_err(|e| BackendError::Retryable(e.to_string()))?;
         for data in parser.feed(&chunk) {
             if apply_event(&data, &mut acc)? {
@@ -135,7 +181,10 @@ pub async fn stream_chat(
 async fn is_ready(http: &reqwest::Client, cfg: &WorkerConfig) -> bool {
     let base = cfg.backend_url.trim_end_matches('/');
     let health = format!("{base}{}", cfg.backend_health_path);
-    let healthy = matches!(http.get(health).send().await, Ok(r) if r.status().is_success());
+    let Ok(req) = with_auth(http.get(health), cfg).await else {
+        return false;
+    };
+    let healthy = matches!(req.send().await, Ok(r) if r.status().is_success());
     if !healthy || cfg.backend_kind != BackendKind::Ollama {
         return healthy;
     }
@@ -191,6 +240,30 @@ mod tests {
         assert_eq!(acc.output, "Hello");
         assert_eq!((acc.prompt_tokens, acc.completion_tokens), (31, 5));
         assert!(acc.first_token_at.is_some());
+    }
+
+    #[tokio::test]
+    async fn with_auth_sets_bearer_header() {
+        let mut cfg = WorkerConfig::from_lookup(&|_| None).unwrap();
+        let http = reqwest::Client::new();
+        let req = with_auth(http.get("http://x/health"), &cfg)
+            .await
+            .unwrap()
+            .build()
+            .unwrap();
+        assert!(req.headers().get("authorization").is_none());
+        cfg.backend_auth = Some(crate::config::BackendAuth::Token("tok".into()));
+        let req = with_auth(http.get("http://x/health"), &cfg)
+            .await
+            .unwrap()
+            .build()
+            .unwrap();
+        assert_eq!(req.headers()["authorization"], "Bearer tok");
+        cfg.backend_auth = Some(crate::config::BackendAuth::File("/nonexistent/s2z".into()));
+        assert!(matches!(
+            with_auth(http.get("http://x/health"), &cfg).await,
+            Err(BackendError::Retryable(_))
+        ));
     }
 
     #[test]

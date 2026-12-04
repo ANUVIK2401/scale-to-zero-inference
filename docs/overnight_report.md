@@ -36,7 +36,7 @@ The warm/cold observation used 30.115 ready replica-seconds and 0 worker-pool no
 ## Verification
 
 - `make test` passed with `86 passed in 0.20s`. [`results/local/verification/20261129T065726Z-230ad76f/make-test.log`](../results/local/verification/20261129T065726Z-230ad76f/make-test.log).
-- `sfk-test` reported `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.22s` for the worker integration suite. [`results/local/verification/20261129T065726Z-230ad76f/sfk-test.log`](../results/local/verification/20261129T065726Z-230ad76f/sfk-test.log).
+- `cargo test -q` reported `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.22s` for the worker integration suite. [`results/local/verification/20261129T065726Z-230ad76f/cargo-test.log`](../results/local/verification/20261129T065726Z-230ad76f/cargo-test.log).
 - Source line coverage reached 82.01% for Rust and 86.83% for Python, totaling 84.18% across both suites. [`results/local/verification/20261129T065726Z-230ad76f/rust-coverage.json`](../results/local/verification/20261129T065726Z-230ad76f/rust-coverage.json), [`results/local/verification/20261129T065726Z-230ad76f/python-coverage.json`](../results/local/verification/20261129T065726Z-230ad76f/python-coverage.json), and [`results/local/verification/20261129T065726Z-230ad76f/combined-coverage.json`](../results/local/verification/20261129T065726Z-230ad76f/combined-coverage.json).
 
 ## Remaining risks

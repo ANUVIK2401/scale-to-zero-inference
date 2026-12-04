@@ -102,9 +102,34 @@ Each scenario sent a 200-job burst (seed 42, 32-token cap).
 | Warm | 50 | 41806 | 78051.45 |
 | Cold | 50 | 242158 | 271144.1 |
 
+### GPU scale-from-zero on Cloud Run (L4)
+
+The same gateway, Redis Streams queue and Rust worker drive a vLLM v0.10.2 backend on Cloud Run with 1x NVIDIA L4 in europe-west1, min instances 0, max 1. The worker runs on a laptop and calls the private service with a Google identity token that it re-reads from a file on every request.
+
+```mermaid
+flowchart LR
+  C[client] -->|POST /v1/jobs| G[Rust gateway]
+  G -->|XADD| R[(Redis Streams)]
+  W[Rust worker] -->|XREADGROUP, claim| R
+  W -->|HTTPS + identity token| CR[Cloud Run service<br/>vLLM v0.10.2<br/>1x L4, min 0, max 1]
+  CR -.->|weights| HF[Hugging Face]
+```
+
+The baked image in eager mode (E2b) had the lowest observed median enqueue-to-first-token latency at 68979 ms over 5 valid trials in europe-west1. Several other configurations had overlapping ranges. [Cloud Run cold-start comparison](docs/results.md#cloud-run-cold-starts)
+
+vLLM's own boot log (E1 medians): weight download 60.20 s, model load 62.33 s, torch.compile 30.7 s, CUDA graph capture 4.0 s, engine init 38.49 s. Eager mode removes compile and graph capture and cuts engine init to 2.0 s.
+
+Model size (E6, eager, 3 valid trials each, enqueue to first token median in ms): `qwen2.5-0.5b` 83755, `qwen2.5-1.5b` 128111, `qwen2.5-7b-awq` 200071. Weight download medians were 14.73 s, 56.36 s and 114.30 s, so download drives most of the growth. [Model size table](docs/results.md#cloud-run-cold-start-by-model-size-e6)
+
+- E5 completed both 50-job bursts. The 600 s idle gap matched Cloud Run's documented maximum idle retention for GPU instances. The second burst was warm, with a p50 of 5222 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
+- E5b completed both 50-job bursts. The second burst started cold after a 1200 s gap and had a p50 of 135251 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
+- E3 completed 196 of 200 jobs in the original run, with four still running when collection stopped. The cause of those stalls is unproven. After the worker stream-timeout fix, the rerun completed 200 of 200 jobs with no lost jobs or duplicate completions. [Revision replacement results](docs/results.md#cloud-run-revision-replacement)
+- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32. The non-eager run failed the acceptance checks. [Throughput table](docs/results.md#cloud-run-throughput-by-concurrency-e7) · [Exclusions](docs/results.md#cloud-run-exclusions)
+- E4 estimates costs from Cloud Monitoring and Cloud Run list prices, including a full development session and separate burst windows. [Cost comparison](docs/results.md#cloud-run-cost)
+
 ### CARC GPU
 
-CARC runbook ready, not yet run. Scripts, static binaries and a result collector are in [carc/](carc/) with status in [docs/carc_report.md](docs/carc_report.md). There are no GPU results in this repo.
+CARC runbook ready, not yet run. Scripts, static binaries and a result collector are in [carc/](carc/) with status in [docs/carc_report.md](docs/carc_report.md). There are no CARC results in this repo.
 
 ## Tradeoffs
 
@@ -114,7 +139,7 @@ CARC runbook ready, not yet run. Scripts, static binaries and a result collector
 
 ## Honest framing
 
-The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-standard-4 workers). It makes no claim about GPUs. The CARC GPU path (vLLM, Slurm) is a separate runbook that has not run yet.
+The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-standard-4 workers). The only GPU claim is GPU scale-from-zero on Cloud Run (L4). There are no GKE GPU or CARC GPU results. The CARC GPU path (vLLM, Slurm) is a separate runbook that has not run yet.
 
 ## Known limits
 
@@ -129,8 +154,7 @@ The GKE trial proves CPU scale-to-zero with a small model (`qwen2.5:0.5b` on e2-
 ## Next steps
 
 1. Run the CARC GPU jobs and collect E1-C, E2-C and E5 with `carc/collect_results.sh`.
-2. E4: compute GPU cost from those runs (deferred until CARC results exist).
-3. Close analyzer test gaps: `tools/analyze.py` reads burst CSVs but not phase tables, so the phase comparison used `tools/summarize_cold_start.py`.
+2. Close analyzer test gaps: `tools/analyze.py` reads burst CSVs, and `tools/summarize_cold_start.py` handles the phase comparison.
 
 ## Development
 

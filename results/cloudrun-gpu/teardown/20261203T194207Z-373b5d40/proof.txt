@@ -1,0 +1,71 @@
+Before deletion
+
+$ gcloud run services list '--format=value(metadata.name,metadata.labels."cloud.googleapis.com/location")' --project=project-906be6f7-8479-464b-a26 --quiet
+fraudgnn	us-central1
+s2z-vllm	europe-west1
+s2z-vllm-b	europe-west1
+s2z-vllm-c	europe-west1
+
+$ gcloud storage buckets list '--format=value(name,location)' --project=project-906be6f7-8479-464b-a26 --quiet
+run-sources-project-906be6f7-8479-464b-a26-us-central1	US-CENTRAL1
+s2z-weights-479-464b-a26	EUROPE-WEST1
+
+$ gcloud artifacts repositories list --location=all '--format=value(name.segment(1),name.segment(3),name.basename(),format)' --project=project-906be6f7-8479-464b-a26 --quiet
+project-906be6f7-8479-464b-a26	europe-west1	s2z-cloudrun	DOCKER
+project-906be6f7-8479-464b-a26	us-central1	cloud-run-source-deploy	DOCKER
+
+$ gcloud run services list --region=europe-west1 '--format=value(metadata.name)' --project=project-906be6f7-8479-464b-a26 --quiet
+s2z-vllm
+s2z-vllm-b
+s2z-vllm-c
+
+$ gcloud run services list --region=us-central1 '--format=value(metadata.name)' --project=project-906be6f7-8479-464b-a26 --quiet
+fraudgnn
+
+$ gcloud artifacts repositories list --location=europe-west1 '--format=value(name)' --project=project-906be6f7-8479-464b-a26 --quiet
+s2z-cloudrun
+
+$ gcloud artifacts repositories list --location=us-central1 '--format=value(name)' --project=project-906be6f7-8479-464b-a26 --quiet
+cloud-run-source-deploy
+
+Deletion
+
+$ gcloud run services delete s2z-vllm --region=europe-west1 --project=project-906be6f7-8479-464b-a26 --quiet
+(success)
+
+$ gcloud run services delete s2z-vllm-b --region=europe-west1 --project=project-906be6f7-8479-464b-a26 --quiet
+(success)
+
+$ gcloud run services delete s2z-vllm-c --region=europe-west1 --project=project-906be6f7-8479-464b-a26 --quiet
+(success)
+
+$ gcloud storage rm --recursive --all-versions gs://s2z-weights-479-464b-a26 --project=project-906be6f7-8479-464b-a26 --quiet
+(success)
+
+$ gcloud artifacts repositories delete s2z-cloudrun --location=europe-west1 --project=project-906be6f7-8479-464b-a26 --quiet
+(success)
+
+After deletion
+
+$ gcloud run services list '--format=value(metadata.name,metadata.labels."cloud.googleapis.com/location")' --project=project-906be6f7-8479-464b-a26 --quiet
+fraudgnn	us-central1
+
+$ gcloud storage buckets list '--format=value(name,location)' --project=project-906be6f7-8479-464b-a26 --quiet
+run-sources-project-906be6f7-8479-464b-a26-us-central1	US-CENTRAL1
+
+$ gcloud artifacts repositories list --location=all '--format=value(name.segment(1),name.segment(3),name.basename(),format)' --project=project-906be6f7-8479-464b-a26 --quiet
+project-906be6f7-8479-464b-a26	us-central1	cloud-run-source-deploy	DOCKER
+
+$ gcloud run services list --region=europe-west1 '--format=value(metadata.name)' --project=project-906be6f7-8479-464b-a26 --quiet
+(empty)
+
+$ gcloud run services list --region=us-central1 '--format=value(metadata.name)' --project=project-906be6f7-8479-464b-a26 --quiet
+fraudgnn
+
+$ gcloud artifacts repositories list --location=europe-west1 '--format=value(name)' --project=project-906be6f7-8479-464b-a26 --quiet
+(empty)
+
+$ gcloud artifacts repositories list --location=us-central1 '--format=value(name)' --project=project-906be6f7-8479-464b-a26 --quiet
+cloud-run-source-deploy
+
+Remaining prefixed Cloud Run services / buckets / repositories: 0 / 0 / 0

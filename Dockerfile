@@ -8,7 +8,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     cargo build --release --locked -p ${BIN} && cp target/release/${BIN} /app
 
 FROM debian:bookworm-slim
-RUN useradd --uid 10001 --no-create-home app
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10001 --no-create-home app
 COPY --from=build /app /usr/local/bin/app
 USER app
 ENTRYPOINT ["/usr/local/bin/app"]

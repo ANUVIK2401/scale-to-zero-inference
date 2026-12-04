@@ -1,0 +1,64 @@
+{
+  "billable_instance_seconds": 1212.614282792,
+  "container_start": {
+    "max_ms": 3091,
+    "median_ms": 2952,
+    "min_ms": 2863,
+    "n": 5
+  },
+  "done": {
+    "max_ms": 69548,
+    "median_ms": 69235,
+    "min_ms": 67266,
+    "n": 5
+  },
+  "download_s": {
+    "median": null,
+    "n": 0
+  },
+  "first_token": {
+    "max_ms": 69010,
+    "median_ms": 68979,
+    "min_ms": 67135,
+    "n": 5
+  },
+  "graph_capture_s": {
+    "median": null,
+    "n": 0
+  },
+  "init_engine_s": {
+    "median": 1.44,
+    "n": 5
+  },
+  "instance_start": {
+    "max_ms": 282,
+    "median_ms": 182,
+    "min_ms": 131,
+    "n": 5
+  },
+  "invalid_trials": [
+    0
+  ],
+  "model_load_s": {
+    "median": 3.105502,
+    "n": 5
+  },
+  "start_to_first_token": {
+    "max_ms": 68851,
+    "median_ms": 68784,
+    "min_ms": 66864,
+    "n": 5
+  },
+  "torch_compile_s": {
+    "median": null,
+    "n": 0
+  },
+  "trials": 6,
+  "valid": 5,
+  "vllm_ready": {
+    "max_ms": 66728,
+    "median_ms": 66626,
+    "min_ms": 65510,
+    "n": 5
+  }
+}

@@ -1,0 +1,21 @@
+# Overlay: worker on the Mac calls a vLLM backend on Cloud Run (L4) with an identity token.
+# docker compose -f docker-compose.yml -f docker-compose.cloudrun.yml up -d redis gateway worker
+# tools/cloudrun_bench.py writes the token file and refreshes it every 60 seconds.
+services:
+  worker:
+    environment:
+      BACKEND_URL: ${BACKEND_URL:?Cloud Run service URL}
+      BACKEND_KIND: vllm
+      BACKEND_HEALTH_PATH: /health
+      BACKEND_BEARER_TOKEN_FILE: /run/s2z/token
+      MODEL: ${MODEL:-qwen2.5-1.5b}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      WORKER_PREFETCH: ${WORKER_PREFETCH:-4}
+      # A cold GPU start can take minutes; keep the claim and the HTTP call alive through it.
+      BACKEND_REQUEST_TIMEOUT: "900"
+      # A stream that goes quiet this long is dropped and left for the reclaimer.
+      BACKEND_IDLE_TIMEOUT: "60"
+      VISIBILITY_TIMEOUT_MS: "960000"
+      WORKER_ENV: cloudrun
+    volumes:
+      - ${TOKEN_DIR:?directory holding the identity token file}:/run/s2z:ro

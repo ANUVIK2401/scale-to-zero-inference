@@ -1,0 +1,1 @@
+Rejected: trial 0 timed out (Hugging Face download took 452.9 s in the deploy boot and the trial boot was also slow); the driver then stalled because the 30-minute token refresh returned a cached identity token that expired (401 from 00:30). Token refresh changed to 60 s.

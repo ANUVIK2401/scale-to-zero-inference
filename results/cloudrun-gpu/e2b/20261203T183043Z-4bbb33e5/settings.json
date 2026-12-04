@@ -1,0 +1,41 @@
+{
+  "eager": false,
+  "env": "cloudrun",
+  "experiment": "e2b",
+  "git_sha": "6b5013a2738cc66c1ff0557d41380bfeb27d3a11",
+  "gpu": "nvidia-l4 x1 (no zonal redundancy)",
+  "hf_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "image_digest": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-cloudrun/s2z-vllm-qwen2.5-1.5b@sha256:adbd547cb17d4204121a8c96e9ce3c5e82a659a7a7ed37e346855070436941aa",
+  "max_tokens": 32,
+  "model": "qwen2.5-1.5b",
+  "protocol": "scaling=0 then scaling=auto, submit immediately; valid if the job completed with a first token and no instance was present before the switch, with serving instance start within 2000 ms of enqueue",
+  "region": "europe-west1",
+  "resources": [
+    "--gpu=1",
+    "--gpu-type=nvidia-l4",
+    "--no-gpu-zonal-redundancy",
+    "--cpu=8",
+    "--memory=32Gi",
+    "--no-cpu-throttling",
+    "--min-instances=0",
+    "--max-instances=1",
+    "--concurrency=64",
+    "--timeout=900",
+    "--no-allow-unauthenticated",
+    "--port=8000"
+  ],
+  "seed": 42,
+  "service": "s2z-vllm-c",
+  "started_at": "2026-12-03T19:19:10.504592+00:00",
+  "target_valid_runs": 5,
+  "trial_timeout_s": 420,
+  "variant": "baked",
+  "vllm_args": [
+    "--model=/models/Qwen2.5-1.5B-Instruct",
+    "--dtype=float16",
+    "--max-model-len=4096",
+    "--served-model-name=qwen2.5-1.5b"
+  ],
+  "vllm_version": "0.10.2",
+  "volumes": []
+}

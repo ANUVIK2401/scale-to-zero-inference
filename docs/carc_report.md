@@ -123,9 +123,9 @@ The collector uses `ssh carc-xfer` and places the output in `results/carc/e1c/15
 
 ### Verification
 
-The CARC Python benchmark suite passed all 20 tests. Shell syntax, dry runs, and ShellCheck passed. A repeat mutation check on cached copies killed 33 of 46 mutations. Python line coverage matched the previous check. The first `sfk-test` run reproduced the missing SDK path in `.cargo/config.toml:5`. With `SDKROOT` set to the installed SDK and the cached test target reused, `sfk-test` exited 0. Its worker integration result was `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.04s`.
+The CARC Python benchmark suite passed all 20 tests. Shell syntax, dry runs, and ShellCheck passed. A repeat mutation check on cached copies killed 33 of 46 mutations. Python line coverage matched the previous check. The first `cargo test -q` run reproduced the missing SDK path in `.cargo/config.toml:5`. With `SDKROOT` set to the installed SDK and the cached test target reused, `cargo test -q` exited 0. Its worker integration result was `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.04s`.
 
-The collector passed Bash syntax, ShellCheck, and seven fixture tests with mock SSH and real tar archives. The tests cover dry run, all output mappings, retry, local conflicts, interrupted SSH after a complete archive, a failed benchmark with only Slurm output, and invalid job IDs. The dry-run test caught a mutation that enabled the transfer. The final `sfk-test` run exited 0 with the installed SDK and reported `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.05s` for the worker integration suite.
+The collector passed Bash syntax, ShellCheck, and seven fixture tests with mock SSH and real tar archives. The tests cover dry run, all output mappings, retry, local conflicts, interrupted SSH after a complete archive, a failed benchmark with only Slurm output, and invalid job IDs. The dry-run test caught a mutation that enabled the transfer. The final `cargo test -q` run exited 0 with the installed SDK and reported `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.05s` for the worker integration suite.
 
 ## December 1 scheduling check
 

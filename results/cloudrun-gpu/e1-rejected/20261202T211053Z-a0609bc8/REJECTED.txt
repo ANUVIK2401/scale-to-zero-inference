@@ -1,0 +1,1 @@
+Rejected: an in-flight job left by an aborted earlier run kept retrying 429 and started the instance 7800 ms before this trial job was enqueued. Fixed by resetting Redis and the worker at the start of each experiment.

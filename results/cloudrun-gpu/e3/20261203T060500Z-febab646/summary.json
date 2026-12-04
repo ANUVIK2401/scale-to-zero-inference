@@ -1,0 +1,11 @@
+{
+  "accepted": 200,
+  "dead": 0,
+  "done": 200,
+  "failed": 0,
+  "lost": 0,
+  "redelivered": 42,
+  "replacements": 2,
+  "unique_ids": 200,
+  "unresolved": 0
+}
