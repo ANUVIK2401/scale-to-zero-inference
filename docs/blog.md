@@ -32,4 +32,8 @@ Everything above ran on CPU nodes with a small model. It shows that CPU scale-to
 
 The same gateway, queue and worker now also drive vLLM on Cloud Run with one L4 and min instances 0. From zero, a `qwen2.5-1.5b` job waited a median 175764 ms for its first token. vLLM logged 60.20 s downloading weights, 62.33 s loading them and 30.7 s in torch.compile. With `--enforce-eager`, the median was 149935 ms. Weight downloads took a median 14.73 s for 0.5B and 114.30 s for 7B AWQ. Cloud Run kept an idle instance through a 600 s gap, so the second burst was warm with a p50 of 5222 ms. The full results compare the alternate weight sources and the longer idle gap. [Cloud Run results](results.md#cloud-run-gpu-method)
 
+Model size moved the eager cold start from a median 83755 ms for 0.5B to 200071 ms for 7B AWQ, mostly through download time. [E6](results.md#cloud-run-cold-start-by-model-size-e6)
+
+Once warm, one L4 went from 49.5 tokens/s at concurrency 1 to 934.2 tokens/s at concurrency 32. [E7](results.md#cloud-run-throughput-by-concurrency-e7)
+
 The code, raw results and a source file for every number are in the repo.

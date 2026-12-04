@@ -69,6 +69,31 @@ The first E5b attempt was excluded. The bursts finished 27 of 50 and 45 of 50 jo
 
 The rerun used E2c eager with the same seed of 42 and 50 jobs per burst as E5. The worker build included retries for transient token-file reads. Cloud Run logged a new instance start at the second burst after the longer idle. [Rerun settings](../results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/settings.json) · [Revision logs](../results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/logs.json)
 
+### Cloud Run cold start by model size (E6)
+
+Hugging Face weights with `--enforce-eager`. Enqueue to first token and vLLM boot timings over valid trials.
+
+| Model | Median (ms) | Range (ms) | Download median (s) | Model load median (s) | Valid / attempted | Region |
+|---|---:|---:|---:|---:|---:|---|
+| [Qwen2.5-0.5B-Instruct](../results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json) | 83755 | 82082 to 110192 | 14.73 | 15.77 | 3 of 3 | europe-west1 |
+| [Qwen2.5-1.5B-Instruct](../results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json) | 128111 | 120346 to 146073 | 56.36 | 59.03 | 3 of 6 | europe-west1 |
+| [Qwen2.5-7B-Instruct-AWQ](../results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json) | 200071 | 171724 to 216010 | 114.30 | 116.89 | 3 of 3 | europe-west1 |
+
+Download and model load medians are truncated to two decimals. Three valid trials per size support only a rough ordering. Download time grows with checkpoint size and accounts for most of the change in median.
+
+### Cloud Run throughput by concurrency (E7)
+
+Qwen2.5-1.5B-Instruct with `--enforce-eager`, 128 max tokens, one warm L4 instance. Latency runs from job creation to completion. [throughput.csv](../results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv)
+
+| Concurrency | Jobs | Done | p50 (ms) | p95 (ms) | Generated tokens | Wall (s) | Tokens/s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 32 | 32 | 21089 | 37337 | 1927 | 38.918 | 49.5 |
+| 4 | 32 | 32 | 6570 | 11358 | 1937 | 11.422 | 169.6 |
+| 16 | 64 | 64 | 3138 | 5223 | 3347 | 5.827 | 574.4 |
+| 32 | 128 | 128 | 3015 | 5289 | 6287 | 6.73 | 934.2 |
+
+The non-eager E7 run is excluded; see [Cloud Run exclusions](#cloud-run-exclusions).
+
 ### Cloud Run cost
 
 List-price estimates use the Cloud Monitoring billable instance time metric. Each always-on comparison uses the same elapsed window as its scale-to-zero measurement. The full session includes development runs. [Cloud Run list price, fetched 2026-12-02](https://cloud.google.com/run/pricing)

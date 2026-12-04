@@ -210,6 +210,14 @@ Every Cloud Run number in README.md, docs/results.md and docs/blog.md. Paths are
 | 200 / 200 / 196 / 0 / 0 / 12 / 2 | E3 accepted, unique IDs, done, failed, dead, redelivered, replacements | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/summary.json` |  |
 | 4 | E3 jobs still running at collection stop | `results/cloudrun-gpu/e3/20261203T032737Z-d5307591/jobs.csv` | count of status `running` |
 | 49.5 / 169.6 / 574.4 / 934.2 | E7 eager tokens/s at concurrency 1 / 4 / 16 / 32 | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` |  |
+| 83755 / 82082 / 110192 / 14.73 / 15.77 / 3 of 3 | E6 Qwen2.5-0.5B eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T015903Z-0ac62a2d/summary.json` | seconds truncated |
+| 128111 / 120346 / 146073 / 56.36 / 59.03 / 3 of 6 | E6 Qwen2.5-1.5B eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T021431Z-c3211677/summary.json` | seconds truncated |
+| 200071 / 171724 / 216010 / 114.30 / 116.89 / 3 of 3 | E6 Qwen2.5-7B-AWQ eager first token median / min / max (ms), download / model load medians (s), valid of trials | `results/cloudrun-gpu/e6/20261203T024431Z-3ddd3435/summary.json` | seconds truncated |
+| 1 / 32 / 32 / 21089 / 37337 / 1927 / 38.918 / 49.5 | E7 eager concurrency 1: jobs, done, p50, p95 (ms), generated tokens, wall s, tokens/s | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 1927.0 in source |
+| 4 / 32 / 32 / 6570 / 11358 / 1937 / 11.422 / 169.6 | E7 eager concurrency 4: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 1937.0 in source |
+| 16 / 64 / 64 / 3138 / 5223 / 3347 / 5.827 / 574.4 | E7 eager concurrency 16: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 3347.0 in source |
+| 32 / 128 / 128 / 3015 / 5289 / 6287 / 6.73 / 934.2 | E7 eager concurrency 32: same columns | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv` | tokens 6287.0 in source |
+| 128 | E7 max tokens per job | `results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/settings.json` |  |
 | 21 of 32 / 990543 | invalid non-eager E7: done at concurrency 1, p95 at concurrency 4 (ms) | `results/cloudrun-gpu/e7/20261203T040032Z-143e1a77/throughput.csv` |  |
 | 21267 / 5.908 / 8.39 / 12.48 / 31622 | E4 billable s, GPU-hours, computed USD scale-to-zero, computed USD always-on, wall s | `results/cloudrun-gpu/e4/20261203T044702Z-22ee8895/billing.json` | truncated; computed, not billed |
 | 0.0001867 / 0.000018 / 0.000002 | list prices: L4 per s, per vCPU-second, per GiB-second | [Cloud Run list price](https://cloud.google.com/run/pricing), fetched 2026-12-02 | not a result |

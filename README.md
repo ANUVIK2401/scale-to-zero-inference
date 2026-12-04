@@ -119,12 +119,12 @@ The baked image in eager mode (E2b) had the lowest observed median enqueue-to-fi
 
 vLLM's own boot log (E1 medians): weight download 60.20 s, model load 62.33 s, torch.compile 30.7 s, CUDA graph capture 4.0 s, engine init 38.49 s. Eager mode removes compile and graph capture and cuts engine init to 2.0 s.
 
-Model size (E6, eager, 3 valid trials each, enqueue to first token median in ms): `qwen2.5-0.5b` 83755, `qwen2.5-1.5b` 128111, `qwen2.5-7b-awq` 200071. Weight download medians were 14.73 s, 56.36 s and 114.30 s, so download drives most of the growth.
+Model size (E6, eager, 3 valid trials each, enqueue to first token median in ms): `qwen2.5-0.5b` 83755, `qwen2.5-1.5b` 128111, `qwen2.5-7b-awq` 200071. Weight download medians were 14.73 s, 56.36 s and 114.30 s, so download drives most of the growth. [Model size table](docs/results.md#cloud-run-cold-start-by-model-size-e6)
 
 - E5 completed both 50-job bursts. The 600 s idle gap matched Cloud Run's documented maximum idle retention for GPU instances. The second burst was warm, with a p50 of 5222 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
 - E5b completed both 50-job bursts. The second burst started cold after a 1200 s gap and had a p50 of 135251 ms. [Burst comparison](docs/results.md#cloud-run-bursts)
 - E3 completed 196 of 200 jobs in the original run, with four still running when collection stopped. The cause of those stalls is unproven. After the worker stream-timeout fix, the rerun completed 200 of 200 jobs with no lost jobs or duplicate completions. [Revision replacement results](docs/results.md#cloud-run-revision-replacement)
-- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32. The non-eager run failed the acceptance checks. [Exclusions](docs/results.md#cloud-run-exclusions)
+- E7 throughput (eager, 128 max tokens): 49.5 tokens/s at concurrency 1, 169.6 at 4, 574.4 at 16, 934.2 at 32. The non-eager run failed the acceptance checks. [Throughput table](docs/results.md#cloud-run-throughput-by-concurrency-e7) · [Exclusions](docs/results.md#cloud-run-exclusions)
 - E4 estimates costs from Cloud Monitoring and Cloud Run list prices, including a full development session and separate burst windows. [Cost comparison](docs/results.md#cloud-run-cost)
 
 ### CARC GPU
