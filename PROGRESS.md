@@ -167,6 +167,7 @@ Exit: all GKE results captured; dashboards recorded.
 
 | Date | Remaining credit | Expiry | Checked by | Notes |
 |---|---|---|---|---|
+| 2026-12-04 | $286.18 | 2026-12-18 | owner | Project complete; GKE and Cloud Run torn down |
 
 ## Decisions
 
