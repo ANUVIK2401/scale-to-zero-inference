@@ -1,5 +1,9 @@
 # scale-to-zero-inference
 
+[![Demo: 0 of 800 jobs lost while workers are killed](showcase/s2z-demo-loop.gif)](https://s2z-inference.vercel.app)
+
+**[Watch the 78 s demo](https://s2z-inference.vercel.app)** (silent, captioned; every number comes from `results/`).
+
 Async LLM inference that costs nothing when idle and loses no jobs: a Rust gateway queues requests in Redis Streams, workers scale from zero on demand, and every second of cold start is measured.
 
 [![CI](https://github.com/ANUVIK2401/scale-to-zero-inference/actions/workflows/ci.yml/badge.svg)](https://github.com/ANUVIK2401/scale-to-zero-inference/actions/workflows/ci.yml)
