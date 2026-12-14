@@ -8,7 +8,9 @@ Each benchmark figure is read from `src/data.json`, which `tools/build_video_dat
 
 Run from the repository root with Node, npm and uv installed. Place `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `~/.cache/kokoro` or set `KOKORO_DIR` to their directory.
 
-V13 uses the original synthesized score. The default `"src": null` in `video/src/music.json` builds it locally without an external music file.
+The published V13 MP4 in `showcase/` uses Ludwig Göransson’s “Can You Hear The Music” from *Oppenheimer*. The standalone recording is excluded from Git. The repository license does not cover that recording.
+
+Local builds default to the synthesized score with `"src": null` in `video/src/music.json`. To use your own authorized copy of the V13 track, place it at `video/public/music.mp3` and set `"src": "music.mp3"` before building. Vercel serves the checked-in video from `showcase/` on pushes to `main`.
 
 ```sh
 make video

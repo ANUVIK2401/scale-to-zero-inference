@@ -152,5 +152,5 @@ def test_hybrid_uses_observed_results():
     assert "chat" in voice and "batch" in voice and "billable" in voice
 
 
-def test_public_release_uses_generated_score():
+def test_default_rebuild_uses_generated_score():
     assert MUSIC["src"] is None
