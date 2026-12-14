@@ -206,11 +206,24 @@ def render(timing: dict, seconds: float | None = None, music: bool = True) -> Mi
     t = 0.0
     while t < limit:
         idx = chord_index(t, slam, tension)
-        g = win(t, pad_gain)
+        # The pad has its own attack. Sampling the fade at zero dropped the entire first chord.
+        g = win(t + 0.5, pad_gain)
         if g > 0:
             for k, m in enumerate(PADS[idx]):
-                mix.add(t, pad(hz(m), CHORD_SECONDS + 0.4), 0.075 * g, pan=-0.5 + 0.25 * k)
+                mix.add(t, pad(hz(m), CHORD_SECONDS + 0.4), 0.115 * g, pan=-0.5 + 0.25 * k)
         t += CHORD_SECONDS
+
+    # A midrange piano figure stays audible on small speakers between bass pulses.
+    for beat in range(math.ceil((min(limit, total - 2) - 0.08) / BEAT)):
+        at = 0.08 + beat * BEAT
+        chord = PADS[chord_index(at, slam, tension)]
+        degree = (0, 2, 1, 3, 2, 1, 3, 2)[beat % 8]
+        note = chord[degree] + (12 if beat % 8 in (1, 3, 6) else 0)
+        gain = 0.21 if at < arch else 0.145
+        if at >= end:
+            gain *= (total - 2 - at) / (total - 2 - end)
+        mix.add(at, tone(hz(note), 2.4, 0.012, 0.46, (1.0, 0.32, 0.09)), gain,
+                pan=0.18 if beat % 2 else -0.18)
 
     # bass: eighth-note pulse on the chord root
     t = arch

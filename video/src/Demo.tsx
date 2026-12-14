@@ -38,8 +38,8 @@ const VIEWS: Record<SceneId, React.FC<{ dur: number }>> = {
   end: End,
 };
 
-const SCORE_FULL = 0.24;
-const SCORE_UNDER_VOICE = 0.105;
+const SCORE_FULL = 0.30;
+const SCORE_UNDER_VOICE = 0.135;
 
 /** Score volume at frame f: dips while the narrator speaks, eases back between lines. */
 const scoreVolume = (f: number): number => {

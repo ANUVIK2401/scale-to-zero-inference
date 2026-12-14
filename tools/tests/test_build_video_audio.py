@@ -60,3 +60,11 @@ def test_voice_cues_are_ordered_and_inside_the_film() -> None:
     total = bva.total_seconds(_timing())
     assert all(0 <= c["start"] < c["end"] <= total for c in cues)
     assert all(a["end"] <= b["start"] for a, b in zip(cues, cues[1:]))
+
+
+def test_opening_has_music_before_first_effect(monkeypatch):
+    monkeypatch.setattr(bva, "sfx", lambda *args: None)
+    mix = bva.render(_timing(), seconds=5)
+    for second in range(5):
+        samples = mix.l[second * bva.SR:(second + 1) * bva.SR]
+        assert sum(x * x for x in samples) / len(samples) > 0.0004
