@@ -1,0 +1,2932 @@
+{
+  "batch": {
+    "done": 100,
+    "p50_ms": 137010.52287499624,
+    "p95_ms": 162308.32341699715,
+    "total": 100
+  },
+  "chat": {
+    "done": 100,
+    "p50_ms": 412.7752090062131,
+    "p95_ms": 616.4442919980502,
+    "total": 100
+  },
+  "chat_interval_s": 14.3,
+  "control": {
+    "done": 100,
+    "p50_ms": 1256.8523330046446,
+    "p95_ms": 2429.2807079982595,
+    "total": 100
+  },
+  "counts": {
+    "chat": 100,
+    "elastic": 100,
+    "warm": 100
+  },
+  "duration_s": 1440,
+  "rows": [
+    {
+      "attempts": 1,
+      "index": 0,
+      "job_id": "01a27389-7d0a-768e-a363-1ede2e4920c7",
+      "lane": "batch",
+      "latency_ms": 161682.54729099863,
+      "scheduled_s": 0,
+      "sent_s": 0.0004305420006858185,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 0,
+      "job_id": "01a27389-7d0a-71b6-84fa-67c8fe995147",
+      "lane": "control",
+      "latency_ms": 2031.0786659974838,
+      "scheduled_s": 0,
+      "sent_s": 0.0022214170021470636,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 1,
+      "job_id": "01a27389-7d0b-77e1-8a5f-ab412cd728c0",
+      "lane": "batch",
+      "latency_ms": 161767.83187499677,
+      "scheduled_s": 0,
+      "sent_s": 0.0027743750033550896,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 1,
+      "job_id": "01a27389-7d0a-71b6-84fa-67c9b406ef82",
+      "lane": "control",
+      "latency_ms": 2029.8555420013145,
+      "scheduled_s": 0,
+      "sent_s": 0.003144875001453329,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 2,
+      "job_id": "01a27389-7d0b-77e1-8a5f-ab42a14ffc38",
+      "lane": "batch",
+      "latency_ms": 161771.6306250004,
+      "scheduled_s": 0,
+      "sent_s": 0.0033583330005058087,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 2,
+      "job_id": "01a27389-7d0e-763d-bb47-dd8ca39fb955",
+      "lane": "control",
+      "latency_ms": 2028.816749996622,
+      "scheduled_s": 0,
+      "sent_s": 0.003850583001621999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 3,
+      "job_id": "01a27389-7d0d-7460-a342-d2f7c7b663e9",
+      "lane": "batch",
+      "latency_ms": 161678.40570900444,
+      "scheduled_s": 0,
+      "sent_s": 0.004459832998691127,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 3,
+      "job_id": "01a27389-7d0d-770c-a53d-df69c3bbfc25",
+      "lane": "control",
+      "latency_ms": 2025.873208003759,
+      "scheduled_s": 0,
+      "sent_s": 0.00665162500081351,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 4,
+      "job_id": "01a27389-7d14-72b2-a97b-3f82dc071879",
+      "lane": "batch",
+      "latency_ms": 161674.9101250025,
+      "scheduled_s": 0,
+      "sent_s": 0.007643707998795435,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 4,
+      "job_id": "01a27389-7d10-7629-9f07-72bd94ea80ed",
+      "lane": "control",
+      "latency_ms": 2030.8609170024283,
+      "scheduled_s": 0,
+      "sent_s": 0.008737249998375773,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 5,
+      "job_id": "01a27389-7d17-769a-a167-e9992bab7832",
+      "lane": "batch",
+      "latency_ms": 161764.16091699502,
+      "scheduled_s": 0,
+      "sent_s": 0.009472208002989646,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 5,
+      "job_id": "01a27389-7d11-752a-98a1-dd31e60919b9",
+      "lane": "control",
+      "latency_ms": 2030.7414999988396,
+      "scheduled_s": 0,
+      "sent_s": 0.00996158300404204,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 6,
+      "job_id": "01a27389-7d14-72b2-a97b-3f816b9d366f",
+      "lane": "batch",
+      "latency_ms": 161761.88420799735,
+      "scheduled_s": 0,
+      "sent_s": 0.01022637500136625,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 6,
+      "job_id": "01a27389-7d11-752a-98a1-dd32e2cd7fda",
+      "lane": "control",
+      "latency_ms": 2029.5303329985472,
+      "scheduled_s": 0,
+      "sent_s": 0.010478917000000365,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 7,
+      "job_id": "01a27389-7d16-76b1-9f00-6dc19f81e15b",
+      "lane": "batch",
+      "latency_ms": 161760.50312499865,
+      "scheduled_s": 0,
+      "sent_s": 0.011048792002839036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 7,
+      "job_id": "01a27389-7d18-70fc-adfe-ecefeae5731c",
+      "lane": "control",
+      "latency_ms": 2026.1324579987559,
+      "scheduled_s": 0,
+      "sent_s": 0.014611667000281159,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 8,
+      "job_id": "01a27389-7d19-703e-b913-e0411315a2b0",
+      "lane": "batch",
+      "latency_ms": 161751.19695800095,
+      "scheduled_s": 0,
+      "sent_s": 0.01632591700035846,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 8,
+      "job_id": "01a27389-7d18-70fc-adfe-ecf0e3061b76",
+      "lane": "control",
+      "latency_ms": 2023.941208004544,
+      "scheduled_s": 0,
+      "sent_s": 0.017124124999099877,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 9,
+      "job_id": "01a27389-7d1a-7245-a169-db07776b9931",
+      "lane": "batch",
+      "latency_ms": 161665.0423339961,
+      "scheduled_s": 0,
+      "sent_s": 0.01787808300286997,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 9,
+      "job_id": "01a27389-7d19-7261-a5ef-bc9a150cfc97",
+      "lane": "control",
+      "latency_ms": 2022.504291999212,
+      "scheduled_s": 0,
+      "sent_s": 0.0181477080041077,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 10,
+      "job_id": "01a27389-7d20-7317-a88c-b13fb7907641",
+      "lane": "batch",
+      "latency_ms": 161754.67766699876,
+      "scheduled_s": 0,
+      "sent_s": 0.018715375001193024,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 10,
+      "job_id": "01a27389-7d1f-724b-b3f2-ece895433f7b",
+      "lane": "control",
+      "latency_ms": 2030.9816670051077,
+      "scheduled_s": 0,
+      "sent_s": 0.019245249997766223,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 11,
+      "job_id": "01a27389-7d20-7317-a88c-b140b121b2bb",
+      "lane": "batch",
+      "latency_ms": 161662.48033300508,
+      "scheduled_s": 0,
+      "sent_s": 0.020553624999593012,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 11,
+      "job_id": "01a27389-7d21-70fc-9171-1ccdd24f886e",
+      "lane": "control",
+      "latency_ms": 2025.5460840053274,
+      "scheduled_s": 0,
+      "sent_s": 0.0246342079990427,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 12,
+      "job_id": "01a27389-7d23-70e7-b68a-0f3e4678d239",
+      "lane": "batch",
+      "latency_ms": 161748.03591600357,
+      "scheduled_s": 0,
+      "sent_s": 0.026540667000517715,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 12,
+      "job_id": "01a27389-7d25-70dc-9920-aec9b2b6510a",
+      "lane": "control",
+      "latency_ms": 2029.6025420029764,
+      "scheduled_s": 0,
+      "sent_s": 0.027386207999370527,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 13,
+      "job_id": "01a27389-7d27-74b3-8f6a-8a7fc388f920",
+      "lane": "batch",
+      "latency_ms": 161744.1677079987,
+      "scheduled_s": 0,
+      "sent_s": 0.03062225000030594,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 13,
+      "job_id": "01a27389-7d2c-76f0-b129-3866cddf766f",
+      "lane": "control",
+      "latency_ms": 2025.8532500010915,
+      "scheduled_s": 0,
+      "sent_s": 0.031519957999989856,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 14,
+      "job_id": "01a27389-7d29-705f-b25f-f530cf6989d8",
+      "lane": "batch",
+      "latency_ms": 161742.8366669992,
+      "scheduled_s": 0,
+      "sent_s": 0.032371000001148786,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 14,
+      "job_id": "01a27389-7d28-73a2-82c8-745de09ee25c",
+      "lane": "control",
+      "latency_ms": 2024.7797499978333,
+      "scheduled_s": 0,
+      "sent_s": 0.032900083002459724,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 15,
+      "job_id": "01a27389-7d2a-72ad-a85b-4f73601a4cbc",
+      "lane": "batch",
+      "latency_ms": 161736.65216600057,
+      "scheduled_s": 0,
+      "sent_s": 0.03365654200024437,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 15,
+      "job_id": "01a27389-7d2a-7461-9c0e-61be2bad882c",
+      "lane": "control",
+      "latency_ms": 2022.520334001456,
+      "scheduled_s": 0,
+      "sent_s": 0.033953958001802675,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 16,
+      "job_id": "01a27389-7d2b-749f-8ab0-da58e9072559",
+      "lane": "batch",
+      "latency_ms": 161735.298874999,
+      "scheduled_s": 0,
+      "sent_s": 0.0359050000042771,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 16,
+      "job_id": "01a27389-7d2f-735f-afdf-71b860fd557e",
+      "lane": "control",
+      "latency_ms": 2027.6553749936284,
+      "scheduled_s": 0,
+      "sent_s": 0.03716295800404623,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 17,
+      "job_id": "01a27389-7d2e-734d-b5d5-9ce718141bc7",
+      "lane": "batch",
+      "latency_ms": 161735.61691599753,
+      "scheduled_s": 0,
+      "sent_s": 0.03851266700075939,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 17,
+      "job_id": "01a27389-7d30-7253-9c0f-a7c1b725719e",
+      "lane": "control",
+      "latency_ms": 2024.4476670050062,
+      "scheduled_s": 0,
+      "sent_s": 0.03996637499949429,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 18,
+      "job_id": "01a27389-7d2f-77fd-bda6-6c8de0b42993",
+      "lane": "batch",
+      "latency_ms": 161730.3512080034,
+      "scheduled_s": 0,
+      "sent_s": 0.040533416999096517,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 18,
+      "job_id": "01a27389-7d30-7253-9c0f-a7c27264ad23",
+      "lane": "control",
+      "latency_ms": 2023.290334000194,
+      "scheduled_s": 0,
+      "sent_s": 0.040870208002161235,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 19,
+      "job_id": "01a27389-7d32-70c1-a803-e9333074a880",
+      "lane": "batch",
+      "latency_ms": 161731.30929200124,
+      "scheduled_s": 0,
+      "sent_s": 0.04129549999925075,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 19,
+      "job_id": "01a27389-7d32-765b-98e4-e82c8719b70a",
+      "lane": "control",
+      "latency_ms": 2021.2240000037127,
+      "scheduled_s": 0,
+      "sent_s": 0.04239304200018523,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 20,
+      "job_id": "01a27389-7d32-70c1-a803-e934dcf9e16b",
+      "lane": "batch",
+      "latency_ms": 161729.51341600128,
+      "scheduled_s": 0,
+      "sent_s": 0.0428457919988432,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 20,
+      "job_id": "01a27389-7d34-76c8-aca2-8efcd93d44ca",
+      "lane": "control",
+      "latency_ms": 2019.6570410043932,
+      "scheduled_s": 0,
+      "sent_s": 0.043659916998876724,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 21,
+      "job_id": "01a27389-7d35-7553-b935-e0d6df3cd769",
+      "lane": "batch",
+      "latency_ms": 161727.25470799924,
+      "scheduled_s": 0,
+      "sent_s": 0.04424650000146357,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 21,
+      "job_id": "01a27389-7d35-71ac-bbd7-81af0680ff72",
+      "lane": "control",
+      "latency_ms": 2023.9167909967364,
+      "scheduled_s": 0,
+      "sent_s": 0.04470291700272355,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 22,
+      "job_id": "01a27389-7d33-70fa-9f18-c32b06f5372a",
+      "lane": "batch",
+      "latency_ms": 161726.8467909962,
+      "scheduled_s": 0,
+      "sent_s": 0.04497704200184671,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 22,
+      "job_id": "01a27389-7d35-71ac-bbd7-81b012760921",
+      "lane": "control",
+      "latency_ms": 2022.6064999951632,
+      "scheduled_s": 0,
+      "sent_s": 0.04572083300445229,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 23,
+      "job_id": "01a27389-7d36-7528-b332-b352619c73cb",
+      "lane": "batch",
+      "latency_ms": 161722.53491599986,
+      "scheduled_s": 0,
+      "sent_s": 0.04693079199932981,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 23,
+      "job_id": "01a27389-7d37-728b-857c-ac5a3130d152",
+      "lane": "control",
+      "latency_ms": 2020.0418750027893,
+      "scheduled_s": 0,
+      "sent_s": 0.04803195800195681,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 24,
+      "job_id": "01a27389-7d39-73a2-a5d5-cb7bda197e3a",
+      "lane": "batch",
+      "latency_ms": 161718.13720900536,
+      "scheduled_s": 0,
+      "sent_s": 0.04979645799903665,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 24,
+      "job_id": "01a27389-7d3b-71ea-911c-3419f9b64d31",
+      "lane": "control",
+      "latency_ms": 2029.630624994752,
+      "scheduled_s": 0,
+      "sent_s": 0.0509351670043543,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 25,
+      "job_id": "01a27389-7d3b-72f9-b69d-fd13dee15de4",
+      "lane": "batch",
+      "latency_ms": 161718.09604200098,
+      "scheduled_s": 0,
+      "sent_s": 0.05182924999826355,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 25,
+      "job_id": "01a27389-7d3b-71ea-911c-3418a0dc64e3",
+      "lane": "control",
+      "latency_ms": 2027.2806669963757,
+      "scheduled_s": 0,
+      "sent_s": 0.05238225000357488,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 26,
+      "job_id": "01a27389-7d3b-72f9-b69d-fd14922e2e91",
+      "lane": "batch",
+      "latency_ms": 161720.5052499994,
+      "scheduled_s": 0,
+      "sent_s": 0.052648208002210595,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 26,
+      "job_id": "01a27389-7d3e-773d-b6cb-7a9bf71eeadd",
+      "lane": "control",
+      "latency_ms": 2027.0518749966868,
+      "scheduled_s": 0,
+      "sent_s": 0.05290787500416627,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 27,
+      "job_id": "01a27389-7d3d-7477-9e42-c31e8146c119",
+      "lane": "batch",
+      "latency_ms": 161720.24012499605,
+      "scheduled_s": 0,
+      "sent_s": 0.053633333001926076,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 27,
+      "job_id": "01a27389-7d3e-773d-b6cb-7a9c8e9041f0",
+      "lane": "control",
+      "latency_ms": 2025.674375006929,
+      "scheduled_s": 0,
+      "sent_s": 0.053943332997732796,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 28,
+      "job_id": "01a27389-7d3e-762f-89f2-88857c0b0440",
+      "lane": "batch",
+      "latency_ms": 161719.9939589991,
+      "scheduled_s": 0,
+      "sent_s": 0.0543502080035978,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 28,
+      "job_id": "01a27389-7d3f-7451-a6b0-d038cee227fd",
+      "lane": "control",
+      "latency_ms": 2025.1432080040104,
+      "scheduled_s": 0,
+      "sent_s": 0.05514941699948395,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 29,
+      "job_id": "01a27389-7d42-7674-a603-f35f86fb014b",
+      "lane": "batch",
+      "latency_ms": 161717.1594579995,
+      "scheduled_s": 0,
+      "sent_s": 0.055711500004690606,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 29,
+      "job_id": "01a27389-7d41-74ef-994b-1590955610d8",
+      "lane": "control",
+      "latency_ms": 2022.9666669984,
+      "scheduled_s": 0,
+      "sent_s": 0.05632395800057566,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 30,
+      "job_id": "01a27389-7d41-733d-a38d-0db66c21a37c",
+      "lane": "batch",
+      "latency_ms": 161718.58387500106,
+      "scheduled_s": 0,
+      "sent_s": 0.05666200000268873,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 30,
+      "job_id": "01a27389-7d44-74c4-a84e-04542fe824d6",
+      "lane": "control",
+      "latency_ms": 2031.9597080015228,
+      "scheduled_s": 0,
+      "sent_s": 0.058613166998839006,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 31,
+      "job_id": "01a27389-7d45-7381-9485-23c049f9d1f0",
+      "lane": "batch",
+      "latency_ms": 161709.4616250033,
+      "scheduled_s": 0,
+      "sent_s": 0.06053049999900395,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 31,
+      "job_id": "01a27389-7d44-74c4-a84e-04532d8867a1",
+      "lane": "control",
+      "latency_ms": 2029.0230410028016,
+      "scheduled_s": 0,
+      "sent_s": 0.061105166998459026,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 32,
+      "job_id": "01a27389-7d48-71fd-b093-a31bfc7f3fe3",
+      "lane": "batch",
+      "latency_ms": 162316.73245799902,
+      "scheduled_s": 0,
+      "sent_s": 0.061958541999047156,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 32,
+      "job_id": "01a27389-7d45-7047-aa3a-fc6d85309ac2",
+      "lane": "control",
+      "latency_ms": 2437.4838329968043,
+      "scheduled_s": 0,
+      "sent_s": 0.062407917001110036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 33,
+      "job_id": "01a27389-7d47-72bc-b013-d1ba1e46ffb0",
+      "lane": "batch",
+      "latency_ms": 162314.25108300027,
+      "scheduled_s": 0,
+      "sent_s": 0.06293887500214623,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 33,
+      "job_id": "01a27389-7d4a-777d-ae78-6b0f8fb5d0f0",
+      "lane": "control",
+      "latency_ms": 2434.9930419994052,
+      "scheduled_s": 0,
+      "sent_s": 0.063378750004631,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 34,
+      "job_id": "01a27389-7d48-71fd-b093-a31c02aeeb1e",
+      "lane": "batch",
+      "latency_ms": 162313.84866600274,
+      "scheduled_s": 0,
+      "sent_s": 0.06530404200020712,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 34,
+      "job_id": "01a27389-7d4b-77bf-8b97-fc012793dede",
+      "lane": "control",
+      "latency_ms": 2431.2819999977364,
+      "scheduled_s": 0,
+      "sent_s": 0.06628112500038696,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 35,
+      "job_id": "01a27389-7d4c-71cb-b341-25c0709dc09b",
+      "lane": "batch",
+      "latency_ms": 162310.94887499785,
+      "scheduled_s": 0,
+      "sent_s": 0.06685387500328943,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 35,
+      "job_id": "01a27389-7d4b-77bf-8b97-fc02cbcdfb0b",
+      "lane": "control",
+      "latency_ms": 2432.7886669998406,
+      "scheduled_s": 0,
+      "sent_s": 0.0676602500025183,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 36,
+      "job_id": "01a27389-7d4b-7572-90fa-a9e46b1a93cf",
+      "lane": "batch",
+      "latency_ms": 162310.54483299522,
+      "scheduled_s": 0,
+      "sent_s": 0.06809625000460073,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 36,
+      "job_id": "01a27389-7d4d-7486-89e2-c7283d63c92a",
+      "lane": "control",
+      "latency_ms": 2428.6470410006586,
+      "scheduled_s": 0,
+      "sent_s": 0.06846141700225417,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 37,
+      "job_id": "01a27389-7d4d-77c8-b898-9cdc559c9f83",
+      "lane": "batch",
+      "latency_ms": 162307.46750000253,
+      "scheduled_s": 0,
+      "sent_s": 0.06895145800081082,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 37,
+      "job_id": "01a27389-7d4c-7373-96fc-180177b6e739",
+      "lane": "control",
+      "latency_ms": 2427.319416005048,
+      "scheduled_s": 0,
+      "sent_s": 0.0693857919977745,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 38,
+      "job_id": "01a27389-7d4e-749e-ac18-ece06fb05d1f",
+      "lane": "batch",
+      "latency_ms": 162305.079167003,
+      "scheduled_s": 0,
+      "sent_s": 0.07052275000023656,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 38,
+      "job_id": "01a27389-7d4e-7481-afaf-4b22c63525e5",
+      "lane": "control",
+      "latency_ms": 2429.2807079982595,
+      "scheduled_s": 0,
+      "sent_s": 0.0709383749999688,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 39,
+      "job_id": "01a27389-7d50-7165-b8e0-062b715773d0",
+      "lane": "batch",
+      "latency_ms": 162308.32341699715,
+      "scheduled_s": 0,
+      "sent_s": 0.07127625000430271,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 39,
+      "job_id": "01a27389-7d51-7379-97a0-0bc34f99d74c",
+      "lane": "control",
+      "latency_ms": 2428.1971669988707,
+      "scheduled_s": 0,
+      "sent_s": 0.07174625000334345,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 40,
+      "job_id": "01a27389-7d51-748e-abee-11b131ceb2d3",
+      "lane": "batch",
+      "latency_ms": 162303.62225000135,
+      "scheduled_s": 0,
+      "sent_s": 0.07309445799910463,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 40,
+      "job_id": "01a27389-7d52-73e4-8696-9c44ce62a191",
+      "lane": "control",
+      "latency_ms": 2425.2161250042263,
+      "scheduled_s": 0,
+      "sent_s": 0.07351637499959907,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 41,
+      "job_id": "01a27389-7d51-748e-abee-11b04278bd8f",
+      "lane": "batch",
+      "latency_ms": 162304.0017500025,
+      "scheduled_s": 0,
+      "sent_s": 0.07438170800014632,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 41,
+      "job_id": "01a27389-7d54-74b8-a87b-fd9b5e98b750",
+      "lane": "control",
+      "latency_ms": 2427.6518750048126,
+      "scheduled_s": 0,
+      "sent_s": 0.07490141699963715,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 42,
+      "job_id": "01a27389-7d54-7137-9f5e-aa04292d2424",
+      "lane": "batch",
+      "latency_ms": 162302.4669170045,
+      "scheduled_s": 0,
+      "sent_s": 0.07559795799897984,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 42,
+      "job_id": "01a27389-7d54-74b8-a87b-fd9c87c0d276",
+      "lane": "control",
+      "latency_ms": 2423.334083003283,
+      "scheduled_s": 0,
+      "sent_s": 0.07587341700127581,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 43,
+      "job_id": "01a27389-7d54-7137-9f5e-aa06ae7df85e",
+      "lane": "batch",
+      "latency_ms": 162300.64416700043,
+      "scheduled_s": 0,
+      "sent_s": 0.07632174999889685,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 43,
+      "job_id": "01a27389-7d54-74b8-a87b-fd9dbe640135",
+      "lane": "control",
+      "latency_ms": 2422.327624997706,
+      "scheduled_s": 0,
+      "sent_s": 0.07721329200285254,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 44,
+      "job_id": "01a27389-7d54-7137-9f5e-aa055e12bf9a",
+      "lane": "batch",
+      "latency_ms": 162301.7158329967,
+      "scheduled_s": 0,
+      "sent_s": 0.0781331250036601,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 44,
+      "job_id": "01a27389-7d5b-74f7-8e30-62b05e0cac81",
+      "lane": "control",
+      "latency_ms": 2431.9025419972604,
+      "scheduled_s": 0,
+      "sent_s": 0.07842450000316603,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 45,
+      "job_id": "01a27389-7d56-745d-854c-9a8f6384059a",
+      "lane": "batch",
+      "latency_ms": 162298.806083003,
+      "scheduled_s": 0,
+      "sent_s": 0.07892341700062389,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 45,
+      "job_id": "01a27389-7d5a-7765-9115-16de80f20626",
+      "lane": "control",
+      "latency_ms": 2423.7110410031164,
+      "scheduled_s": 0,
+      "sent_s": 0.07912216700060526,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 46,
+      "job_id": "01a27389-7d57-7456-89a8-b139811f627f",
+      "lane": "batch",
+      "latency_ms": 162297.83262500132,
+      "scheduled_s": 0,
+      "sent_s": 0.07963270800246391,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 46,
+      "job_id": "01a27389-7d59-778b-a092-80995aedca6d",
+      "lane": "control",
+      "latency_ms": 2422.120041999733,
+      "scheduled_s": 0,
+      "sent_s": 0.08101408299989998,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 47,
+      "job_id": "01a27389-7d59-756b-a277-0d9f707495ee",
+      "lane": "batch",
+      "latency_ms": 162295.6806670045,
+      "scheduled_s": 0,
+      "sent_s": 0.08208837499842048,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 47,
+      "job_id": "01a27389-7d5b-74f7-8e30-62b1a776543d",
+      "lane": "control",
+      "latency_ms": 2427.887334000843,
+      "scheduled_s": 0,
+      "sent_s": 0.08302058299886994,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 48,
+      "job_id": "01a27389-7d5b-712f-84a3-b322c8fd4fec",
+      "lane": "batch",
+      "latency_ms": 162295.85516700172,
+      "scheduled_s": 0,
+      "sent_s": 0.08350937499926658,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 48,
+      "job_id": "01a27389-7d5b-74f7-8e30-62b2a8045be2",
+      "lane": "control",
+      "latency_ms": 2426.89004100248,
+      "scheduled_s": 0,
+      "sent_s": 0.08373741700052051,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 49,
+      "job_id": "01a27389-7d5e-7475-8d70-7c0f33c7caac",
+      "lane": "batch",
+      "latency_ms": 162294.98500000045,
+      "scheduled_s": 0,
+      "sent_s": 0.08395404199836776,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 49,
+      "job_id": "01a27389-7d5c-769f-9c04-3ee8f5087bbc",
+      "lane": "control",
+      "latency_ms": 2425.9999159985455,
+      "scheduled_s": 0,
+      "sent_s": 0.08438279200345278,
+      "status": "done"
+    },
+    {
+      "index": 0,
+      "job_id": "01a27389-7d5c-7150-a282-a9c66aafaf48",
+      "lane": "chat",
+      "latency_ms": 2221.6636250013835,
+      "scheduled_s": 0.0,
+      "sent_s": 0.08482883300166577,
+      "status": "done"
+    },
+    {
+      "index": 1,
+      "job_id": "01a27389-b4e8-700f-b0de-13e3c2582b0c",
+      "lane": "chat",
+      "latency_ms": 614.7517909994349,
+      "scheduled_s": 14.3,
+      "sent_s": 14.303023042004497,
+      "status": "done"
+    },
+    {
+      "index": 2,
+      "job_id": "01a27389-ecc6-72a1-8e84-f9adff0ff445",
+      "lane": "chat",
+      "latency_ms": 610.6088329979684,
+      "scheduled_s": 28.6,
+      "sent_s": 28.60531987500144,
+      "status": "done"
+    },
+    {
+      "index": 3,
+      "job_id": "01a2738a-249f-7668-952a-39565bf5114b",
+      "lane": "chat",
+      "latency_ms": 615.3112089959905,
+      "scheduled_s": 42.900000000000006,
+      "sent_s": 42.90132720800466,
+      "status": "done"
+    },
+    {
+      "index": 4,
+      "job_id": "01a2738a-5c7f-733f-8af2-64e568dc92f6",
+      "lane": "chat",
+      "latency_ms": 612.937707999663,
+      "scheduled_s": 57.2,
+      "sent_s": 57.20532854200428,
+      "status": "done"
+    },
+    {
+      "index": 5,
+      "job_id": "01a2738a-9459-761f-a7d2-abd0d73976c7",
+      "lane": "chat",
+      "latency_ms": 613.0627909951727,
+      "scheduled_s": 71.5,
+      "sent_s": 71.50519141700352,
+      "status": "done"
+    },
+    {
+      "index": 6,
+      "job_id": "01a2738a-cc37-7132-82aa-eab2a76d02c4",
+      "lane": "chat",
+      "latency_ms": 613.3364999986952,
+      "scheduled_s": 85.80000000000001,
+      "sent_s": 85.80542625000089,
+      "status": "done"
+    },
+    {
+      "index": 7,
+      "job_id": "01a2738b-0411-7342-8873-8e12742a11c6",
+      "lane": "chat",
+      "latency_ms": 609.7772920038551,
+      "scheduled_s": 100.10000000000001,
+      "sent_s": 100.10499620799965,
+      "status": "done"
+    },
+    {
+      "index": 8,
+      "job_id": "01a2738b-3bef-76d2-8362-7fb805cb91a6",
+      "lane": "chat",
+      "latency_ms": 612.1030419963063,
+      "scheduled_s": 114.4,
+      "sent_s": 114.40539270800218,
+      "status": "done"
+    },
+    {
+      "index": 9,
+      "job_id": "01a2738b-73cb-71c5-81a0-cd6cf09684dd",
+      "lane": "chat",
+      "latency_ms": 408.5327079956187,
+      "scheduled_s": 128.70000000000002,
+      "sent_s": 128.70531679200212,
+      "status": "done"
+    },
+    {
+      "index": 10,
+      "job_id": "01a2738b-aba2-7299-a7cf-049281152ebd",
+      "lane": "chat",
+      "latency_ms": 613.1363329986925,
+      "scheduled_s": 143.0,
+      "sent_s": 143.00041429200064,
+      "status": "done"
+    },
+    {
+      "index": 11,
+      "job_id": "01a2738b-e383-77b1-bb1e-26d643c1580f",
+      "lane": "chat",
+      "latency_ms": 410.59758399933344,
+      "scheduled_s": 157.3,
+      "sent_s": 157.30525870800193,
+      "status": "done"
+    },
+    {
+      "index": 12,
+      "job_id": "01a2738c-1b5b-7458-9f15-4c3648b80574",
+      "lane": "chat",
+      "latency_ms": 407.58604100119555,
+      "scheduled_s": 171.60000000000002,
+      "sent_s": 171.6021800419985,
+      "status": "done"
+    },
+    {
+      "index": 13,
+      "job_id": "01a2738c-533c-71f0-a2e4-518efc3e3170",
+      "lane": "chat",
+      "latency_ms": 412.52966699539684,
+      "scheduled_s": 185.9,
+      "sent_s": 185.9054648750025,
+      "status": "done"
+    },
+    {
+      "index": 14,
+      "job_id": "01a2738c-8b13-7558-90f8-eae5e1492271",
+      "lane": "chat",
+      "latency_ms": 408.29983300500317,
+      "scheduled_s": 200.20000000000002,
+      "sent_s": 200.20216791699931,
+      "status": "done"
+    },
+    {
+      "index": 15,
+      "job_id": "01a2738c-c2f2-7431-ae81-d8081ac3efb9",
+      "lane": "chat",
+      "latency_ms": 410.07954200176755,
+      "scheduled_s": 214.5,
+      "sent_s": 214.5045148749996,
+      "status": "done"
+    },
+    {
+      "index": 16,
+      "job_id": "01a2738c-fad1-75f5-ad26-d9746edf70c7",
+      "lane": "chat",
+      "latency_ms": 410.9457500017015,
+      "scheduled_s": 228.8,
+      "sent_s": 228.80717754200305,
+      "status": "done"
+    },
+    {
+      "index": 17,
+      "job_id": "01a2738d-32a8-74e1-82b8-090850e109e9",
+      "lane": "chat",
+      "latency_ms": 411.0325000001467,
+      "scheduled_s": 243.10000000000002,
+      "sent_s": 243.101617291999,
+      "status": "done"
+    },
+    {
+      "index": 18,
+      "job_id": "01a2738d-6a83-744d-bca6-7276f410e220",
+      "lane": "chat",
+      "latency_ms": 410.55716700066114,
+      "scheduled_s": 257.40000000000003,
+      "sent_s": 257.40163120799843,
+      "status": "done"
+    },
+    {
+      "index": 19,
+      "job_id": "01a2738d-a265-74f2-b74a-eed9a374b46c",
+      "lane": "chat",
+      "latency_ms": 412.19604100479046,
+      "scheduled_s": 271.7,
+      "sent_s": 271.70536616699974,
+      "status": "done"
+    },
+    {
+      "index": 20,
+      "job_id": "01a2738d-da40-75c8-b2e1-d14227ab4eab",
+      "lane": "chat",
+      "latency_ms": 617.6287499984028,
+      "scheduled_s": 286.0,
+      "sent_s": 286.0012402499997,
+      "status": "done"
+    },
+    {
+      "index": 21,
+      "job_id": "01a2738e-1218-7215-a851-fdb3ebc0c53d",
+      "lane": "chat",
+      "latency_ms": 411.2188330036588,
+      "scheduled_s": 300.3,
+      "sent_s": 300.30218700000114,
+      "status": "done"
+    },
+    {
+      "index": 22,
+      "job_id": "01a2738e-49f8-72c1-b2b4-73f50b42fc63",
+      "lane": "chat",
+      "latency_ms": 412.7752090062131,
+      "scheduled_s": 314.6,
+      "sent_s": 314.6043978329981,
+      "status": "done"
+    },
+    {
+      "index": 23,
+      "job_id": "01a2738e-81cf-71b2-ac49-83325fb59b2c",
+      "lane": "chat",
+      "latency_ms": 410.29779100063024,
+      "scheduled_s": 328.90000000000003,
+      "sent_s": 328.90060016699863,
+      "status": "done"
+    },
+    {
+      "index": 24,
+      "job_id": "01a2738e-b9af-732c-94ae-fbd9857e88e0",
+      "lane": "chat",
+      "latency_ms": 611.2190409985487,
+      "scheduled_s": 343.20000000000005,
+      "sent_s": 343.205291667,
+      "status": "done"
+    },
+    {
+      "index": 25,
+      "job_id": "01a2738e-f18a-750e-be4d-681d147e6c61",
+      "lane": "chat",
+      "latency_ms": 614.0499590037507,
+      "scheduled_s": 357.5,
+      "sent_s": 357.50387108299765,
+      "status": "done"
+    },
+    {
+      "index": 26,
+      "job_id": "01a2738f-2968-75fd-9ad7-481dc41d9729",
+      "lane": "chat",
+      "latency_ms": 410.98012500151526,
+      "scheduled_s": 371.8,
+      "sent_s": 371.8052305829988,
+      "status": "done"
+    },
+    {
+      "index": 27,
+      "job_id": "01a2738f-6144-70b8-8796-b21c2216ac6f",
+      "lane": "chat",
+      "latency_ms": 411.27666700049303,
+      "scheduled_s": 386.1,
+      "sent_s": 386.10502308300056,
+      "status": "done"
+    },
+    {
+      "index": 28,
+      "job_id": "01a2738f-991e-710a-a0de-b4c6d76d7686",
+      "lane": "chat",
+      "latency_ms": 410.26412499923026,
+      "scheduled_s": 400.40000000000003,
+      "sent_s": 400.4043532920041,
+      "status": "done"
+    },
+    {
+      "index": 29,
+      "job_id": "01a2738f-d0f9-724b-8a24-2ba3a7f4f66b",
+      "lane": "chat",
+      "latency_ms": 410.8962500031339,
+      "scheduled_s": 414.70000000000005,
+      "sent_s": 414.7021800000002,
+      "status": "done"
+    },
+    {
+      "index": 30,
+      "job_id": "01a27390-08d8-76e5-94ac-3e6f42041d57",
+      "lane": "chat",
+      "latency_ms": 613.0710420038668,
+      "scheduled_s": 429.0,
+      "sent_s": 429.0051961249992,
+      "status": "done"
+    },
+    {
+      "index": 31,
+      "job_id": "01a27390-40b1-76f0-85bd-c6d8b7030971",
+      "lane": "chat",
+      "latency_ms": 410.352792001504,
+      "scheduled_s": 443.3,
+      "sent_s": 443.3018582500008,
+      "status": "done"
+    },
+    {
+      "index": 32,
+      "job_id": "01a27390-788e-763c-9e6d-c6174ecd807e",
+      "lane": "chat",
+      "latency_ms": 612.0374169986462,
+      "scheduled_s": 457.6,
+      "sent_s": 457.6040592080026,
+      "status": "done"
+    },
+    {
+      "index": 33,
+      "job_id": "01a27390-b074-7435-8171-7f6cbfcf1437",
+      "lane": "chat",
+      "latency_ms": 421.64054199383827,
+      "scheduled_s": 471.90000000000003,
+      "sent_s": 471.9056513750038,
+      "status": "done"
+    },
+    {
+      "index": 34,
+      "job_id": "01a27390-e848-7320-bd4e-362b83b19fd2",
+      "lane": "chat",
+      "latency_ms": 411.3397500041174,
+      "scheduled_s": 486.20000000000005,
+      "sent_s": 486.20477366699924,
+      "status": "done"
+    },
+    {
+      "index": 35,
+      "job_id": "01a27391-2024-77bb-b48c-dc0d187675ff",
+      "lane": "chat",
+      "latency_ms": 612.1062919992255,
+      "scheduled_s": 500.5,
+      "sent_s": 500.50525762500183,
+      "status": "done"
+    },
+    {
+      "index": 36,
+      "job_id": "01a27391-5800-74e9-9c8c-4ddfb97b6f16",
+      "lane": "chat",
+      "latency_ms": 615.4113329976099,
+      "scheduled_s": 514.8000000000001,
+      "sent_s": 514.8050607920013,
+      "status": "done"
+    },
+    {
+      "index": 37,
+      "job_id": "01a27391-8fdb-7486-9618-a7824968442c",
+      "lane": "chat",
+      "latency_ms": 411.5295410010731,
+      "scheduled_s": 529.1,
+      "sent_s": 529.1039155420003,
+      "status": "done"
+    },
+    {
+      "index": 38,
+      "job_id": "01a27391-c7b5-71e2-aa84-3f8fd588af63",
+      "lane": "chat",
+      "latency_ms": 411.7393330016057,
+      "scheduled_s": 543.4,
+      "sent_s": 543.4013435000015,
+      "status": "done"
+    },
+    {
+      "index": 39,
+      "job_id": "01a27391-ff90-7147-9650-43d6cd7ed9d9",
+      "lane": "chat",
+      "latency_ms": 410.52504099934595,
+      "scheduled_s": 557.7,
+      "sent_s": 557.7004546669996,
+      "status": "done"
+    },
+    {
+      "index": 40,
+      "job_id": "01a27392-3771-7018-b72c-9e72fa105040",
+      "lane": "chat",
+      "latency_ms": 411.39504199963994,
+      "scheduled_s": 572.0,
+      "sent_s": 572.0053620000035,
+      "status": "done"
+    },
+    {
+      "index": 41,
+      "job_id": "01a27392-6f4d-7243-b3a4-c58138132b52",
+      "lane": "chat",
+      "latency_ms": 413.6065420025261,
+      "scheduled_s": 586.3000000000001,
+      "sent_s": 586.305339999999,
+      "status": "done"
+    },
+    {
+      "index": 42,
+      "job_id": "01a27392-a72e-7766-9f49-a0ef7e410510",
+      "lane": "chat",
+      "latency_ms": 615.8004999961122,
+      "scheduled_s": 600.6,
+      "sent_s": 600.6104225000017,
+      "status": "done"
+    },
+    {
+      "index": 43,
+      "job_id": "01a27392-df0a-7786-8356-ddb47aeee4b3",
+      "lane": "chat",
+      "latency_ms": 617.1334159953403,
+      "scheduled_s": 614.9,
+      "sent_s": 614.9102986670041,
+      "status": "done"
+    },
+    {
+      "index": 44,
+      "job_id": "01a27393-16e6-7797-9ca7-57209667b45d",
+      "lane": "chat",
+      "latency_ms": 412.4640410009306,
+      "scheduled_s": 629.2,
+      "sent_s": 629.2103716670026,
+      "status": "done"
+    },
+    {
+      "index": 45,
+      "job_id": "01a27393-4ec2-7406-bca2-897cbf5e4a05",
+      "lane": "chat",
+      "latency_ms": 615.1869590030401,
+      "scheduled_s": 643.5,
+      "sent_s": 643.5102085830003,
+      "status": "done"
+    },
+    {
+      "index": 46,
+      "job_id": "01a27393-8697-7236-a78e-1949e89e5341",
+      "lane": "chat",
+      "latency_ms": 410.5477089979104,
+      "scheduled_s": 657.8000000000001,
+      "sent_s": 657.8039657080008,
+      "status": "done"
+    },
+    {
+      "index": 47,
+      "job_id": "01a27393-be70-7631-ae91-5b31c316f51b",
+      "lane": "chat",
+      "latency_ms": 411.20187499473104,
+      "scheduled_s": 672.1,
+      "sent_s": 672.1005708330049,
+      "status": "done"
+    },
+    {
+      "index": 48,
+      "job_id": "01a27393-f655-75d4-b02d-d41bd6428d60",
+      "lane": "chat",
+      "latency_ms": 415.27908299758565,
+      "scheduled_s": 686.4000000000001,
+      "sent_s": 686.4083551250005,
+      "status": "done"
+    },
+    {
+      "index": 49,
+      "job_id": "01a27394-2e32-7576-964e-bc50278d4107",
+      "lane": "chat",
+      "latency_ms": 415.170083004341,
+      "scheduled_s": 700.7,
+      "sent_s": 700.7083186669988,
+      "status": "done"
+    },
+    {
+      "index": 50,
+      "job_id": "01a27394-660b-71a6-bfc6-705b60b83316",
+      "lane": "chat",
+      "latency_ms": 617.9276249968098,
+      "scheduled_s": 715.0,
+      "sent_s": 715.0055794170039,
+      "status": "done"
+    },
+    {
+      "index": 51,
+      "job_id": "01a27394-9de3-709c-b198-51527a2c9909",
+      "lane": "chat",
+      "latency_ms": 413.17966699716635,
+      "scheduled_s": 729.3000000000001,
+      "sent_s": 729.3020164580012,
+      "status": "done"
+    },
+    {
+      "index": 52,
+      "job_id": "01a27394-d5bf-7410-9fe5-e38f3ba1fbe9",
+      "lane": "chat",
+      "latency_ms": 412.5356250006007,
+      "scheduled_s": 743.6,
+      "sent_s": 743.6025126669992,
+      "status": "done"
+    },
+    {
+      "index": 53,
+      "job_id": "01a27395-0d9f-7639-aa77-83a3a8972d57",
+      "lane": "chat",
+      "latency_ms": 615.4656250000698,
+      "scheduled_s": 757.9000000000001,
+      "sent_s": 757.9066902080012,
+      "status": "done"
+    },
+    {
+      "index": 54,
+      "job_id": "01a27395-457d-7636-af3c-fa807d5a3e86",
+      "lane": "chat",
+      "latency_ms": 409.6745830029249,
+      "scheduled_s": 772.2,
+      "sent_s": 772.2098190420002,
+      "status": "done"
+    },
+    {
+      "index": 55,
+      "job_id": "01a27395-7d52-72d8-bab9-50a6a279c4ff",
+      "lane": "chat",
+      "latency_ms": 412.7699590026168,
+      "scheduled_s": 786.5,
+      "sent_s": 786.5020290829998,
+      "status": "done"
+    },
+    {
+      "index": 56,
+      "job_id": "01a27395-b534-772e-8379-5173782416e4",
+      "lane": "chat",
+      "latency_ms": 408.34020799957216,
+      "scheduled_s": 800.8000000000001,
+      "sent_s": 800.8079681250019,
+      "status": "done"
+    },
+    {
+      "index": 57,
+      "job_id": "01a27395-ed0e-759f-a751-c71675713757",
+      "lane": "chat",
+      "latency_ms": 410.96350000589155,
+      "scheduled_s": 815.1,
+      "sent_s": 815.1059797499984,
+      "status": "done"
+    },
+    {
+      "index": 58,
+      "job_id": "01a27396-24ee-73bb-9ce0-5cd9c1069353",
+      "lane": "chat",
+      "latency_ms": 412.8691660007462,
+      "scheduled_s": 829.4000000000001,
+      "sent_s": 829.4102125420031,
+      "status": "done"
+    },
+    {
+      "index": 59,
+      "job_id": "01a27396-5cc1-7156-9f73-7d5513a27df3",
+      "lane": "chat",
+      "latency_ms": 412.57845899963286,
+      "scheduled_s": 843.7,
+      "sent_s": 843.7008054580001,
+      "status": "done"
+    },
+    {
+      "index": 60,
+      "job_id": "01a27396-94a3-7664-8078-91b9faa8b3cb",
+      "lane": "chat",
+      "latency_ms": 413.0364170050598,
+      "scheduled_s": 858.0,
+      "sent_s": 858.0069379999986,
+      "status": "done"
+    },
+    {
+      "index": 61,
+      "job_id": "01a27396-cc97-7744-a52c-070e53a50007",
+      "lane": "chat",
+      "latency_ms": 432.49400000058813,
+      "scheduled_s": 872.3000000000001,
+      "sent_s": 872.3108764170029,
+      "status": "done"
+    },
+    {
+      "index": 62,
+      "job_id": "01a27397-045f-7024-8009-7ed858a3b095",
+      "lane": "chat",
+      "latency_ms": 412.0432910058298,
+      "scheduled_s": 886.6,
+      "sent_s": 886.6102085419989,
+      "status": "done"
+    },
+    {
+      "index": 63,
+      "job_id": "01a27397-3c3c-7166-a00c-50a0479fd44c",
+      "lane": "chat",
+      "latency_ms": 411.2172500026645,
+      "scheduled_s": 900.9000000000001,
+      "sent_s": 900.909356958,
+      "status": "done"
+    },
+    {
+      "index": 64,
+      "job_id": "01a27397-740e-7404-8d60-ec6fe36e847d",
+      "lane": "chat",
+      "latency_ms": 614.600833003351,
+      "scheduled_s": 915.2,
+      "sent_s": 915.2019595419988,
+      "status": "done"
+    },
+    {
+      "index": 65,
+      "job_id": "01a27397-abf3-72e3-b591-6fa9802d24bf",
+      "lane": "chat",
+      "latency_ms": 412.9400829988299,
+      "scheduled_s": 929.5,
+      "sent_s": 929.5102835420039,
+      "status": "done"
+    },
+    {
+      "index": 66,
+      "job_id": "01a27397-e3cb-7259-a08d-7a7fedd5e11c",
+      "lane": "chat",
+      "latency_ms": 411.2911249976605,
+      "scheduled_s": 943.8000000000001,
+      "sent_s": 943.8059609170014,
+      "status": "done"
+    },
+    {
+      "index": 67,
+      "job_id": "01a27398-1ba3-74bf-8354-12c70e8aca2f",
+      "lane": "chat",
+      "latency_ms": 412.42425000382354,
+      "scheduled_s": 958.1,
+      "sent_s": 958.1020274170005,
+      "status": "done"
+    },
+    {
+      "index": 68,
+      "job_id": "01a27398-537e-7389-8c98-20cecdcec12b",
+      "lane": "chat",
+      "latency_ms": 409.12454199860804,
+      "scheduled_s": 972.4000000000001,
+      "sent_s": 972.4018905830017,
+      "status": "done"
+    },
+    {
+      "index": 69,
+      "job_id": "01a27398-8b5d-74d1-a229-e47b10668496",
+      "lane": "chat",
+      "latency_ms": 411.6787500024657,
+      "scheduled_s": 986.7,
+      "sent_s": 986.7045026670021,
+      "status": "done"
+    },
+    {
+      "index": 70,
+      "job_id": "01a27398-c340-75f9-ac1f-6fb7b132efa7",
+      "lane": "chat",
+      "latency_ms": 412.76258399739163,
+      "scheduled_s": 1001.0,
+      "sent_s": 1001.0102750830047,
+      "status": "done"
+    },
+    {
+      "index": 71,
+      "job_id": "01a27398-fb1b-7382-b7dd-b0de4f9352ab",
+      "lane": "chat",
+      "latency_ms": 412.72295900125755,
+      "scheduled_s": 1015.3000000000001,
+      "sent_s": 1015.3093418330027,
+      "status": "done"
+    },
+    {
+      "index": 72,
+      "job_id": "01a27399-32f3-706f-9a8f-78c298a0f1b5",
+      "lane": "chat",
+      "latency_ms": 409.5214170010877,
+      "scheduled_s": 1029.6000000000001,
+      "sent_s": 1029.6074897080034,
+      "status": "done"
+    },
+    {
+      "index": 73,
+      "job_id": "01a27399-6ad3-7187-9048-7688ec38fe4b",
+      "lane": "chat",
+      "latency_ms": 615.7017500008806,
+      "scheduled_s": 1043.9,
+      "sent_s": 1043.9101708329981,
+      "status": "done"
+    },
+    {
+      "index": 74,
+      "job_id": "01a27399-a2b0-7083-a048-2069cb809ccc",
+      "lane": "chat",
+      "latency_ms": 411.8161250007688,
+      "scheduled_s": 1058.2,
+      "sent_s": 1058.210271750002,
+      "status": "done"
+    },
+    {
+      "index": 75,
+      "job_id": "01a27399-da83-702c-bb05-7884b624a0d8",
+      "lane": "chat",
+      "latency_ms": 612.7655419986695,
+      "scheduled_s": 1072.5,
+      "sent_s": 1072.502039375002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 50,
+      "job_id": "01a27399-f7ef-76f1-b561-ca17d6e51f77",
+      "lane": "batch",
+      "latency_ms": 136623.2982090005,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0032119579992,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 50,
+      "job_id": "01a27399-f7e8-72c8-a1d3-3e147f43b45e",
+      "lane": "control",
+      "latency_ms": 634.5797090034466,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0068449579994,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 51,
+      "job_id": "01a27399-f7ef-76f1-b561-ca1559571230",
+      "lane": "batch",
+      "latency_ms": 136624.7979999971,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0023738750024,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 51,
+      "job_id": "01a27399-f7fc-7059-b653-3dfa3f1f200c",
+      "lane": "control",
+      "latency_ms": 1066.201583998918,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0012067080024,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 52,
+      "job_id": "01a27399-f7f0-7495-9d02-7217def7b681",
+      "lane": "batch",
+      "latency_ms": 136616.5162920006,
+      "scheduled_s": 1080,
+      "sent_s": 1080.005806250003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 52,
+      "job_id": "01a27399-f7e0-7650-828b-fe5907c76bc3",
+      "lane": "control",
+      "latency_ms": 641.1279590029153,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0118454580006,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 53,
+      "job_id": "01a27399-f7f6-7594-8787-2e8ab14c148e",
+      "lane": "batch",
+      "latency_ms": 136598.90295899822,
+      "scheduled_s": 1080,
+      "sent_s": 1080.020220833001,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 53,
+      "job_id": "01a27399-f7fe-75bc-8bff-8eaa9b889c02",
+      "lane": "control",
+      "latency_ms": 1237.9222919989843,
+      "scheduled_s": 1080,
+      "sent_s": 1080.033530875,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 54,
+      "job_id": "01a27399-f7e3-73b5-9a41-6eb441dc2642",
+      "lane": "batch",
+      "latency_ms": 136610.37954099447,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0138296670048,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 54,
+      "job_id": "01a27399-f7f5-773a-8a4c-d4075281e639",
+      "lane": "control",
+      "latency_ms": 657.354041999497,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0099315830012,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 55,
+      "job_id": "01a27399-f7dd-7559-8696-ed667bce9dbc",
+      "lane": "batch",
+      "latency_ms": 136618.37874999765,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0053118330034,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 55,
+      "job_id": "01a27399-f7e0-7650-828b-fe5b582bf3ba",
+      "lane": "control",
+      "latency_ms": 626.6063329967437,
+      "scheduled_s": 1080,
+      "sent_s": 1080.014330625003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 56,
+      "job_id": "01a27399-f7ea-76fe-982d-c9a9209114fd",
+      "lane": "batch",
+      "latency_ms": 136612.09254099958,
+      "scheduled_s": 1080,
+      "sent_s": 1080.011008166999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 56,
+      "job_id": "01a27399-f7e0-7650-828b-fe5af1b5dfde",
+      "lane": "control",
+      "latency_ms": 641.5009999982431,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0062416250003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 57,
+      "job_id": "01a27399-f7ed-72fa-8c23-3acd15e305c1",
+      "lane": "batch",
+      "latency_ms": 136605.32641699683,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0198385830008,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 57,
+      "job_id": "01a27399-f7dd-7097-aaab-e4c645efa525",
+      "lane": "control",
+      "latency_ms": 630.0221249985043,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0114245420045,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 58,
+      "job_id": "01a27399-f7df-7778-9d9a-bd3ddac96669",
+      "lane": "batch",
+      "latency_ms": 136614.93220899865,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0090027080005,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 58,
+      "job_id": "01a27399-f7dd-7097-aaab-e4c75e556e37",
+      "lane": "control",
+      "latency_ms": 636.1662089984748,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0083798330015,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 59,
+      "job_id": "01a27399-f7f2-77de-8489-988ddcae6149",
+      "lane": "batch",
+      "latency_ms": 136609.3797499998,
+      "scheduled_s": 1080,
+      "sent_s": 1080.012326832999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 59,
+      "job_id": "01a27399-f7e7-7041-818f-ee2fc72260c1",
+      "lane": "control",
+      "latency_ms": 631.4382909986307,
+      "scheduled_s": 1080,
+      "sent_s": 1080.009436291999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 60,
+      "job_id": "01a27399-f7ea-76fe-982d-c9a8fbf317d0",
+      "lane": "batch",
+      "latency_ms": 136602.3606250019,
+      "scheduled_s": 1080,
+      "sent_s": 1080.018254374998,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 60,
+      "job_id": "01a27399-f7ff-74a0-a3d5-4058baf0a5c3",
+      "lane": "control",
+      "latency_ms": 1256.8523330046446,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0131088749986,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 61,
+      "job_id": "01a27399-f7f7-7081-b552-f707b2e09757",
+      "lane": "batch",
+      "latency_ms": 136604.28908299946,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0171046670002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 61,
+      "job_id": "01a27399-f7ef-7325-9d93-3ce0111c9dad",
+      "lane": "control",
+      "latency_ms": 623.554541998601,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0208661249999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 62,
+      "job_id": "01a27399-f7e3-73b5-9a41-6eb31cd24f8a",
+      "lane": "batch",
+      "latency_ms": 136621.0775829968,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0047497920023,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 62,
+      "job_id": "01a27399-f7ee-7141-abd0-9b152a2e3f58",
+      "lane": "control",
+      "latency_ms": 635.0155420004739,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0135023330004,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 63,
+      "job_id": "01a27399-f7ef-76f1-b561-ca163d3d8ef1",
+      "lane": "batch",
+      "latency_ms": 136613.5516669965,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0127222080046,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 63,
+      "job_id": "01a27399-f7fe-75bc-8bff-8ea90288174c",
+      "lane": "control",
+      "latency_ms": 1252.0556660019793,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0194411670018,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 64,
+      "job_id": "01a27399-f801-7173-aea8-90b410da2c22",
+      "lane": "batch",
+      "latency_ms": 137010.52287499624,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0200335000045,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 64,
+      "job_id": "01a27399-f7ea-77b7-bab9-158a9fe329cc",
+      "lane": "control",
+      "latency_ms": 630.8664169991971,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0105999580046,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 65,
+      "job_id": "01a27399-f80b-77f6-9eee-8833be89ac19",
+      "lane": "batch",
+      "latency_ms": 136997.15841600118,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0339281670022,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 65,
+      "job_id": "01a27399-f7fa-74af-a70c-07196b68f503",
+      "lane": "control",
+      "latency_ms": 633.4740000020247,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0341515420005,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 66,
+      "job_id": "01a27399-f80a-71c2-bb33-4680e940be66",
+      "lane": "batch",
+      "latency_ms": 136994.60220799665,
+      "scheduled_s": 1080,
+      "sent_s": 1080.035593667002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 66,
+      "job_id": "01a27399-f7fb-75fc-9fe5-e45cac704ba1",
+      "lane": "control",
+      "latency_ms": 634.9757079951814,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0258540420036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 67,
+      "job_id": "01a27399-f7fd-75df-a6f0-485df29140ae",
+      "lane": "batch",
+      "latency_ms": 137001.17966600374,
+      "scheduled_s": 1080,
+      "sent_s": 1080.030159916998,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 67,
+      "job_id": "01a27399-f7fd-7334-a8e0-f87198dbe073",
+      "lane": "control",
+      "latency_ms": 1045.435667001584,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0263229580014,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 68,
+      "job_id": "01a27399-f7f5-71af-9443-74cfee60dd6d",
+      "lane": "batch",
+      "latency_ms": 136601.2376669969,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0268300000025,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 68,
+      "job_id": "01a27399-f805-761b-b12f-3a436cee9842",
+      "lane": "control",
+      "latency_ms": 1256.1917080020066,
+      "scheduled_s": 1080,
+      "sent_s": 1080.021973875002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 69,
+      "job_id": "01a27399-f7f9-7350-a0fa-121e7c44dd2f",
+      "lane": "batch",
+      "latency_ms": 136595.7028749981,
+      "scheduled_s": 1080,
+      "sent_s": 1080.032165042001,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 69,
+      "job_id": "01a27399-f7fd-7334-a8e0-f872280a8494",
+      "lane": "control",
+      "latency_ms": 1251.2143749991083,
+      "scheduled_s": 1080,
+      "sent_s": 1080.02698925,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 70,
+      "job_id": "01a27399-f7ff-7259-a92f-1e49d0455ecb",
+      "lane": "batch",
+      "latency_ms": 137007.39837499714,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0221827080022,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 70,
+      "job_id": "01a27399-f80a-74f9-8e9e-df68e5e2965d",
+      "lane": "control",
+      "latency_ms": 1236.2736249997397,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0412332499982,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 71,
+      "job_id": "01a27399-f7f5-71af-9443-74ce64946c74",
+      "lane": "batch",
+      "latency_ms": 136592.21049999906,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0345362080043,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 71,
+      "job_id": "01a27399-f7f0-751a-a8a5-8962f6f993d1",
+      "lane": "control",
+      "latency_ms": 636.4712920039892,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0273604579997,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 72,
+      "job_id": "01a27399-f7e7-76f8-aaad-6052d265fa88",
+      "lane": "batch",
+      "latency_ms": 136602.61000000173,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0223169169985,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 72,
+      "job_id": "01a27399-f7fc-7059-b653-3df900dc3b90",
+      "lane": "control",
+      "latency_ms": 633.3887919972767,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0307012080011,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 73,
+      "job_id": "01a27399-f7fe-76f2-973f-a31964fbbc18",
+      "lane": "batch",
+      "latency_ms": 137008.86954199814,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0225164580042,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 73,
+      "job_id": "01a27399-f7f5-773a-8a4c-d4069130655a",
+      "lane": "control",
+      "latency_ms": 636.6226669997559,
+      "scheduled_s": 1080,
+      "sent_s": 1080.027493708003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 74,
+      "job_id": "01a27399-f7fc-70f7-ba67-c8f53c344e67",
+      "lane": "batch",
+      "latency_ms": 136997.32579199917,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0348719579997,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 74,
+      "job_id": "01a27399-f7f2-7692-acb4-13063b0963a7",
+      "lane": "control",
+      "latency_ms": 620.4236249977839,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0276247920046,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 75,
+      "job_id": "01a27399-f7f1-7457-a0ac-b127987f58cb",
+      "lane": "batch",
+      "latency_ms": 136602.00929200073,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0226836250004,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 75,
+      "job_id": "01a27399-f7fc-7059-b653-3dfc1d2d1f05",
+      "lane": "control",
+      "latency_ms": 1028.534375000163,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0435287080036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 76,
+      "job_id": "01a27399-f7fe-76f2-973f-a318a3a0162e",
+      "lane": "batch",
+      "latency_ms": 136996.5827499982,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0326967080036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 76,
+      "job_id": "01a27399-f7f0-751a-a8a5-896113c33156",
+      "lane": "control",
+      "latency_ms": 620.1344169967342,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0277705000044,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 77,
+      "job_id": "01a27399-f803-7116-ba9c-45432ccf63fd",
+      "lane": "batch",
+      "latency_ms": 136987.928458002,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0383977919992,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 77,
+      "job_id": "01a27399-f7fc-7059-b653-3df8dfd641a0",
+      "lane": "control",
+      "latency_ms": 625.679750002746,
+      "scheduled_s": 1080,
+      "sent_s": 1080.035034667002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 78,
+      "job_id": "01a27399-f7f5-71af-9443-74cdceab67d0",
+      "lane": "batch",
+      "latency_ms": 136594.87416699994,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0325143330047,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 78,
+      "job_id": "01a27399-f800-7606-ab9b-5fa380c70d0d",
+      "lane": "control",
+      "latency_ms": 1247.906625001633,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0278929999986,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 79,
+      "job_id": "01a27399-f7f7-7081-b552-f7061524b4d5",
+      "lane": "batch",
+      "latency_ms": 136596.4359579957,
+      "scheduled_s": 1080,
+      "sent_s": 1080.028015875003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 79,
+      "job_id": "01a27399-f805-761b-b12f-3a4441fe65f8",
+      "lane": "control",
+      "latency_ms": 1247.5776659994153,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0237591670011,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 80,
+      "job_id": "01a27399-f7f3-76b4-8f61-806db29460d8",
+      "lane": "batch",
+      "latency_ms": 136598.66833299748,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0239131670023,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 80,
+      "job_id": "01a27399-f807-7201-b668-4823ede8ad31",
+      "lane": "control",
+      "latency_ms": 1246.318124998652,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0309510000006,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 81,
+      "job_id": "01a27399-f7fc-70f7-ba67-c8f428f1cddc",
+      "lane": "batch",
+      "latency_ms": 136993.35220899957,
+      "scheduled_s": 1080,
+      "sent_s": 1080.035240707999,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 81,
+      "job_id": "01a27399-f7fe-75bc-8bff-8ea80f24782e",
+      "lane": "control",
+      "latency_ms": 1047.8506250001374,
+      "scheduled_s": 1080,
+      "sent_s": 1080.024084083001,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 82,
+      "job_id": "01a27399-f807-715e-ae62-87d25bd6783f",
+      "lane": "batch",
+      "latency_ms": 137004.2660830004,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0281821250028,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 82,
+      "job_id": "01a27399-f7ee-7141-abd0-9b160de8047f",
+      "lane": "control",
+      "latency_ms": 613.1507090030937,
+      "scheduled_s": 1080,
+      "sent_s": 1080.031122583001,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 83,
+      "job_id": "01a27399-f7f7-7081-b552-f7083194147f",
+      "lane": "batch",
+      "latency_ms": 136601.78874999838,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0242560000042,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 83,
+      "job_id": "01a27399-f809-70c1-888b-825628ec2413",
+      "lane": "control",
+      "latency_ms": 1249.5177910022903,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0283169169998,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 84,
+      "job_id": "01a27399-f7fc-70f7-ba67-c8f6edb8bdc8",
+      "lane": "batch",
+      "latency_ms": 137003.45962499705,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0284559580032,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 84,
+      "job_id": "01a27399-f7f5-773a-8a4c-d408f5fb46ca",
+      "lane": "control",
+      "latency_ms": 628.1076669984031,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0285830830035,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 85,
+      "job_id": "01a27399-f7fc-70f7-ba67-c8f342456288",
+      "lane": "batch",
+      "latency_ms": 137005.72595900303,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0244157080015,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 85,
+      "job_id": "01a27399-f7f4-72ee-ad34-96a9abe9b247",
+      "lane": "control",
+      "latency_ms": 619.5361249992857,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0288228749996,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 86,
+      "job_id": "01a27399-f7fe-76f2-973f-a31b377d61d5",
+      "lane": "batch",
+      "latency_ms": 136995.42095799552,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0367325000043,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 86,
+      "job_id": "01a27399-f7f8-7696-b58d-b70842f8b02c",
+      "lane": "control",
+      "latency_ms": 642.5422500033164,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0245490000016,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 87,
+      "job_id": "01a27399-f7f0-7495-9d02-72169e850df6",
+      "lane": "batch",
+      "latency_ms": 136602.92208300234,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0246792920007,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 87,
+      "job_id": "01a27399-f807-7201-b668-48223665eaa6",
+      "lane": "control",
+      "latency_ms": 1245.9719580001547,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0315787500003,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 88,
+      "job_id": "01a27399-f7f3-76b4-8f61-806e08dfbbbd",
+      "lane": "batch",
+      "latency_ms": 136596.40333399875,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0292109580041,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 88,
+      "job_id": "01a27399-f7eb-770b-8a32-f07466664e4a",
+      "lane": "control",
+      "latency_ms": 621.3144170033047,
+      "scheduled_s": 1080,
+      "sent_s": 1080.024824,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 89,
+      "job_id": "01a27399-f7f6-7594-8787-2e8b20f210f0",
+      "lane": "batch",
+      "latency_ms": 136595.07583399682,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0249463330038,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 89,
+      "job_id": "01a27399-f7fc-7059-b653-3dfb3828204e",
+      "lane": "control",
+      "latency_ms": 1241.6735000006156,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0293624580008,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 90,
+      "job_id": "01a27399-f7fd-75df-a6f0-485c673a9049",
+      "lane": "batch",
+      "latency_ms": 137002.56349999836,
+      "scheduled_s": 1080,
+      "sent_s": 1080.025083708002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 90,
+      "job_id": "01a27399-f7f2-7692-acb4-1307923c1a83",
+      "lane": "control",
+      "latency_ms": 638.0396669992479,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0295480830027,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 91,
+      "job_id": "01a27399-f7fb-75fa-a156-cabc25f41287",
+      "lane": "batch",
+      "latency_ms": 136598.2162920045,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0252069999988,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 91,
+      "job_id": "01a27399-f7f6-76c2-aa98-779c55091008",
+      "lane": "control",
+      "latency_ms": 630.2088750016992,
+      "scheduled_s": 1080,
+      "sent_s": 1080.026581500002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 92,
+      "job_id": "01a27399-f7f2-77de-8489-988b4a5cf7e1",
+      "lane": "batch",
+      "latency_ms": 136600.05208299845,
+      "scheduled_s": 1080,
+      "sent_s": 1080.025338792002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 92,
+      "job_id": "01a27399-f7f8-7696-b58d-b7096802bdec",
+      "lane": "control",
+      "latency_ms": 631.1056670019752,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0217659580012,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 93,
+      "job_id": "01a27399-f7fe-76f2-973f-a31ae70f1f3a",
+      "lane": "batch",
+      "latency_ms": 137005.3434579968,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0254653750017,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 93,
+      "job_id": "01a27399-f7f8-7696-b58d-b707f3e756c4",
+      "lane": "control",
+      "latency_ms": 634.2767919995822,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0296962080029,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 94,
+      "job_id": "01a27399-f801-7173-aea8-90b50b3cb03d",
+      "lane": "batch",
+      "latency_ms": 137000.01766700007,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0298374580016,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 94,
+      "job_id": "01a27399-f7ef-7325-9d93-3cdfe8337650",
+      "lane": "control",
+      "latency_ms": 641.781833001005,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0256080420004,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 95,
+      "job_id": "01a27399-f7f2-77de-8489-988c0426e0b6",
+      "lane": "batch",
+      "latency_ms": 136596.25166600017,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0257267920024,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 95,
+      "job_id": "01a27399-f80b-71ca-be6d-61f5461946c9",
+      "lane": "control",
+      "latency_ms": 1248.1255829989095,
+      "scheduled_s": 1080,
+      "sent_s": 1080.029999917002,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 96,
+      "job_id": "01a27399-f806-7176-8d65-dc95f282311e",
+      "lane": "batch",
+      "latency_ms": 136989.32487499405,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0409115420043,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 96,
+      "job_id": "01a27399-f806-73e2-9ca5-720a3bdadd68",
+      "lane": "control",
+      "latency_ms": 1251.058040994394,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0259745420044,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 97,
+      "job_id": "01a27399-f7fa-7766-80b9-cf81e0dd0f17",
+      "lane": "batch",
+      "latency_ms": 136600.76916599792,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0261966670005,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 97,
+      "job_id": "01a27399-f7f9-74fb-a8e3-2fa681039083",
+      "lane": "control",
+      "latency_ms": 622.2950409937766,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0342791670046,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 98,
+      "job_id": "01a27399-f7eb-7627-9822-c3950088f427",
+      "lane": "batch",
+      "latency_ms": 136597.534540997,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0302896670037,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 98,
+      "job_id": "01a27399-f7f1-7735-a75d-b51292b8331d",
+      "lane": "control",
+      "latency_ms": 626.2894999963464,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0264589170038,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 99,
+      "job_id": "01a27399-f7f1-7457-a0ac-b1266d1c6d5d",
+      "lane": "batch",
+      "latency_ms": 136592.33358300116,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0305003750036,
+      "status": "done"
+    },
+    {
+      "attempts": 1,
+      "index": 99,
+      "job_id": "01a27399-f7f1-7735-a75d-b513a85b2882",
+      "lane": "control",
+      "latency_ms": 621.9540829988546,
+      "scheduled_s": 1080,
+      "sent_s": 1080.0267025420035,
+      "status": "done"
+    },
+    {
+      "index": 76,
+      "job_id": "01a2739a-1268-7493-b752-18e614411447",
+      "lane": "chat",
+      "latency_ms": 614.0417080023326,
+      "scheduled_s": 1086.8,
+      "sent_s": 1086.810272374998,
+      "status": "done"
+    },
+    {
+      "index": 77,
+      "job_id": "01a2739a-4a40-7287-b803-2bd0c3968ff3",
+      "lane": "chat",
+      "latency_ms": 411.39970799849834,
+      "scheduled_s": 1101.1000000000001,
+      "sent_s": 1101.106054750002,
+      "status": "done"
+    },
+    {
+      "index": 78,
+      "job_id": "01a2739a-8220-739f-88fc-45494ab0c34a",
+      "lane": "chat",
+      "latency_ms": 612.6869590007118,
+      "scheduled_s": 1115.4,
+      "sent_s": 1115.4102102079996,
+      "status": "done"
+    },
+    {
+      "index": 79,
+      "job_id": "01a2739a-b9fb-74e8-a4d2-552c7ee25b15",
+      "lane": "chat",
+      "latency_ms": 409.98991599917645,
+      "scheduled_s": 1129.7,
+      "sent_s": 1129.7101390419994,
+      "status": "done"
+    },
+    {
+      "index": 80,
+      "job_id": "01a2739a-f1d8-71cb-81d2-b81de686cb2a",
+      "lane": "chat",
+      "latency_ms": 615.4887910015532,
+      "scheduled_s": 1144.0,
+      "sent_s": 1144.010161541999,
+      "status": "done"
+    },
+    {
+      "index": 81,
+      "job_id": "01a2739b-29b4-7240-99b2-22ae920c88fb",
+      "lane": "chat",
+      "latency_ms": 613.5478750002221,
+      "scheduled_s": 1158.3,
+      "sent_s": 1158.309869458004,
+      "status": "done"
+    },
+    {
+      "index": 82,
+      "job_id": "01a2739b-6188-7695-af8b-a1e73971cff4",
+      "lane": "chat",
+      "latency_ms": 614.602499998,
+      "scheduled_s": 1172.6000000000001,
+      "sent_s": 1172.6025538750037,
+      "status": "done"
+    },
+    {
+      "index": 83,
+      "job_id": "01a2739b-996c-73d0-95d4-584fa030c84d",
+      "lane": "chat",
+      "latency_ms": 616.4442919980502,
+      "scheduled_s": 1186.9,
+      "sent_s": 1186.9101633750033,
+      "status": "done"
+    },
+    {
+      "index": 84,
+      "job_id": "01a2739b-d141-701c-80de-b14a3a2bc382",
+      "lane": "chat",
+      "latency_ms": 611.9430409962661,
+      "scheduled_s": 1201.2,
+      "sent_s": 1201.2031604170043,
+      "status": "done"
+    },
+    {
+      "index": 85,
+      "job_id": "01a2739c-0920-7266-8e4c-6c0ae55f5e4e",
+      "lane": "chat",
+      "latency_ms": 613.3653329961817,
+      "scheduled_s": 1215.5,
+      "sent_s": 1215.5054482920023,
+      "status": "done"
+    },
+    {
+      "index": 86,
+      "job_id": "01a2739c-40fc-76f1-9dec-b57f5472d3ec",
+      "lane": "chat",
+      "latency_ms": 612.8652089973912,
+      "scheduled_s": 1229.8,
+      "sent_s": 1229.8076053330005,
+      "status": "done"
+    },
+    {
+      "index": 87,
+      "job_id": "01a2739c-78dd-70fe-b530-6f4d6028bd61",
+      "lane": "chat",
+      "latency_ms": 615.2471659952425,
+      "scheduled_s": 1244.1000000000001,
+      "sent_s": 1244.1103487920045,
+      "status": "done"
+    },
+    {
+      "index": 88,
+      "job_id": "01a2739c-b0b8-7433-bb8f-e3e8abb87841",
+      "lane": "chat",
+      "latency_ms": 611.034458001086,
+      "scheduled_s": 1258.4,
+      "sent_s": 1258.409364291998,
+      "status": "done"
+    },
+    {
+      "index": 89,
+      "job_id": "01a2739c-e88e-73e5-a437-9d1011853906",
+      "lane": "chat",
+      "latency_ms": 613.7295420048758,
+      "scheduled_s": 1272.7,
+      "sent_s": 1272.7050937079985,
+      "status": "done"
+    },
+    {
+      "index": 90,
+      "job_id": "01a2739d-2070-7730-80cc-ff422c45c693",
+      "lane": "chat",
+      "latency_ms": 615.1539589991444,
+      "scheduled_s": 1287.0,
+      "sent_s": 1287.0101764580031,
+      "status": "done"
+    },
+    {
+      "index": 91,
+      "job_id": "01a2739d-584b-72ac-a159-454e3ee9081d",
+      "lane": "chat",
+      "latency_ms": 616.7800000039279,
+      "scheduled_s": 1301.3,
+      "sent_s": 1301.3093714999995,
+      "status": "done"
+    },
+    {
+      "index": 92,
+      "job_id": "01a2739d-902c-755f-899f-125d34a0a4db",
+      "lane": "chat",
+      "latency_ms": 414.42895799991675,
+      "scheduled_s": 1315.6000000000001,
+      "sent_s": 1315.6105472920026,
+      "status": "done"
+    },
+    {
+      "index": 93,
+      "job_id": "01a2739d-c801-72f9-a95e-abc0598196bc",
+      "lane": "chat",
+      "latency_ms": 410.1802500008489,
+      "scheduled_s": 1329.9,
+      "sent_s": 1329.9059394170035,
+      "status": "done"
+    },
+    {
+      "index": 94,
+      "job_id": "01a2739d-ffe0-746c-b30a-16ca6b4e68ea",
+      "lane": "chat",
+      "latency_ms": 410.3389999945648,
+      "scheduled_s": 1344.2,
+      "sent_s": 1344.2094312500049,
+      "status": "done"
+    },
+    {
+      "index": 95,
+      "job_id": "01a2739e-37bc-75a6-a845-66e8efa3c6e1",
+      "lane": "chat",
+      "latency_ms": 412.6632499974221,
+      "scheduled_s": 1358.5,
+      "sent_s": 1358.5088143750036,
+      "status": "done"
+    },
+    {
+      "index": 96,
+      "job_id": "01a2739e-6f92-775b-b2d7-6c641d740a3a",
+      "lane": "chat",
+      "latency_ms": 615.4408329966827,
+      "scheduled_s": 1372.8000000000002,
+      "sent_s": 1372.8031402920024,
+      "status": "done"
+    },
+    {
+      "index": 97,
+      "job_id": "01a2739e-a771-76cd-baee-ea1be0979ae0",
+      "lane": "chat",
+      "latency_ms": 410.9709580006893,
+      "scheduled_s": 1387.1000000000001,
+      "sent_s": 1387.1063636250037,
+      "status": "done"
+    },
+    {
+      "index": 98,
+      "job_id": "01a2739e-df4f-75ce-b541-ca50a5575870",
+      "lane": "chat",
+      "latency_ms": 410.23950000089826,
+      "scheduled_s": 1401.4,
+      "sent_s": 1401.4082050420038,
+      "status": "done"
+    },
+    {
+      "index": 99,
+      "job_id": "01a2739f-172c-75e0-aaeb-8a0391543d1e",
+      "lane": "chat",
+      "latency_ms": 411.1190409967094,
+      "scheduled_s": 1415.7,
+      "sent_s": 1415.709137292004,
+      "status": "done"
+    }
+  ],
+  "second_burst_s": 1080,
+  "start_unix_s": 1797234720.0060642,
+  "valid": true
+}

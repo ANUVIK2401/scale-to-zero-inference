@@ -1,0 +1,5 @@
+.claude
+.gitignore
+.env*
+.vercel
+s2z-demo-loop.gif

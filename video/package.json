@@ -11,8 +11,9 @@
   "name": "s2z-demo-video",
   "private": true,
   "scripts": {
-    "render": "remotion render src/index.ts Demo ../out/s2z-demo.mp4 --codec=h264 --crf=20 --x264-preset=veryfast --timeout=90000",
-    "poster": "remotion still src/index.ts Demo ../out/poster.jpg --frame=120 --image-format=jpeg --jpeg-quality=90 --timeout=90000",
-    "gif": "remotion render src/index.ts Demo ../out/s2z-demo-loop.gif --codec=gif --frames=765-1035 --every-nth-frame=3 --scale=0.375 --timeout=90000"
+    "render": "remotion render src/index.ts Demo ../out/s2z-demo.raw.mp4 --codec=h264 --crf=20 --x264-preset=veryfast --timeout=90000 && remotion ffmpeg -y -loglevel error -i ../out/s2z-demo.raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k ../out/s2z-demo.mp4",
+    "poster": "remotion still src/index.ts Demo ../out/poster.jpg --frame=105 --image-format=jpeg --jpeg-quality=90 --timeout=90000",
+    "gif": "remotion render src/index.ts Demo ../out/s2z-demo-loop.gif --codec=gif --frames=768-1209 --every-nth-frame=3 --scale=0.4 --timeout=90000",
+    "vertical": "remotion render src/index.ts Vertical ../out/s2z-demo-vertical.mp4 --codec=h264 --crf=20 --timeout=90000"
   }
 }

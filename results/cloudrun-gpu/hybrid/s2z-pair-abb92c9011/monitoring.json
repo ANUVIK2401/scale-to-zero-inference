@@ -1,0 +1,713 @@
+{
+  "s2z-pair-abb92c9011-chat": [
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/billable_instance_time"
+      },
+      "metricKind": "DELTA",
+      "points": [
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:09:00Z",
+            "startTime": "2026-12-14T07:08:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00464965099991
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:08:00Z",
+            "startTime": "2026-12-14T07:07:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00319238100019
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:07:00Z",
+            "startTime": "2026-12-14T07:06:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.0028002319998
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:06:00Z",
+            "startTime": "2026-12-14T07:05:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.007274467000116
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:05:00Z",
+            "startTime": "2026-12-14T07:04:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.009101140999974
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:04:00Z",
+            "startTime": "2026-12-14T07:03:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.004377348999924
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:03:00Z",
+            "startTime": "2026-12-14T07:02:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.005817621999995
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:02:00Z",
+            "startTime": "2026-12-14T07:01:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.007670695000115
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:01:00Z",
+            "startTime": "2026-12-14T07:00:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.006804010999986
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:00:00Z",
+            "startTime": "2026-12-14T06:59:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00190791900002
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:59:00Z",
+            "startTime": "2026-12-14T06:58:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00611858100001
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:58:00Z",
+            "startTime": "2026-12-14T06:57:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003611546
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:57:00Z",
+            "startTime": "2026-12-14T06:56:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00648821599998
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:56:00Z",
+            "startTime": "2026-12-14T06:55:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00570596700004
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:55:00Z",
+            "startTime": "2026-12-14T06:54:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.002846639999916
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:54:00Z",
+            "startTime": "2026-12-14T06:53:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.006812113000024
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:53:00Z",
+            "startTime": "2026-12-14T06:52:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00491552200003
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:52:00Z",
+            "startTime": "2026-12-14T06:51:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.004562598999996
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:51:00Z",
+            "startTime": "2026-12-14T06:50:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00624672499998
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:50:00Z",
+            "startTime": "2026-12-14T06:49:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.006666267000014
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:49:00Z",
+            "startTime": "2026-12-14T06:48:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00349083399999
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:48:00Z",
+            "startTime": "2026-12-14T06:47:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003069864999986
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:47:00Z",
+            "startTime": "2026-12-14T06:46:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.007494675000004
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:46:00Z",
+            "startTime": "2026-12-14T06:45:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.001493323000005
+          }
+        }
+      ],
+      "resource": {
+        "labels": {
+          "configuration_name": "s2z-pair-abb92c9011-chat",
+          "location": "europe-west1",
+          "project_id": "project-906be6f7-8479-464b-a26",
+          "revision_name": "s2z-pair-abb92c9011-chat-00001-skl",
+          "service_name": "s2z-pair-abb92c9011-chat"
+        },
+        "type": "cloud_run_revision"
+      },
+      "valueType": "DOUBLE"
+    }
+  ],
+  "s2z-pair-abb92c9011-elastic": [
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/billable_instance_time"
+      },
+      "metricKind": "DELTA",
+      "points": [
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:09:00Z",
+            "startTime": "2026-12-14T07:08:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00318801100002
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:08:00Z",
+            "startTime": "2026-12-14T07:07:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00297226999999
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:07:00Z",
+            "startTime": "2026-12-14T07:06:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.002309460000106
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:06:00Z",
+            "startTime": "2026-12-14T07:05:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00390357999993
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:05:00Z",
+            "startTime": "2026-12-14T07:04:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003255728
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:04:00Z",
+            "startTime": "2026-12-14T07:03:00.001Z"
+          },
+          "value": {
+            "doubleValue": 23.111825996999983
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:03:00Z",
+            "startTime": "2026-12-14T07:02:00.001Z"
+          },
+          "value": {
+            "doubleValue": 0
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:02:00Z",
+            "startTime": "2026-12-14T07:01:00.001Z"
+          },
+          "value": {
+            "doubleValue": 0
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:01:00Z",
+            "startTime": "2026-12-14T07:00:00.001Z"
+          },
+          "value": {
+            "doubleValue": 0
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:00:00Z",
+            "startTime": "2026-12-14T06:59:00.001Z"
+          },
+          "value": {
+            "doubleValue": 0
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:59:00Z",
+            "startTime": "2026-12-14T06:58:00.001Z"
+          },
+          "value": {
+            "doubleValue": 0
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:58:00Z",
+            "startTime": "2026-12-14T06:57:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00503488600009
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:57:00Z",
+            "startTime": "2026-12-14T06:56:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.0024319339999
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:56:00Z",
+            "startTime": "2026-12-14T06:55:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00354458200002
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:55:00Z",
+            "startTime": "2026-12-14T06:54:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003452502000016
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:54:00Z",
+            "startTime": "2026-12-14T06:53:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00305905600004
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:53:00Z",
+            "startTime": "2026-12-14T06:52:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00497813499999
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:52:00Z",
+            "startTime": "2026-12-14T06:51:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00059839400001
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:51:00Z",
+            "startTime": "2026-12-14T06:50:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.005091050999965
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:50:00Z",
+            "startTime": "2026-12-14T06:49:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003852728
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:49:00Z",
+            "startTime": "2026-12-14T06:48:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.003896372000014
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:48:00Z",
+            "startTime": "2026-12-14T06:47:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.004136699
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:47:00Z",
+            "startTime": "2026-12-14T06:46:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.002444016
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:46:00Z",
+            "startTime": "2026-12-14T06:45:00.001Z"
+          },
+          "value": {
+            "doubleValue": 23.025534659
+          }
+        }
+      ],
+      "resource": {
+        "labels": {
+          "configuration_name": "s2z-pair-abb92c9011-elastic",
+          "location": "europe-west1",
+          "project_id": "project-906be6f7-8479-464b-a26",
+          "revision_name": "s2z-pair-abb92c9011-elastic-00001-nvt",
+          "service_name": "s2z-pair-abb92c9011-elastic"
+        },
+        "type": "cloud_run_revision"
+      },
+      "valueType": "DOUBLE"
+    }
+  ],
+  "s2z-pair-abb92c9011-warm": [
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/billable_instance_time"
+      },
+      "metricKind": "DELTA",
+      "points": [
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:09:00Z",
+            "startTime": "2026-12-14T07:08:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00675943879719
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:08:00Z",
+            "startTime": "2026-12-14T07:07:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00409251976066
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:07:00Z",
+            "startTime": "2026-12-14T07:06:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.0075175079744
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:06:00Z",
+            "startTime": "2026-12-14T07:05:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.008245696006725
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:05:00Z",
+            "startTime": "2026-12-14T07:04:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00666681749817
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:04:00Z",
+            "startTime": "2026-12-14T07:03:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.008867673606574
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:03:00Z",
+            "startTime": "2026-12-14T07:02:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.007471690998045
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:02:00Z",
+            "startTime": "2026-12-14T07:01:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.009338348994106
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:01:00Z",
+            "startTime": "2026-12-14T07:00:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00728007666976
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T07:00:00Z",
+            "startTime": "2026-12-14T06:59:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.004543082339296
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:59:00Z",
+            "startTime": "2026-12-14T06:58:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00508541973886
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:58:00Z",
+            "startTime": "2026-12-14T06:57:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.005586724995624
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:57:00Z",
+            "startTime": "2026-12-14T06:56:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.010227563285866
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:56:00Z",
+            "startTime": "2026-12-14T06:55:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.008267296522945
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:55:00Z",
+            "startTime": "2026-12-14T06:54:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00421952860734
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:54:00Z",
+            "startTime": "2026-12-14T06:53:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.0056855782467
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:53:00Z",
+            "startTime": "2026-12-14T06:52:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00780018575438
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:52:00Z",
+            "startTime": "2026-12-14T06:51:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.006165455111955
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:51:00Z",
+            "startTime": "2026-12-14T06:50:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.0045724385667
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:50:00Z",
+            "startTime": "2026-12-14T06:49:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.008178208202196
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:49:00Z",
+            "startTime": "2026-12-14T06:48:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.007813264506126
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:48:00Z",
+            "startTime": "2026-12-14T06:47:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.00409310324767
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:47:00Z",
+            "startTime": "2026-12-14T06:46:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.004554867430244
+          }
+        },
+        {
+          "interval": {
+            "endTime": "2026-12-14T06:46:00Z",
+            "startTime": "2026-12-14T06:45:00.001Z"
+          },
+          "value": {
+            "doubleValue": 60.005986613437415
+          }
+        }
+      ],
+      "resource": {
+        "labels": {
+          "configuration_name": "s2z-pair-abb92c9011-warm",
+          "location": "europe-west1",
+          "project_id": "project-906be6f7-8479-464b-a26",
+          "revision_name": "s2z-pair-abb92c9011-warm-00001-lxd",
+          "service_name": "s2z-pair-abb92c9011-warm"
+        },
+        "type": "cloud_run_revision"
+      },
+      "valueType": "DOUBLE"
+    }
+  ]
+}

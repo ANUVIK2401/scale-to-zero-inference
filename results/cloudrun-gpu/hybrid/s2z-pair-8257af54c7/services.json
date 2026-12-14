@@ -1,0 +1,77 @@
+{
+  "chat": {
+    "args": [
+      "--image=docker.io/vllm/vllm-openai:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=1",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=Qwen/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+    "revision": "s2z-pair-8257af54c7-chat-00001-6x2",
+    "service": "s2z-pair-8257af54c7-chat",
+    "url": "https://s2z-pair-8257af54c7-chat-jx6hfopoya-ew.a.run.app"
+  },
+  "elastic": {
+    "args": [
+      "--image=docker.io/vllm/vllm-openai:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=0",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=Qwen/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+    "revision": "s2z-pair-8257af54c7-elastic-00001-648",
+    "service": "s2z-pair-8257af54c7-elastic",
+    "url": "https://s2z-pair-8257af54c7-elastic-jx6hfopoya-ew.a.run.app"
+  },
+  "warm": {
+    "args": [
+      "--image=docker.io/vllm/vllm-openai:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=1",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=Qwen/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "mirror.gcr.io/vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+    "revision": "s2z-pair-8257af54c7-warm-00001-t9s",
+    "service": "s2z-pair-8257af54c7-warm",
+    "url": "https://s2z-pair-8257af54c7-warm-jx6hfopoya-ew.a.run.app"
+  }
+}

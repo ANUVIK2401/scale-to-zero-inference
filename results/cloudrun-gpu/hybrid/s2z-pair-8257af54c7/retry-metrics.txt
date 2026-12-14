@@ -1,0 +1,1 @@
+worker_jobs_completed_total{status="done"} 100

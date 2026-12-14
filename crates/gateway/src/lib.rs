@@ -47,13 +47,31 @@ pub fn metrics_handle() -> PrometheusHandle {
 }
 
 pub fn router(state: AppState) -> Router {
+    base(state.clone())
+        .route(
+            "/v1/chat/completions",
+            post(api::chat_completions::<false>).with_state(state),
+        )
+        .layer(middleware::from_fn(track_latency))
+}
+
+/// Each pool owns its stream, admission limit, idempotency keys and status URLs.
+pub fn hybrid_router(batch: AppState, chat: AppState) -> Router {
+    let live = Router::new()
+        .route("/v1/chat/completions", post(api::chat_completions::<true>))
+        .route("/v1/chat/jobs/{id}", get(api::get_job))
+        .with_state(chat);
+    base(batch)
+        .merge(live)
+        .layer(middleware::from_fn(track_latency))
+}
+
+fn base(state: AppState) -> Router {
     Router::new()
         .route("/v1/jobs", post(api::post_job))
         .route("/v1/jobs/{id}", get(api::get_job))
-        .route("/v1/chat/completions", post(api::chat_completions))
         .route("/metrics", get(render_metrics))
         .route("/healthz", get(|| async { "ok" }))
-        .layer(middleware::from_fn(track_latency))
         .with_state(state)
 }
 
@@ -77,7 +95,20 @@ async fn track_latency(req: Request, next: Next) -> Response {
 }
 
 /// Publish `queue_lag` and `queue_pending` every `QUEUE_POLL_INTERVAL` until cancelled.
-pub async fn poll_queue(mut con: ConnectionManager, cancel: tokio_util::sync::CancellationToken) {
+pub async fn poll_queue(con: ConnectionManager, cancel: tokio_util::sync::CancellationToken) {
+    poll_depth(con, cancel, "queue_lag", "queue_pending").await;
+}
+
+pub async fn poll_chat(con: ConnectionManager, cancel: tokio_util::sync::CancellationToken) {
+    poll_depth(con, cancel, "chat_queue_lag", "chat_queue_pending").await;
+}
+
+async fn poll_depth(
+    mut con: ConnectionManager,
+    cancel: tokio_util::sync::CancellationToken,
+    lag: &'static str,
+    pending: &'static str,
+) {
     let mut tick = tokio::time::interval(QUEUE_POLL_INTERVAL);
     loop {
         tokio::select! {
@@ -86,10 +117,27 @@ pub async fn poll_queue(mut con: ConnectionManager, cancel: tokio_util::sync::Ca
         }
         match store::queue_depth(&mut con).await {
             Ok(d) => {
-                metrics::gauge!("queue_lag").set(d.lag as f64);
-                metrics::gauge!("queue_pending").set(d.pending as f64);
+                metrics::gauge!(lag).set(d.lag as f64);
+                metrics::gauge!(pending).set(d.pending as f64);
             }
             Err(e) => tracing::warn!(error = %e, "queue depth poll failed"),
         }
     }
+}
+
+/// Use a short-lived marker so DNS aliases cannot silently collapse the pools.
+pub async fn ensure_isolated(
+    batch: &mut ConnectionManager,
+    chat: &mut ConnectionManager,
+) -> anyhow::Result<()> {
+    use redis::AsyncCommands;
+    let key = format!("s2z:isolation:{}", uuid::Uuid::now_v7());
+    let _: () = batch.set_ex(&key, "1", 30).await?;
+    let shared: bool = chat.exists(&key).await?;
+    let removed: u64 = batch.del(&key).await?;
+    anyhow::ensure!(
+        !shared && removed == 1,
+        "chat requires an isolated Redis database"
+    );
+    Ok(())
 }

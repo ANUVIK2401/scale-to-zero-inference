@@ -1,0 +1,23 @@
+[
+  {
+    "completed": 50,
+    "finished_ms": 1797278213564,
+    "scaling": "0",
+    "service": "s2z-pair-85af533c80-elastic",
+    "started_ms": 1797278208348
+  },
+  {
+    "completed": 50,
+    "finished_ms": 1797279185878,
+    "scaling": "auto",
+    "service": "s2z-pair-85af533c80-elastic",
+    "started_ms": 1797279180125
+  },
+  {
+    "completed": 100,
+    "finished_ms": 1797279274172,
+    "scaling": "0",
+    "service": "s2z-pair-85af533c80-elastic",
+    "started_ms": 1797279268856
+  }
+]

@@ -1,0 +1,3 @@
+worker_jobs_completed_total{status="done"} 100
+worker_backend_retries_total{status="500"} 6
+worker_backend_retries_total{status="429"} 11

@@ -1,0 +1,149 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.99,
+  "gap": 0.32,
+  "lead": 0.3,
+  "tail": 0.45,
+  "clauses": [
+    {
+      "scene": "hook",
+      "text": "You send a prompt."
+    },
+    {
+      "scene": "hook",
+      "text": "The worker crashes.",
+      "atd": 2.3
+    },
+    {
+      "scene": "hook",
+      "text": "Did you just lose your request?",
+      "atd": 4
+    },
+    {
+      "scene": "arch",
+      "text": "A Rust gateway queues jobs in Redis Streams."
+    },
+    {
+      "scene": "arch",
+      "text": "KEDA starts workers when jobs arrive.",
+      "atd": 4.6
+    },
+    {
+      "scene": "arch",
+      "text": "An empty queue lets them shut down."
+    },
+    {
+      "scene": "recovery",
+      "text": "Now the worker crashes before it can finish."
+    },
+    {
+      "scene": "recovery",
+      "text": "Redis still has the job."
+    },
+    {
+      "scene": "recovery",
+      "text": "After a timeout, another worker takes over."
+    },
+    {
+      "scene": "recovery",
+      "text": "It saves the result, then acknowledges the job."
+    },
+    {
+      "scene": "reliability",
+      "text": "I tested four failures with two hundred jobs each."
+    },
+    {
+      "scene": "reliability",
+      "text": "I killed pods, forced a scale down,"
+    },
+    {
+      "scene": "reliability",
+      "text": "deleted a machine, and replaced a live Cloud Run revision."
+    },
+    {
+      "scene": "reliability",
+      "text": "All eight hundred finished. None lost. No duplicates.",
+      "atd": 12.2
+    },
+    {
+      "scene": "problem",
+      "text": "So why scale to zero?"
+    },
+    {
+      "scene": "problem",
+      "text": "Keeping a GPU warm costs money between requests."
+    },
+    {
+      "scene": "problem",
+      "text": "Shut it down, and the next request has to wait."
+    },
+    {
+      "scene": "cold",
+      "text": "How much of that wait could I cut?"
+    },
+    {
+      "scene": "cold",
+      "text": "On Cloud Run, time to first token fell sixty one percent."
+    },
+    {
+      "scene": "cold",
+      "text": "Baking the model into the image skipped the download.",
+      "atd": 7
+    },
+    {
+      "scene": "cold",
+      "text": "Eager mode skipped compilation."
+    },
+    {
+      "scene": "cold",
+      "text": "On CPUs, startup fell forty three percent.",
+      "atd": 12.6
+    },
+    {
+      "scene": "throughput",
+      "text": "Batching on one GPU raised throughput nearly nineteen times."
+    },
+    {
+      "scene": "throughput",
+      "text": "Median latency fell from twenty one seconds to three.",
+      "atd": 4.65
+    },
+    {
+      "scene": "routing",
+      "text": "Chat stayed warm."
+    },
+    {
+      "scene": "routing",
+      "text": "We packed the model into the server image, so each batch could skip the download."
+    },
+    {
+      "scene": "batch",
+      "text": "Half the jobs finished within seventy five seconds, down from a hundred thirty seven."
+    },
+    {
+      "scene": "batch",
+      "text": "Chat barely changed."
+    },
+    {
+      "scene": "cost",
+      "text": "All two hundred requests finished."
+    },
+    {
+      "scene": "cost",
+      "text": "Including chat, we used forty four percent less billable GPU time."
+    },
+    {
+      "scene": "end",
+      "text": "And that first request?"
+    },
+    {
+      "scene": "end",
+      "text": "One result. No need to send it twice."
+    },
+    {
+      "scene": "end",
+      "text": "You can run the tests yourself. The code is on GitHub."
+    }
+  ]
+}

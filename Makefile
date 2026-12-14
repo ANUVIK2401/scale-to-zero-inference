@@ -90,6 +90,10 @@ monitoring: monitoring-core
 	$(LOCAL_KUBECTL) label --local -f - grafana_dashboard=1 -o yaml | \
 	$(LOCAL_KUBECTL) -n monitoring apply -f -
 
+KOKORO_DIR ?= $(HOME)/.cache/kokoro
+
 video:
 	uv run --project tools python tools/build_video_data.py
+	uv run --project tools --with kokoro-onnx python tools/build_video_voice.py --model-dir $(KOKORO_DIR)
+	uv run --project tools python tools/build_video_audio.py
 	cd video && npm ci && npm run render && npm run poster && npm run gif

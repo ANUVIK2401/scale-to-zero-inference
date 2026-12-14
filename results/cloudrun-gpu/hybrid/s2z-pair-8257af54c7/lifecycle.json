@@ -1,0 +1,146 @@
+[
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-chat"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application shutdown complete.",
+    "timestamp": "2026-12-14T08:16:11.347502Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-warm"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application shutdown complete.",
+    "timestamp": "2026-12-14T08:16:10.981636Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application shutdown complete.",
+    "timestamp": "2026-12-14T08:12:35.966895Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "STARTUP HTTP probe succeeded after 65 attempts for container \"vllm-openai-1\" on port 8000 path \"/health\".",
+    "timestamp": "2026-12-14T08:12:14.265799Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application startup complete.",
+    "timestamp": "2026-12-14T08:12:12.969936Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-12-14T08:10:05.894757Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application shutdown complete.",
+    "timestamp": "2026-12-14T07:55:01.217302Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "STARTUP HTTP probe succeeded after 79 attempts for container \"vllm-openai-1\" on port 8000 path \"/health\".",
+    "timestamp": "2026-12-14T07:54:39.235731Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application startup complete.",
+    "timestamp": "2026-12-14T07:54:37.512598Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-elastic"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-12-14T07:52:00.404506Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-chat"
+      }
+    },
+    "textPayload": "STARTUP HTTP probe succeeded after 78 attempts for container \"vllm-openai-1\" on port 8000 path \"/health\".",
+    "timestamp": "2026-12-14T07:50:30.315773Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-chat"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application startup complete.",
+    "timestamp": "2026-12-14T07:50:29.267174Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-warm"
+      }
+    },
+    "textPayload": "STARTUP HTTP probe succeeded after 64 attempts for container \"vllm-openai-1\" on port 8000 path \"/health\".",
+    "timestamp": "2026-12-14T07:50:03.276259Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-warm"
+      }
+    },
+    "textPayload": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO:     Application startup complete.",
+    "timestamp": "2026-12-14T07:50:02.895340Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-warm"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: MANUAL_OR_CUSTOMER_MIN_INSTANCE - Instance started because of customer-configured min-instances or manual scaling.",
+    "timestamp": "2026-12-14T07:47:55.992801Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "service_name": "s2z-pair-8257af54c7-chat"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: MANUAL_OR_CUSTOMER_MIN_INSTANCE - Instance started because of customer-configured min-instances or manual scaling.",
+    "timestamp": "2026-12-14T07:47:55.752738Z"
+  }
+]

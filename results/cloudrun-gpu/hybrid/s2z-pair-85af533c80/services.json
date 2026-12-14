@@ -1,0 +1,77 @@
+{
+  "chat": {
+    "args": [
+      "--image=europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=1",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=/models/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b@sha256:41e18fd8958c73d2be129be85363178c99688b5d453e6d078377a474cc47fd0a",
+    "revision": "s2z-pair-85af533c80-chat-00001-cnh",
+    "service": "s2z-pair-85af533c80-chat",
+    "url": "https://s2z-pair-85af533c80-chat-jx6hfopoya-ew.a.run.app"
+  },
+  "elastic": {
+    "args": [
+      "--image=europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=0",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=/models/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b@sha256:41e18fd8958c73d2be129be85363178c99688b5d453e6d078377a474cc47fd0a",
+    "revision": "s2z-pair-85af533c80-elastic-00001-g5r",
+    "service": "s2z-pair-85af533c80-elastic",
+    "url": "https://s2z-pair-85af533c80-elastic-jx6hfopoya-ew.a.run.app"
+  },
+  "warm": {
+    "args": [
+      "--image=europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b:v0.10.2",
+      "--gpu=1",
+      "--gpu-type=nvidia-l4",
+      "--no-gpu-zonal-redundancy",
+      "--cpu=8",
+      "--memory=32Gi",
+      "--no-cpu-throttling",
+      "--min-instances=1",
+      "--max-instances=1",
+      "--concurrency=64",
+      "--timeout=900",
+      "--no-allow-unauthenticated",
+      "--port=8000",
+      "--startup-probe=httpGet.path=/health,httpGet.port=8000,initialDelaySeconds=0,periodSeconds=2,failureThreshold=450,timeoutSeconds=2",
+      "--args=--model=/models/Qwen2.5-1.5B-Instruct,--dtype=float16,--max-model-len=4096,--served-model-name=qwen2.5-1.5b,--enforce-eager",
+      "--clear-volumes",
+      "--clear-volume-mounts"
+    ],
+    "image": "europe-west1-docker.pkg.dev/project-906be6f7-8479-464b-a26/s2z-v13-84d73/s2z-vllm-qwen2.5-1.5b@sha256:41e18fd8958c73d2be129be85363178c99688b5d453e6d078377a474cc47fd0a",
+    "revision": "s2z-pair-85af533c80-warm-00001-49t",
+    "service": "s2z-pair-85af533c80-warm",
+    "url": "https://s2z-pair-85af533c80-warm-jx6hfopoya-ew.a.run.app"
+  }
+}

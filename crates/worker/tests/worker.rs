@@ -352,3 +352,54 @@ async fn total_request_timeout_bounds_a_stalled_stream() {
     cancel.cancel();
     handle.await.unwrap().unwrap();
 }
+
+#[tokio::test]
+async fn cloudrun_capacity_error_retries_before_reclaim() {
+    let Some(mut con) = test_redis().await else {
+        return;
+    };
+    let backend = fake_backend(vec![
+        Mode::Status(500),
+        Mode::Status(503),
+        Mode::Ok { delay_ms: 0 },
+    ])
+    .await;
+    let (cancel, handle) = start(config(&con.url, &backend, |c| {
+        c.env = "cloudrun".into();
+        c.visibility_timeout = Duration::from_secs(30);
+    }));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    enqueue(&mut con, "capacity").await;
+    tokio::time::sleep(Duration::from_secs(3)).await;
+    let status: String = con.hget(keys::job("capacity"), "status").await.unwrap();
+    assert_eq!(status, "done");
+    let attempts: u32 = con.hget(keys::job("capacity"), "attempts").await.unwrap();
+    assert_eq!(attempts, 1);
+    assert_eq!(pending(&mut con).await, 0);
+    cancel.cancel();
+    handle.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn retry_and_stream_share_one_deadline() {
+    let backend = fake_backend(vec![Mode::Status(500), Mode::Stall]).await;
+    let cfg = config("redis://127.0.0.1", &backend, |c| {
+        c.env = "cloudrun".into();
+        c.request_timeout = Duration::from_millis(1600);
+        c.idle_timeout = Duration::from_secs(5);
+    });
+    let http = worker::backend::build_client(&cfg).unwrap();
+    let payload = serde_json::from_value(
+        json!({"messages":[{"role":"user","content":"ping"}],"max_tokens":8,"temperature":0}),
+    )
+    .unwrap();
+    let result = tokio::time::timeout(
+        Duration::from_millis(2250),
+        worker::backend::stream_chat(&http, &cfg, &payload),
+    )
+    .await;
+    assert!(matches!(
+        result,
+        Ok(Err(worker::backend::BackendError::Retryable(_)))
+    ));
+}

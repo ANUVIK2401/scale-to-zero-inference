@@ -221,3 +221,42 @@ async fn metrics_and_healthz() {
         assert!(text.contains(name), "missing {name}");
     }
 }
+
+#[tokio::test]
+async fn hybrid_chat_timeout_has_pollable_location() {
+    let Some(mut raw) = test_redis().await else {
+        return;
+    };
+    let redis = redis::Client::open(raw.url.as_str())
+        .unwrap()
+        .get_connection_manager()
+        .await
+        .unwrap();
+    ensure_group(&mut raw).await.unwrap();
+    let state = AppState {
+        redis,
+        cfg: GatewayConfig {
+            sync_timeout: Duration::ZERO,
+            ..GatewayConfig::from_lookup(&|_| None).unwrap()
+        },
+        metrics: metrics_handle(),
+    };
+    let app = gateway::hybrid_router(state.clone(), state);
+    let (status, headers, body) = call(&app, post("/v1/chat/completions", &job_body(), None)).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    let location = headers["location"].to_str().unwrap();
+    assert!(location.starts_with("/v1/chat/jobs/"));
+    assert_eq!(body["status_url"], location);
+    assert_eq!(call(&app, get(location)).await.2["job_id"], body["job_id"]);
+}
+
+#[tokio::test]
+async fn same_database_cannot_serve_both_pools() {
+    let Some(raw) = test_redis().await else {
+        return;
+    };
+    let client = redis::Client::open(raw.url.as_str()).unwrap();
+    let mut a = client.get_connection_manager().await.unwrap();
+    let mut b = client.get_connection_manager().await.unwrap();
+    assert!(gateway::ensure_isolated(&mut a, &mut b).await.is_err());
+}

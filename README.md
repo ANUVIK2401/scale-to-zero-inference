@@ -1,10 +1,14 @@
-# scale-to-zero-inference
+# Scale-to-Zero LLM Inference
 
-[![Demo: 0 of 800 jobs lost while workers are killed](showcase/s2z-demo-loop.gif)](https://s2z-inference.vercel.app)
+**44.1% less billable GPU time than two warm GPUs. Chat p50 was 414 ms.**
 
-**[Watch the 78 s demo](https://s2z-inference.vercel.app)** (silent, captioned; every number comes from `results/`).
+A Rust gateway routes live chat to a warm GPU and queues asynchronous jobs in Redis Streams. A second GPU starts for batch work and scales to zero when the queue drains.
 
-Async LLM inference that costs nothing when idle and loses no jobs: a Rust gateway queues requests in Redis Streams, workers scale from zero on demand, and every second of cold start is measured.
+[**Watch the narrated V13 demo · 1:46**](https://s2z-inference.vercel.app/) · [Benchmark method and raw results](docs/hybrid.md) · [Download MP4](https://s2z-inference.vercel.app/s2z-demo.mp4)
+
+[![Watch the demo showing how workers recover interrupted jobs](showcase/s2z-demo-loop.gif)](https://s2z-inference.vercel.app/)
+
+In a 24-minute Cloud Run L4 trial, 100 chats and 100 batch jobs completed using **26.8 GPU-minutes** versus **48.0** with both GPUs warm. Packaging model weights in the image brought batch job p50 from **137.0 to 74.4 seconds** across runs. Chat p50 changed by less than 1 ms. Separate failure tests lost **0 of 800 jobs**.
 
 [![CI](https://github.com/ANUVIK2401/scale-to-zero-inference/actions/workflows/ci.yml/badge.svg)](https://github.com/ANUVIK2401/scale-to-zero-inference/actions/workflows/ci.yml)
 ![Rust](https://img.shields.io/badge/Rust-Tokio%20%7C%20Axum-orange?logo=rust)
@@ -24,11 +28,12 @@ Async LLM inference that costs nothing when idle and loses no jobs: a Rust gatew
 | Jobs lost across 2 live Cloud Run revision replacements | 0 of 200 (0 duplicates, 42 redelivered) | [summary.json](results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json) |
 | GKE cold start, median enqueue to first token | 194981 ms to 111325 ms (42.9 percent cut) | [summary.md](results/gke/e2/summary.md) |
 | Cloud Run L4 GPU cold start, median enqueue to first token | 175764 ms to 68979 ms (60.8 percent cut) | [E1](results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json) · [E2b eager](results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json) |
+| Hybrid L4 trial, 100 chats + 100 batch jobs | 414 ms median chat, 44.1% less billable instance time vs both warm. On-demand job p50 fell from 137.0 to 74.4 s. | [Method and tradeoffs](docs/hybrid.md) · [Raw results](results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/summary.json) |
 | Warm vs cold second burst on Cloud Run, p50 | 5222 ms vs 135251 ms | [E5](results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json) · [E5b](results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/summary.json) |
 | Throughput on one L4, concurrency 1 to 32 | 49.5 to 934.2 tokens/s | [throughput.csv](results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv) |
-| GPU time and cost for all Cloud Run work | 10.065 GPU hours, $14.30 computed, not billed | [billing.json](results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json) |
+| Cloud Run usage through Dec 3, excluding hybrid trials | 10.065 GPU hours, $14.30 computed, not billed | [billing.json](results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json) |
 
-Every number in this README is listed with its source file in [docs/numbers.md](docs/numbers.md).
+See the [experiment records](docs/numbers.md) and [hybrid trial methodology](docs/hybrid.md) for sources and limitations.
 
 ## What I built
 

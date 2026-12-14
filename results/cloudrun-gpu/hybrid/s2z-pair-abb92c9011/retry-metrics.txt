@@ -1,0 +1,14 @@
+Mon Dec 14 07:04:17 UTC 2026
+worker_jobs_completed_total{status="done"} 50
+worker_backend_retries_total{status="429"} 4
+worker_backend_retries_total{status="500"} 6
+Mon Dec 14 07:06:43 UTC 2026
+worker_backend_retries_total{status="503"} 1
+worker_backend_retries_total{status="500"} 6
+worker_backend_retries_total{status="429"} 24
+worker_jobs_completed_total{status="done"} 50
+Mon Dec 14 07:07:53 UTC 2026
+worker_jobs_completed_total{status="done"} 100
+worker_backend_retries_total{status="503"} 1
+worker_backend_retries_total{status="429"} 31
+worker_backend_retries_total{status="500"} 6

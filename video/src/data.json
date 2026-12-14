@@ -10,6 +10,11 @@
       "display": "0",
       "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json, results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json, results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json, results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json"
     },
+    "duplicates_total": {
+      "value": 0,
+      "display": "0",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json, results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json, results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json, results/cloudrun-gpu/e3/20261203T060500Z-febab646/duplicates.json"
+    },
     "duplicates_gke": {
       "value": 0,
       "display": "0",
@@ -116,7 +121,7 @@
         },
         "best": {
           "value": null,
-          "display": "skipped",
+          "display": "removed: baked into image",
           "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
         }
       },
@@ -142,7 +147,7 @@
         },
         "best": {
           "value": null,
-          "display": "skipped",
+          "display": "removed: eager mode",
           "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
         }
       },
@@ -155,7 +160,7 @@
         },
         "best": {
           "value": null,
-          "display": "skipped",
+          "display": "removed: eager mode",
           "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
         }
       },
@@ -202,6 +207,11 @@
         "value": 49.5,
         "display": "49.5",
         "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "p50_ms": {
+        "value": 21089,
+        "display": "21.1",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
       }
     },
     {
@@ -213,6 +223,11 @@
       "tokens_per_s": {
         "value": 169.6,
         "display": "169.6",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "p50_ms": {
+        "value": 6570,
+        "display": "6.6",
         "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
       }
     },
@@ -226,6 +241,11 @@
         "value": 574.4,
         "display": "574.4",
         "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "p50_ms": {
+        "value": 3138,
+        "display": "3.1",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
       }
     },
     {
@@ -238,9 +258,911 @@
         "value": 934.2,
         "display": "934.2",
         "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "p50_ms": {
+        "value": 3015,
+        "display": "3.0",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
       }
     }
   ],
+  "throughput_speedup": {
+    "value": 18.872727272727275,
+    "display": "18.9",
+    "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+  },
+  "hybrid": {
+    "observed": 14,
+    "off": 10,
+    "old_median": 137,
+    "median": 74.4,
+    "old_chat": 413,
+    "old_chat_p95": 616,
+    "improvement": 46,
+    "idle": 19,
+    "old_idle": 19,
+    "warm_now": "1.27",
+    "warm_old": "1.26",
+    "cold_p95": 94,
+    "old_p95": 162,
+    "batch_pct": "88.3",
+    "retries": {
+      "value": 0,
+      "display": "0",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/retry-metrics.txt"
+    },
+    "lifecycle": [
+      0.437,
+      90.978,
+      112.968,
+      1086.261,
+      1150.789,
+      1173.283
+    ],
+    "timeline": {
+      "chat": [
+        {
+          "at": 0.107,
+          "done": 1.522
+        },
+        {
+          "at": 14.31,
+          "done": 14.925
+        },
+        {
+          "at": 28.608,
+          "done": 29.219
+        },
+        {
+          "at": 42.906,
+          "done": 43.522
+        },
+        {
+          "at": 57.202,
+          "done": 57.815
+        },
+        {
+          "at": 71.504,
+          "done": 72.118
+        },
+        {
+          "at": 85.806,
+          "done": 86.424
+        },
+        {
+          "at": 100.104,
+          "done": 100.72
+        },
+        {
+          "at": 114.404,
+          "done": 115.02
+        },
+        {
+          "at": 128.71,
+          "done": 129.122
+        },
+        {
+          "at": 143.009,
+          "done": 143.628
+        },
+        {
+          "at": 157.301,
+          "done": 157.716
+        },
+        {
+          "at": 171.608,
+          "done": 172.02
+        },
+        {
+          "at": 185.91,
+          "done": 186.324
+        },
+        {
+          "at": 200.205,
+          "done": 200.618
+        },
+        {
+          "at": 214.51,
+          "done": 214.922
+        },
+        {
+          "at": 228.81,
+          "done": 229.221
+        },
+        {
+          "at": 243.101,
+          "done": 243.516
+        },
+        {
+          "at": 257.41,
+          "done": 257.825
+        },
+        {
+          "at": 271.709,
+          "done": 272.123
+        },
+        {
+          "at": 286.009,
+          "done": 286.625
+        },
+        {
+          "at": 300.304,
+          "done": 300.717
+        },
+        {
+          "at": 314.602,
+          "done": 315.016
+        },
+        {
+          "at": 328.903,
+          "done": 329.317
+        },
+        {
+          "at": 343.202,
+          "done": 343.817
+        },
+        {
+          "at": 357.502,
+          "done": 358.119
+        },
+        {
+          "at": 371.808,
+          "done": 372.222
+        },
+        {
+          "at": 386.103,
+          "done": 386.511
+        },
+        {
+          "at": 400.407,
+          "done": 400.818
+        },
+        {
+          "at": 414.71,
+          "done": 415.123
+        },
+        {
+          "at": 429.001,
+          "done": 429.616
+        },
+        {
+          "at": 443.308,
+          "done": 443.719
+        },
+        {
+          "at": 457.609,
+          "done": 458.226
+        },
+        {
+          "at": 471.907,
+          "done": 472.318
+        },
+        {
+          "at": 486.21,
+          "done": 486.624
+        },
+        {
+          "at": 500.508,
+          "done": 501.125
+        },
+        {
+          "at": 514.806,
+          "done": 515.42
+        },
+        {
+          "at": 529.109,
+          "done": 529.521
+        },
+        {
+          "at": 543.405,
+          "done": 543.816
+        },
+        {
+          "at": 557.71,
+          "done": 558.12
+        },
+        {
+          "at": 572.008,
+          "done": 572.42
+        },
+        {
+          "at": 586.309,
+          "done": 586.733
+        },
+        {
+          "at": 600.605,
+          "done": 601.221
+        },
+        {
+          "at": 614.905,
+          "done": 615.52
+        },
+        {
+          "at": 629.205,
+          "done": 629.617
+        },
+        {
+          "at": 643.505,
+          "done": 644.12
+        },
+        {
+          "at": 657.806,
+          "done": 658.217
+        },
+        {
+          "at": 672.102,
+          "done": 672.511
+        },
+        {
+          "at": 686.404,
+          "done": 686.815
+        },
+        {
+          "at": 700.705,
+          "done": 701.117
+        },
+        {
+          "at": 715.004,
+          "done": 715.62
+        },
+        {
+          "at": 729.304,
+          "done": 729.716
+        },
+        {
+          "at": 743.602,
+          "done": 744.015
+        },
+        {
+          "at": 757.901,
+          "done": 758.517
+        },
+        {
+          "at": 772.205,
+          "done": 772.617
+        },
+        {
+          "at": 786.504,
+          "done": 786.919
+        },
+        {
+          "at": 800.804,
+          "done": 801.214
+        },
+        {
+          "at": 815.105,
+          "done": 815.515
+        },
+        {
+          "at": 829.405,
+          "done": 829.818
+        },
+        {
+          "at": 843.702,
+          "done": 844.115
+        },
+        {
+          "at": 858.004,
+          "done": 858.417
+        },
+        {
+          "at": 872.305,
+          "done": 872.716
+        },
+        {
+          "at": 886.603,
+          "done": 887.015
+        },
+        {
+          "at": 900.903,
+          "done": 901.316
+        },
+        {
+          "at": 915.2,
+          "done": 915.816
+        },
+        {
+          "at": 929.503,
+          "done": 929.915
+        },
+        {
+          "at": 943.805,
+          "done": 944.218
+        },
+        {
+          "at": 958.105,
+          "done": 958.516
+        },
+        {
+          "at": 972.401,
+          "done": 972.811
+        },
+        {
+          "at": 986.705,
+          "done": 987.117
+        },
+        {
+          "at": 1001.005,
+          "done": 1001.416
+        },
+        {
+          "at": 1015.305,
+          "done": 1015.718
+        },
+        {
+          "at": 1029.603,
+          "done": 1030.014
+        },
+        {
+          "at": 1043.904,
+          "done": 1044.52
+        },
+        {
+          "at": 1058.201,
+          "done": 1058.611
+        },
+        {
+          "at": 1072.505,
+          "done": 1073.123
+        },
+        {
+          "at": 1086.805,
+          "done": 1087.42
+        },
+        {
+          "at": 1101.101,
+          "done": 1101.512
+        },
+        {
+          "at": 1115.405,
+          "done": 1116.019
+        },
+        {
+          "at": 1129.701,
+          "done": 1130.114
+        },
+        {
+          "at": 1144.0,
+          "done": 1144.613
+        },
+        {
+          "at": 1158.305,
+          "done": 1158.919
+        },
+        {
+          "at": 1172.605,
+          "done": 1173.218
+        },
+        {
+          "at": 1186.901,
+          "done": 1187.516
+        },
+        {
+          "at": 1201.209,
+          "done": 1201.826
+        },
+        {
+          "at": 1215.505,
+          "done": 1216.123
+        },
+        {
+          "at": 1229.808,
+          "done": 1230.423
+        },
+        {
+          "at": 1244.107,
+          "done": 1244.722
+        },
+        {
+          "at": 1258.409,
+          "done": 1259.024
+        },
+        {
+          "at": 1272.706,
+          "done": 1273.32
+        },
+        {
+          "at": 1287.008,
+          "done": 1287.62
+        },
+        {
+          "at": 1301.309,
+          "done": 1301.923
+        },
+        {
+          "at": 1315.602,
+          "done": 1316.017
+        },
+        {
+          "at": 1329.91,
+          "done": 1330.323
+        },
+        {
+          "at": 1344.206,
+          "done": 1344.62
+        },
+        {
+          "at": 1358.502,
+          "done": 1358.916
+        },
+        {
+          "at": 1372.81,
+          "done": 1373.425
+        },
+        {
+          "at": 1387.108,
+          "done": 1387.519
+        },
+        {
+          "at": 1401.41,
+          "done": 1401.823
+        },
+        {
+          "at": 1415.704,
+          "done": 1416.113
+        }
+      ],
+      "batch": [
+        {
+          "at": 0.002,
+          "done": 93.251
+        },
+        {
+          "at": 0.011,
+          "done": 93.256
+        },
+        {
+          "at": 0.012,
+          "done": 93.253
+        },
+        {
+          "at": 0.014,
+          "done": 93.253
+        },
+        {
+          "at": 0.015,
+          "done": 93.262
+        },
+        {
+          "at": 0.019,
+          "done": 93.262
+        },
+        {
+          "at": 0.023,
+          "done": 93.252
+        },
+        {
+          "at": 0.025,
+          "done": 93.254
+        },
+        {
+          "at": 0.027,
+          "done": 93.262
+        },
+        {
+          "at": 0.035,
+          "done": 93.252
+        },
+        {
+          "at": 0.036,
+          "done": 93.25
+        },
+        {
+          "at": 0.037,
+          "done": 93.262
+        },
+        {
+          "at": 0.039,
+          "done": 93.261
+        },
+        {
+          "at": 0.047,
+          "done": 93.251
+        },
+        {
+          "at": 0.05,
+          "done": 93.253
+        },
+        {
+          "at": 0.051,
+          "done": 93.261
+        },
+        {
+          "at": 0.054,
+          "done": 93.262
+        },
+        {
+          "at": 0.057,
+          "done": 93.258
+        },
+        {
+          "at": 0.06,
+          "done": 93.254
+        },
+        {
+          "at": 0.065,
+          "done": 93.261
+        },
+        {
+          "at": 0.066,
+          "done": 93.252
+        },
+        {
+          "at": 0.069,
+          "done": 93.093
+        },
+        {
+          "at": 0.069,
+          "done": 93.093
+        },
+        {
+          "at": 0.071,
+          "done": 93.145
+        },
+        {
+          "at": 0.074,
+          "done": 93.145
+        },
+        {
+          "at": 0.075,
+          "done": 93.145
+        },
+        {
+          "at": 0.076,
+          "done": 93.144
+        },
+        {
+          "at": 0.077,
+          "done": 93.144
+        },
+        {
+          "at": 0.081,
+          "done": 93.145
+        },
+        {
+          "at": 0.082,
+          "done": 93.144
+        },
+        {
+          "at": 0.083,
+          "done": 93.144
+        },
+        {
+          "at": 0.083,
+          "done": 93.093
+        },
+        {
+          "at": 0.084,
+          "done": 93.761
+        },
+        {
+          "at": 0.085,
+          "done": 93.761
+        },
+        {
+          "at": 0.087,
+          "done": 93.756
+        },
+        {
+          "at": 0.089,
+          "done": 93.704
+        },
+        {
+          "at": 0.09,
+          "done": 93.762
+        },
+        {
+          "at": 0.093,
+          "done": 93.76
+        },
+        {
+          "at": 0.093,
+          "done": 93.76
+        },
+        {
+          "at": 0.094,
+          "done": 93.762
+        },
+        {
+          "at": 0.095,
+          "done": 93.761
+        },
+        {
+          "at": 0.096,
+          "done": 93.704
+        },
+        {
+          "at": 0.097,
+          "done": 93.759
+        },
+        {
+          "at": 0.098,
+          "done": 93.759
+        },
+        {
+          "at": 0.099,
+          "done": 93.757
+        },
+        {
+          "at": 0.1,
+          "done": 93.757
+        },
+        {
+          "at": 0.102,
+          "done": 93.76
+        },
+        {
+          "at": 0.103,
+          "done": 93.76
+        },
+        {
+          "at": 0.104,
+          "done": 93.76
+        },
+        {
+          "at": 0.105,
+          "done": 93.703
+        },
+        {
+          "at": 1080.026,
+          "done": 1153.824
+        },
+        {
+          "at": 1080.015,
+          "done": 1153.824
+        },
+        {
+          "at": 1080.023,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.024,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.016,
+          "done": 1153.824
+        },
+        {
+          "at": 1080.027,
+          "done": 1153.773
+        },
+        {
+          "at": 1080.027,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.025,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.012,
+          "done": 1153.824
+        },
+        {
+          "at": 1080.019,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.011,
+          "done": 1153.774
+        },
+        {
+          "at": 1080.017,
+          "done": 1154.385
+        },
+        {
+          "at": 1080.02,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.017,
+          "done": 1153.823
+        },
+        {
+          "at": 1080.02,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.021,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.022,
+          "done": 1153.777
+        },
+        {
+          "at": 1080.025,
+          "done": 1153.824
+        },
+        {
+          "at": 1080.025,
+          "done": 1153.773
+        },
+        {
+          "at": 1080.025,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.045,
+          "done": 1154.388
+        },
+        {
+          "at": 1080.019,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.023,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.026,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.028,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.027,
+          "done": 1153.823
+        },
+        {
+          "at": 1080.029,
+          "done": 1154.387
+        },
+        {
+          "at": 1080.038,
+          "done": 1153.777
+        },
+        {
+          "at": 1080.056,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.045,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.069,
+          "done": 1154.387
+        },
+        {
+          "at": 1080.034,
+          "done": 1154.386
+        },
+        {
+          "at": 1080.074,
+          "done": 1154.382
+        },
+        {
+          "at": 1080.04,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.067,
+          "done": 1154.384
+        },
+        {
+          "at": 1080.071,
+          "done": 1154.385
+        },
+        {
+          "at": 1080.048,
+          "done": 1153.774
+        },
+        {
+          "at": 1080.041,
+          "done": 1153.774
+        },
+        {
+          "at": 1080.042,
+          "done": 1153.775
+        },
+        {
+          "at": 1080.057,
+          "done": 1154.387
+        },
+        {
+          "at": 1080.056,
+          "done": 1154.388
+        },
+        {
+          "at": 1080.046,
+          "done": 1154.387
+        },
+        {
+          "at": 1080.074,
+          "done": 1154.384
+        },
+        {
+          "at": 1080.062,
+          "done": 1153.776
+        },
+        {
+          "at": 1080.066,
+          "done": 1154.386
+        },
+        {
+          "at": 1080.071,
+          "done": 1154.386
+        },
+        {
+          "at": 1080.071,
+          "done": 1154.383
+        },
+        {
+          "at": 1080.078,
+          "done": 1154.386
+        },
+        {
+          "at": 1080.072,
+          "done": 1154.386
+        },
+        {
+          "at": 1080.074,
+          "done": 1154.345
+        }
+      ]
+    },
+    "jobs": 200,
+    "chat_ms": {
+      "value": 413.6239579966059,
+      "display": "414",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "chat_p95": {
+      "value": 617.0765419956297,
+      "display": "617",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "first": {
+      "value": 93.22940416600613,
+      "display": "93.2",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "second": {
+      "value": 73.76350674999412,
+      "display": "73.8",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "control_first": {
+      "value": 1.4302896250010235,
+      "display": "1.4",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "control_second": {
+      "value": 0.6533271670050453,
+      "display": "0.7",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/trace.json"
+    },
+    "included": 24,
+    "baseline_min": {
+      "value": 48.00263518512698,
+      "display": "48.0",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/monitoring.json"
+    },
+    "hybrid_min": {
+      "value": 26.813444279760304,
+      "display": "26.8",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/monitoring.json"
+    },
+    "reduction": {
+      "value": 44.141724352524456,
+      "display": "44.1",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/monitoring.json"
+    },
+    "saved": {
+      "value": 21.18919090536667,
+      "display": "21.2",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/monitoring.json"
+    },
+    "chat_min": {
+      "value": 24.001118814543638,
+      "display": "24.0",
+      "source": "results/cloudrun-gpu/hybrid/s2z-pair-85af533c80/monitoring.json"
+    }
+  },
   "cost": {
     "gpu_hours": {
       "value": 10.065,
@@ -251,6 +1173,11 @@
       "value": 14.3,
       "display": "14.30",
       "source": "results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json"
+    },
+    "billed_usd": {
+      "value": 0,
+      "display": "0",
+      "source": "results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json (label: computed, not billed)"
     },
     "warm_burst2_p50_ms": {
       "value": 5222,

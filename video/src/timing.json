@@ -1,0 +1,172 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "hook",
+      "design": 7,
+      "target": 6.25,
+      "dur": 6.25,
+      "scale": 0.893
+    },
+    {
+      "id": "arch",
+      "design": 10,
+      "target": 8.5,
+      "dur": 8.77,
+      "scale": 0.85
+    },
+    {
+      "id": "recovery",
+      "design": 10.4,
+      "target": 10.4,
+      "dur": 10.58,
+      "scale": 1.0
+    },
+    {
+      "id": "reliability",
+      "design": 16,
+      "target": 14.5,
+      "dur": 14.74,
+      "scale": 0.906
+    },
+    {
+      "id": "problem",
+      "design": 8,
+      "target": 6.5,
+      "dur": 8.49,
+      "scale": 0.812
+    },
+    {
+      "id": "cold",
+      "design": 17,
+      "target": 15,
+      "dur": 15,
+      "scale": 0.882
+    },
+    {
+      "id": "throughput",
+      "design": 8,
+      "target": 8,
+      "dur": 8.37,
+      "scale": 1.0
+    },
+    {
+      "id": "routing",
+      "design": 8.5,
+      "target": 8.5,
+      "dur": 8.5,
+      "scale": 1.0
+    },
+    {
+      "id": "batch",
+      "design": 7,
+      "target": 7,
+      "dur": 7.03,
+      "scale": 1.0
+    },
+    {
+      "id": "cost",
+      "design": 9,
+      "target": 9,
+      "dur": 9,
+      "scale": 1.0
+    },
+    {
+      "id": "end",
+      "design": 9,
+      "target": 9,
+      "dur": 9,
+      "scale": 1.0
+    }
+  ],
+  "ev": {
+    "hook": {
+      "typing": 0.15,
+      "wait": 1.6,
+      "stamp": 2.6
+    },
+    "problem": {
+      "cursorStart": 0.8,
+      "cursorEnd": 7.0,
+      "bursts": [
+        1.8,
+        3.6,
+        5.2
+      ]
+    },
+    "arch": {
+      "burst": 2.0,
+      "scaleUp": [
+        4.6,
+        4.95,
+        5.3
+      ],
+      "drainStart": 5.6,
+      "drainEnd": 7.6,
+      "scaleDown": 8.0,
+      "zero": 8.7
+    },
+    "reliability": {
+      "faults": [
+        3.0,
+        5.5,
+        8.0,
+        10.5
+      ],
+      "slam": 12.2
+    },
+    "cold": {
+      "aStart": 0.3,
+      "aSpan": 4.95,
+      "aSlam": 5.4,
+      "bStart": 7,
+      "morph": [
+        7.2,
+        10.1
+      ],
+      "cStart": 12.6,
+      "cSpan": 1.9,
+      "cSlam": 14.65
+    },
+    "throughput": {
+      "start": 0.6,
+      "stops": [
+        0.5,
+        1.55,
+        2.55,
+        3.55
+      ],
+      "badge": 3.65,
+      "p50": 4.8
+    },
+    "cost": {
+      "baseline": 0.35,
+      "hybrid": 2.25,
+      "saving": 4.8
+    },
+    "end": {
+      "title": 0,
+      "name": 4.6,
+      "role": 4.8,
+      "links": 5,
+      "stack": 5.3
+    },
+    "recovery": {
+      "crash": 1,
+      "claim": 5.38,
+      "save": 7.33,
+      "ack": 8.63,
+      "result": 9.68
+    },
+    "batch": {
+      "jobs": 0.4,
+      "savings": 3.65
+    },
+    "routing": {
+      "live": 0.4,
+      "queue": 1.45,
+      "wake": 5.72,
+      "idle": 7.5
+    }
+  }
+}

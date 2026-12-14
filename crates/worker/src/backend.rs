@@ -11,7 +11,7 @@ use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 const HEALTH_POLL: Duration = Duration::from_millis(500);
-/// Pause between retries while a scale-from-zero backend answers 429.
+/// Initial delay while a scale-from-zero backend is at capacity.
 const SCALE_UP_RETRY: Duration = Duration::from_secs(1);
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -110,6 +110,18 @@ pub async fn stream_chat(
     cfg: &WorkerConfig,
     payload: &JobPayload,
 ) -> Result<ChatResult, BackendError> {
+    let deadline = std::time::Instant::now() + cfg.request_timeout;
+    tokio::time::timeout_at(deadline.into(), stream_until(http, cfg, payload, deadline))
+        .await
+        .map_err(|_| BackendError::Retryable("request timeout".into()))?
+}
+
+async fn stream_until(
+    http: &reqwest::Client,
+    cfg: &WorkerConfig,
+    payload: &JobPayload,
+    deadline: std::time::Instant,
+) -> Result<ChatResult, BackendError> {
     let body = json!({
         "model": cfg.model,
         "messages": payload.messages,
@@ -122,9 +134,9 @@ pub async fn stream_chat(
         "{}/v1/chat/completions",
         cfg.backend_url.trim_end_matches('/')
     );
-    // Cloud Run answers 429 ("waiting too long for an available instance") while a GPU
-    // instance boots; keep asking within REQUEST_TIMEOUT so the cold start does not cost an attempt.
-    let deadline = std::time::Instant::now() + cfg.request_timeout;
+    // During a cold GPU start Cloud Run can abort a queued request with HTTP 500.
+    // Only retry before the stream has started. Bound all sends by the same deadline.
+    let mut retries = 0_u32;
     let resp = loop {
         // Authentication and every send share the deadline across 429 retries.
         let send = async {
@@ -137,13 +149,19 @@ pub async fn stream_chat(
         let resp = tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), send)
             .await
             .map_err(|_| BackendError::Retryable("request timeout".into()))??;
-        if resp.status() != reqwest::StatusCode::TOO_MANY_REQUESTS
-            || std::time::Instant::now() + SCALE_UP_RETRY >= deadline
-        {
+        let status = resp.status().as_u16();
+        let transient =
+            status == 429 || (cfg.env == "cloudrun" && matches!(status, 500 | 502 | 503 | 504));
+        let delay = SCALE_UP_RETRY * (1 << retries.saturating_sub(1).min(3));
+        if !transient || std::time::Instant::now() + delay >= deadline {
             break resp;
         }
-        tracing::info!("backend 429, waiting for it to scale up");
-        tokio::time::sleep(SCALE_UP_RETRY).await;
+        drop(resp);
+        retries += 1;
+        metrics::counter!("worker_backend_retries_total", "status" => status.to_string())
+            .increment(1);
+        tracing::info!(status, retries, "retrying transient backend response");
+        tokio::time::sleep(delay).await;
     };
     let status = resp.status();
     if status.is_client_error() && status != reqwest::StatusCode::TOO_MANY_REQUESTS {

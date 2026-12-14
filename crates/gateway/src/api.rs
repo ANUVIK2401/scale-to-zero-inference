@@ -82,12 +82,8 @@ fn idempotency_key(headers: &HeaderMap) -> Result<Option<String>, ApiError> {
     Ok(Some(s.to_string()))
 }
 
-fn status_url(job_id: &str) -> String {
-    format!("/v1/jobs/{job_id}")
-}
-
-fn accepted(job_id: &str) -> Response {
-    let url = status_url(job_id);
+fn accepted(job_id: &str, prefix: &str) -> Response {
+    let url = format!("{prefix}/{job_id}");
     (
         StatusCode::ACCEPTED,
         [(header::LOCATION, url.clone())],
@@ -102,7 +98,7 @@ pub async fn post_job(
     Json(payload): Json<JobPayload>,
 ) -> Result<Response, ApiError> {
     let job_id = submit(&state, &headers, payload).await?;
-    Ok(accepted(&job_id))
+    Ok(accepted(&job_id, "/v1/jobs"))
 }
 
 #[derive(Debug, Deserialize)]
@@ -150,7 +146,7 @@ pub struct ChatRequest {
     pub stream: bool,
 }
 
-pub async fn chat_completions(
+pub async fn chat_completions<const HYBRID: bool>(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(req): Json<ChatRequest>,
@@ -185,7 +181,10 @@ pub async fn chat_completions(
             status: job.status.to_string(),
             detail: job.error.unwrap_or_default(),
         }),
-        _ => Ok(accepted(&job_id)),
+        _ => Ok(accepted(
+            &job_id,
+            if HYBRID { "/v1/chat/jobs" } else { "/v1/jobs" },
+        )),
     }
 }
 
