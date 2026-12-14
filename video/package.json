@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  },
+  "name": "s2z-demo-video",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts Demo ../out/s2z-demo.mp4 --codec=h264 --crf=20 --x264-preset=veryfast --timeout=90000",
+    "poster": "remotion still src/index.ts Demo ../out/poster.jpg --frame=120 --image-format=jpeg --jpeg-quality=90 --timeout=90000",
+    "gif": "remotion render src/index.ts Demo ../out/s2z-demo-loop.gif --codec=gif --frames=765-1035 --every-nth-frame=3 --scale=0.375 --timeout=90000"
+  }
+}

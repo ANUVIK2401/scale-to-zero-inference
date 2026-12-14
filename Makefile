@@ -6,7 +6,7 @@ LOCAL_KUBECTL := kubectl --kubeconfig "$(KIND_KUBECONFIG)" --context kind-$(KIND
 KEDA_VERSION = $(shell cat deploy/keda.version)
 MONITORING_VERSION = $(shell cat observability/chart.version)
 
-.PHONY: build test fmt fmt-check lint cargo-test pytest up-compose down-compose
+.PHONY: video build test fmt fmt-check lint cargo-test pytest up-compose down-compose
 .PHONY: kind-cluster keda-install images-kind images-amd64 up down
 .PHONY: monitoring-core monitoring
 
@@ -89,3 +89,7 @@ monitoring: monitoring-core
 		--from-file=s2z-inference.json=observability/grafana-dashboard.json --dry-run=client -o yaml | \
 	$(LOCAL_KUBECTL) label --local -f - grafana_dashboard=1 -o yaml | \
 	$(LOCAL_KUBECTL) -n monitoring apply -f -
+
+video:
+	uv run --project tools python tools/build_video_data.py
+	cd video && npm ci && npm run render && npm run poster && npm run gif
