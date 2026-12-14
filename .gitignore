@@ -31,3 +31,6 @@ results/**/*.tmp
 .env.*
 .DS_Store
 carc/.w3-tools/
+
+# Video render output
+out/

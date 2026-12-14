@@ -1,0 +1,266 @@
+{
+  "reliability": {
+    "jobs_total": {
+      "value": 800,
+      "display": "800",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json, results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json, results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json, results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json"
+    },
+    "lost_total": {
+      "value": 0,
+      "display": "0",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json, results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json, results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json, results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json"
+    },
+    "duplicates_gke": {
+      "value": 0,
+      "display": "0",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json, results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json, results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json"
+    },
+    "kill_jobs": {
+      "value": 200,
+      "display": "200",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json"
+    },
+    "kill_lost": {
+      "value": 0,
+      "display": "0",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json"
+    },
+    "kill_duplicates": {
+      "value": 0,
+      "display": "0",
+      "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json"
+    },
+    "runs": [
+      {
+        "label": "pod kills",
+        "jobs": {
+          "value": 200,
+          "display": "200",
+          "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json"
+        },
+        "lost": {
+          "value": 0,
+          "display": "0",
+          "source": "results/gke/e3/kill/20261129T213512Z-e316b3d2/outcome.json"
+        }
+      },
+      {
+        "label": "forced scale-down",
+        "jobs": {
+          "value": 200,
+          "display": "200",
+          "source": "results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json"
+        },
+        "lost": {
+          "value": 0,
+          "display": "0",
+          "source": "results/gke/e3/scaledown/20261129T215402Z-bde4c773/outcome.json"
+        }
+      },
+      {
+        "label": "VM deletion",
+        "jobs": {
+          "value": 200,
+          "display": "200",
+          "source": "results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json"
+        },
+        "lost": {
+          "value": 0,
+          "display": "0",
+          "source": "results/gke/e3/node-delete/20261129T220907Z-3c7a9f4d/outcome.json"
+        }
+      },
+      {
+        "label": "live GPU revision replacements",
+        "jobs": {
+          "value": 200,
+          "display": "200",
+          "source": "results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json"
+        },
+        "lost": {
+          "value": 0,
+          "display": "0",
+          "source": "results/cloudrun-gpu/e3/20261203T060500Z-febab646/summary.json"
+        }
+      }
+    ]
+  },
+  "cold_cloudrun": {
+    "baseline_ms": {
+      "value": 175764,
+      "display": "175.8",
+      "source": "results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json"
+    },
+    "best_ms": {
+      "value": 68979,
+      "display": "69.0",
+      "source": "results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json"
+    },
+    "best_label": {
+      "value": "E2b · Baked image, eager",
+      "display": "E2b · Baked image, eager",
+      "source": "results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json"
+    },
+    "pct_faster": {
+      "value": 60.754762067317536,
+      "display": "61",
+      "source": "results/cloudrun-gpu/cold-comparison/20261203T194201Z-da9784af/summary.json"
+    },
+    "phases": [
+      {
+        "name": "download",
+        "baseline": {
+          "value": 60.201727,
+          "display": "60.2",
+          "source": "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+        },
+        "best": {
+          "value": null,
+          "display": "skipped",
+          "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+        }
+      },
+      {
+        "name": "model load",
+        "baseline": {
+          "value": 62.338,
+          "display": "62.3",
+          "source": "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+        },
+        "best": {
+          "value": 3.105502,
+          "display": "3.1",
+          "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+        }
+      },
+      {
+        "name": "torch.compile",
+        "baseline": {
+          "value": 30.7,
+          "display": "30.7",
+          "source": "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+        },
+        "best": {
+          "value": null,
+          "display": "skipped",
+          "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+        }
+      },
+      {
+        "name": "graph capture",
+        "baseline": {
+          "value": 4.0,
+          "display": "4.0",
+          "source": "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+        },
+        "best": {
+          "value": null,
+          "display": "skipped",
+          "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+        }
+      },
+      {
+        "name": "engine init",
+        "baseline": {
+          "value": 38.49,
+          "display": "38.5",
+          "source": "results/cloudrun-gpu/e1/20261202T221242Z-76c10ec5/summary.json"
+        },
+        "best": {
+          "value": 1.44,
+          "display": "1.4",
+          "source": "results/cloudrun-gpu/e2b-eager/20261203T184913Z-9b27ef64/summary.json"
+        }
+      }
+    ]
+  },
+  "cold_gke": {
+    "baseline_ms": {
+      "value": 194981,
+      "display": "195",
+      "source": "results/gke/e2/summary.md"
+    },
+    "best_ms": {
+      "value": 111325,
+      "display": "111",
+      "source": "results/gke/e2/summary.md"
+    },
+    "pct_faster": {
+      "value": 42.90469327780656,
+      "display": "43",
+      "source": "results/gke/e2/summary.md"
+    }
+  },
+  "throughput": [
+    {
+      "concurrency": {
+        "value": 1,
+        "display": "1",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "tokens_per_s": {
+        "value": 49.5,
+        "display": "49.5",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      }
+    },
+    {
+      "concurrency": {
+        "value": 4,
+        "display": "4",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "tokens_per_s": {
+        "value": 169.6,
+        "display": "169.6",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      }
+    },
+    {
+      "concurrency": {
+        "value": 16,
+        "display": "16",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "tokens_per_s": {
+        "value": 574.4,
+        "display": "574.4",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      }
+    },
+    {
+      "concurrency": {
+        "value": 32,
+        "display": "32",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      },
+      "tokens_per_s": {
+        "value": 934.2,
+        "display": "934.2",
+        "source": "results/cloudrun-gpu/e7/20261203T035303Z-9a9d3b06/throughput.csv"
+      }
+    }
+  ],
+  "cost": {
+    "gpu_hours": {
+      "value": 10.065,
+      "display": "10.07",
+      "source": "results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json"
+    },
+    "usd": {
+      "value": 14.3,
+      "display": "14.30",
+      "source": "results/cloudrun-gpu/accounting/20261203T194533Z-2872acb3/billing.json"
+    },
+    "warm_burst2_p50_ms": {
+      "value": 5222,
+      "display": "5.2",
+      "source": "results/cloudrun-gpu/e5/20261203T030630Z-d8274296/summary.json"
+    },
+    "cold_burst2_p50_ms": {
+      "value": 135251,
+      "display": "135.3",
+      "source": "results/cloudrun-gpu/e5b/20261203T181328Z-ad410d8c/summary.json"
+    }
+  }
+}
